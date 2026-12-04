@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -76,17 +100,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“白日”的意思是？",
+                "content": "“白日依山尽”中“依”的意思是？",
                 "options": [
-                  "傍晚的太阳",
-                  "白天的云彩",
-                  "明亮的月亮",
-                  "白色的石头"
-                ],
-                "answer": [
-                  0
+                  "依傍、靠着",
+                  "依照、按照",
+                  "依恋、舍不得",
+                  "依靠别人生活"
                 ]
               }
             },
@@ -94,17 +116,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“依”的意思是？",
+                "content": "“白日依山尽”中“尽”的意思是？",
                 "options": [
-                  "依靠",
-                  "依照",
-                  "依依不舍",
-                  "依偎着"
-                ],
-                "answer": [
-                  0
+                  "消失、落下",
+                  "全部、都",
+                  "尽头、终点",
+                  "竭尽、用尽"
                 ]
               }
             },
@@ -112,17 +132,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“尽”的意思是？",
+                "content": "“黄河入海流”中“入”的意思是？",
                 "options": [
-                  "消失",
-                  "尽头",
-                  "尽力",
-                  "穷尽"
-                ],
-                "answer": [
-                  0
+                  "流入、进入",
+                  "收入、纳入",
+                  "加入、参加",
+                  "合乎、符合"
                 ]
               }
             },
@@ -130,125 +148,15 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“入”的意思是？",
+                "content": "“黄河入海流”中“流”的意思是？",
                 "options": [
-                  "流入",
-                  "进入",
-                  "收入",
-                  "加入"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q5",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“欲”的意思是？",
-                "options": [
-                  "想要",
-                  "欲望",
-                  "将要",
-                  "需要"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q6",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“穷”的意思是？",
-                "options": [
-                  "尽，使达到极点",
-                  "贫穷",
-                  "穷困",
-                  "穷尽"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q7",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“千里目”的意思是？",
-                "options": [
-                  "很远的地方",
-                  "一千里的眼睛",
-                  "千里的路程",
-                  "千里的目光"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q8",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“更”的意思是？",
-                "options": [
-                  "再，又",
-                  "更加",
-                  "改变",
-                  "更好"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“层楼”的意思是？",
-                "options": [
-                  "一层层的楼",
-                  "楼层",
-                  "楼梯",
-                  "高楼"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q10",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“上”的意思是？",
-                "options": [
-                  "登上",
-                  "上面",
-                  "向上",
-                  "上方"
-                ],
-                "answer": [
-                  0
+                  "水流、奔流",
+                  "流传、传播",
+                  "流放、放逐",
+                  "流派、派别"
                 ]
               }
             }
@@ -263,17 +171,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
-              "prompt": "选诗句",
+              "highlighted": [],
+              "prompt": "选词义",
               "otherInfo": {
-                "content": "太阳依傍着山峦缓缓落下。",
+                "content": "“欲穷千里目”中“欲”的意思是？",
                 "options": [
-                  "白日依山尽",
-                  "黄河入海流",
-                  "欲穷千里目",
-                  "更上一层楼"
-                ],
-                "answer": [
-                  0
+                  "想要、希望",
+                  "欲望、贪欲",
+                  "将要、快要",
+                  "需要、须要"
                 ]
               }
             },
@@ -281,17 +187,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
-              "prompt": "选意思",
+              "highlighted": [],
+              "prompt": "选词义",
               "otherInfo": {
-                "content": "“白日依山尽”的意思是？",
+                "content": "“欲穷千里目”中“穷”的意思是？",
                 "options": [
-                  "太阳依傍着山峦缓缓落下",
-                  "白天靠着山边消失",
-                  "太阳从山后升起",
-                  "白日里山色已尽"
-                ],
-                "answer": [
-                  0
+                  "穷尽、看尽",
+                  "贫穷、穷困",
+                  "穷究、追究",
+                  "穷途、末路"
                 ]
               }
             },
@@ -299,17 +203,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
-              "prompt": "选诗句",
+              "highlighted": [],
+              "prompt": "选词义",
               "otherInfo": {
-                "content": "黄河奔腾着流向大海。",
+                "content": "“更上一层楼”中“更”的意思是？",
                 "options": [
-                  "黄河入海流",
-                  "白日依山尽",
-                  "欲穷千里目",
-                  "更上一层楼"
-                ],
-                "answer": [
-                  0
+                  "再、又",
+                  "更加、越发",
+                  "更换、改变",
+                  "经历、经过"
                 ]
               }
             },
@@ -317,89 +219,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
-              "prompt": "选意思",
+              "highlighted": [],
+              "prompt": "选词义",
               "otherInfo": {
-                "content": "“黄河入海流”的意思是？",
+                "content": "“更上一层楼”中“层”的意思是？",
                 "options": [
-                  "黄河奔腾着流向大海",
-                  "黄河的水流入海中",
-                  "黄河从海上流来",
-                  "黄河入海口的水流"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q5",
-              "type": "option",
-              "covered": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "想要看到千里之外的景色。",
-                "options": [
-                  "欲穷千里目",
-                  "更上一层楼",
-                  "白日依山尽",
-                  "黄河入海流"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q6",
-              "type": "option",
-              "covered": [],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“欲穷千里目”的意思是？",
-                "options": [
-                  "想要看到千里之外的景色",
-                  "想要走完千里的路程",
-                  "想要穷尽千里的目光",
-                  "想要看尽千里的眼睛"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q7",
-              "type": "option",
-              "covered": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "就要再登上一层高楼。",
-                "options": [
-                  "更上一层楼",
-                  "欲穷千里目",
-                  "白日依山尽",
-                  "黄河入海流"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q8",
-              "type": "option",
-              "covered": [],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“更上一层楼”的意思是？",
-                "options": [
-                  "就要再登上一层高楼",
-                  "更加上了一层楼",
-                  "更换到另一层楼上",
-                  "又建了一层高楼"
-                ],
-                "answer": [
-                  0
+                  "楼层、层级",
+                  "层次、方面",
+                  "重叠、累积",
+                  "阶层、等级"
                 ]
               }
             }
@@ -408,57 +236,69 @@
         {
           "name": "理解",
           "id": "s2l3",
-          "shuffle": false,
+          "shuffle": true,
           "questions": [
             {
               "id": "s2l3q1",
-              "type": "order",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "lines": [
-                  "黄河入海流",
-                  "白日依山尽"
+                "content": "太阳依傍着山峦缓缓落下，黄河奔腾着流入大海。",
+                "options": [
+                  "白日依山尽，黄河入海流",
+                  "欲穷千里目，更上一层楼",
+                  "大漠孤烟直，长河落日圆",
+                  "飞流直下三千尺，疑是银河落九天"
                 ]
               }
             },
             {
               "id": "s2l3q2",
-              "type": "order",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
-                  "更上一层楼",
-                  "欲穷千里目"
+                "content": "“白日依山尽”的意思是？",
+                "options": [
+                  "太阳依傍着山峦缓缓落下",
+                  "月亮依傍着山峦缓缓升起",
+                  "太阳从山峦背后缓缓升起",
+                  "月亮从山峦背后缓缓落下"
                 ]
               }
             },
             {
               "id": "s2l3q3",
-              "type": "order",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "lines": [
-                  "欲穷千里目",
-                  "黄河入海流",
-                  "白日依山尽",
-                  "更上一层楼"
+                "content": "想要看尽千里之外的风光，就要再登上一层高楼。",
+                "options": [
+                  "欲穷千里目，更上一层楼",
+                  "白日依山尽，黄河入海流",
+                  "会当凌绝顶，一览众山小",
+                  "不畏浮云遮望眼，自缘身在最高层"
                 ]
               }
             },
             {
               "id": "s2l3q4",
-              "type": "order",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
-                  "更上一层楼",
-                  "白日依山尽",
-                  "欲穷千里目",
-                  "黄河入海流"
+                "content": "“黄河入海流”的意思是？",
+                "options": [
+                  "黄河奔腾着流入大海",
+                  "长江奔腾着流入大海",
+                  "黄河缓缓地流向山间",
+                  "黄河静静地汇入湖泊"
                 ]
               }
             }
@@ -483,14 +323,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "bái"
+                "show": false
               },
               "otherInfo": {
-                "content": "__日依山尽",
-                "answer": "白"
+                "content": "白__依山尽",
+                "answer": "日"
               }
             },
             {
@@ -502,10 +347,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yī"
+                "show": false
               },
               "otherInfo": {
                 "content": "白日__山尽",
@@ -521,14 +371,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "huáng"
+                "show": false
               },
               "otherInfo": {
-                "content": "__河入海流",
-                "answer": "黄"
+                "content": "黄河__海流",
+                "answer": "入"
               }
             },
             {
@@ -540,14 +395,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "liú"
+                "show": false
               },
               "otherInfo": {
-                "content": "黄河入海__",
-                "answer": "流"
+                "content": "黄河入__流",
+                "answer": "海"
               }
             },
             {
@@ -559,14 +419,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yù"
+                "show": false
               },
               "otherInfo": {
-                "content": "__穷千里目",
-                "answer": "欲"
+                "content": "欲__千里目",
+                "answer": "穷"
               }
             },
             {
@@ -578,14 +443,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "qióng"
+                "show": false
               },
               "otherInfo": {
-                "content": "欲__千里目",
-                "answer": "穷"
+                "content": "欲穷__里目",
+                "answer": "千"
               }
             },
             {
@@ -594,17 +464,22 @@
               "covered": [
                 [
                   2,
-                  1
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "mù"
+                "show": false
               },
               "otherInfo": {
-                "content": "欲穷千里__",
-                "answer": "目"
+                "content": "更上__层楼",
+                "answer": "一"
               }
             },
             {
@@ -616,20 +491,7 @@
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "gèng"
-              },
-              "otherInfo": {
-                "content": "__上一层楼",
-                "answer": "更"
-              }
-            },
-            {
-              "id": "s3l1q9",
-              "type": "spell",
-              "covered": [
+              "highlighted": [
                 [
                   2,
                   2
@@ -637,12 +499,35 @@
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "céng"
+                "show": false
               },
               "otherInfo": {
-                "content": "更上一__楼",
-                "answer": "层"
+                "content": "更上一层__",
+                "answer": "楼"
+              }
+            },
+            {
+              "id": "s3l1q9",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "白日依山__",
+                "answer": "尽"
               }
             },
             {
@@ -651,17 +536,22 @@
               "covered": [
                 [
                   2,
-                  2
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "lóu"
+                "show": false
               },
               "otherInfo": {
-                "content": "更上一层__",
-                "answer": "楼"
+                "content": "欲穷千里__",
+                "answer": "目"
               }
             }
           ]
@@ -685,12 +575,22 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "白日依山尽，______。",
+                "content": "白日依山尽，______",
                 "answer": "黄河入海流"
               }
             },
@@ -703,12 +603,22 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "______，黄河入海流。",
+                "content": "______，黄河入海流",
                 "answer": "白日依山尽"
               }
             },
@@ -721,12 +631,22 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "欲穷千里目，______。",
+                "content": "欲穷千里目，______",
                 "answer": "更上一层楼"
               }
             },
@@ -739,12 +659,22 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "______，更上一层楼。",
+                "content": "______，更上一层楼",
                 "answer": "欲穷千里目"
               }
             }
@@ -753,33 +683,33 @@
         {
           "name": "默写",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "白日依山尽，黄河入海流。______，______。",
-                "answer": "欲穷千里目，更上一层楼"
+                "lines": [
+                  "白日依山尽",
+                  "黄河入海流"
+                ]
               }
             },
             {
               "id": "s4l2q2",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
                   2,
@@ -790,13 +720,77 @@
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "欲穷千里目，更上一层楼。______，______。",
-                "answer": "欲穷千里目，更上一层楼"
+                "lines": [
+                  "欲穷千里目",
+                  "更上一层楼"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "白日依山尽",
+                  "黄河入海流",
+                  "欲穷千里目",
+                  "更上一层楼"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "白日依山尽",
+                  "黄河入海流",
+                  "欲穷千里目",
+                  "更上一层楼"
+                ]
               }
             }
           ]
@@ -804,20 +798,12 @@
         {
           "name": "默写",
           "id": "s4l3",
-          "shuffle": false,
+          "shuffle": true,
           "questions": [
             {
               "id": "s4l3q1",
-              "type": "order",
+              "type": "spell",
               "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
                 [
                   2,
                   1
@@ -827,28 +813,29 @@
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "黄河入海流",
-                  "更上一层楼",
-                  "白日依山尽",
-                  "欲穷千里目"
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "欲穷千里目，更上一层楼"
               }
             },
             {
               "id": "s4l3q2",
-              "type": "order",
+              "type": "spell",
               "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
                 [
                   2,
                   1
@@ -858,18 +845,34 @@
                   2
                 ]
               ],
-              "prompt": "排序",
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
               "otherInfo": {
-                "lines": [
-                  "欲穷千里目",
-                  "白日依山尽",
-                  "更上一层楼",
-                  "黄河入海流"
-                ]
+                "content": "第1联。______",
+                "answer": "欲穷千里目，更上一层楼"
               }
-            },
+            }
+          ]
+        },
+        {
+          "name": "默写",
+          "id": "s4l4",
+          "shuffle": false,
+          "questions": [
             {
-              "id": "s4l3q3",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -889,49 +892,19 @@
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "更上一层楼",
-                  "黄河入海流",
-                  "欲穷千里目",
-                  "白日依山尽"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q4",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
                   "白日依山尽",
-                  "欲穷千里目",
                   "黄河入海流",
+                  "欲穷千里目",
                   "更上一层楼"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -951,13 +924,110 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "黄河入海流",
                   "白日依山尽",
-                  "更上一层楼",
-                  "欲穷千里目"
+                  "黄河入海流",
+                  "欲穷千里目",
+                  "更上一层楼"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "白日依山尽",
+                  "黄河入海流",
+                  "欲穷千里目",
+                  "更上一层楼"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "白日依山尽",
+                  "黄河入海流",
+                  "欲穷千里目",
+                  "更上一层楼"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "白日依山尽",
+                  "黄河入海流",
+                  "欲穷千里目",
+                  "更上一层楼"
                 ]
               }
             }

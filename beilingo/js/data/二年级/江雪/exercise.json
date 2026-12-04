@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -76,17 +100,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“千山鸟飞绝”中“绝”的意思是？",
                 "options": [
-                  "消失，断绝",
-                  "极高，陡峭",
-                  "独特，罕见",
-                  "越过，穿过"
-                ],
-                "answer": [
-                  0
+                  "消失、断绝",
+                  "极高、陡峭",
+                  "绝对、一定",
+                  "绝妙、极好"
                 ]
               }
             },
@@ -94,6 +116,7 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“万径人踪灭”中“径”的意思是？",
@@ -102,9 +125,6 @@
                   "直径",
                   "捷径",
                   "经过"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -112,17 +132,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“万径人踪灭”中“踪”的意思是？",
                 "options": [
-                  "脚印，踪迹",
-                  "踪影，消息",
-                  "追随，跟踪",
-                  "行踪，去向"
-                ],
-                "answer": [
-                  0
+                  "脚印、踪迹",
+                  "踪影、行踪",
+                  "跟踪、追踪",
+                  "宗旨、目标"
                 ]
               }
             },
@@ -130,125 +148,15 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“孤舟蓑笠翁”中“孤”的意思是？",
+                "content": "“孤舟蓑笠翁”中“蓑笠”的意思是？",
                 "options": [
-                  "孤单，单独",
-                  "幼年丧父",
-                  "辜负，对不起",
-                  "古代王侯自称"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q5",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“孤舟蓑笠翁”中“翁”的意思是？",
-                "options": [
-                  "老人",
-                  "渔夫",
-                  "父亲",
-                  "丈夫"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q6",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“独钓寒江雪”中“独”的意思是？",
-                "options": [
-                  "独自，单独",
-                  "唯独，只有",
-                  "难道，岂",
-                  "老而无子"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q7",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“独钓寒江雪”中“寒”的意思是？",
-                "options": [
-                  "寒冷",
-                  "贫寒",
-                  "害怕",
-                  "冷却"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q8",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“千山鸟飞绝”中“飞”的意思是？",
-                "options": [
-                  "飞翔",
-                  "飞快",
-                  "意外地",
-                  "高扬"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“万径人踪灭”中“灭”的意思是？",
-                "options": [
-                  "消失，没有了",
-                  "熄灭",
-                  "消灭",
-                  "淹没"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q10",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“孤舟蓑笠翁”中“舟”的意思是？",
-                "options": [
-                  "船",
-                  "车",
-                  "桥",
-                  "岛"
-                ],
-                "answer": [
-                  0
+                  "蓑衣和斗笠",
+                  "蓑草和竹笠",
+                  "衰败和孤立",
+                  "蓑衣和竹篮"
                 ]
               }
             }
@@ -263,17 +171,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "所有的山上，鸟儿都飞走了，不见踪影。",
+                "content": "群山之中看不见一只飞鸟的影子。",
                 "options": [
                   "千山鸟飞绝",
                   "万径人踪灭",
                   "孤舟蓑笠翁",
                   "独钓寒江雪"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -281,17 +187,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“千山鸟飞绝”的意思是？",
                 "options": [
-                  "群山之中鸟儿都已飞走，不见踪影",
-                  "群山高耸，鸟儿无法飞越",
-                  "千座山上的鸟儿一齐飞向远方",
-                  "山间鸟儿飞得极高，难以看见"
-                ],
-                "answer": [
-                  0
+                  "群山之中看不见一只飞鸟的影子",
+                  "千座山峰上鸟儿飞到了最高处",
+                  "千山万岭的鸟儿都飞回了巢穴",
+                  "千山之中鸟儿的叫声完全消失"
                 ]
               }
             },
@@ -299,17 +203,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "所有的小路上，都没有人的脚印。",
+                "content": "所有小路上都没有人的脚印。",
                 "options": [
                   "万径人踪灭",
                   "千山鸟飞绝",
                   "孤舟蓑笠翁",
                   "独钓寒江雪"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -317,17 +219,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“万径人踪灭”的意思是？",
                 "options": [
-                  "条条小路上都没有人的脚印",
-                  "万条小路被人踩得消失了",
-                  "小路太多，人走不过来",
-                  "人把小路都开辟出来了"
-                ],
-                "answer": [
-                  0
+                  "所有小路上都没有人的脚印",
+                  "上万条小路都被大雪覆盖消失了",
+                  "万人走过的小路已被人遗忘",
+                  "万条小径上的人影渐渐远去"
                 ]
               }
             },
@@ -335,17 +235,15 @@
               "id": "s2l2q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "江上一只孤单的小船，船上坐着一位身披蓑衣、头戴斗笠的老人。",
+                "content": "一叶孤舟上坐着一位身披蓑衣、头戴斗笠的老翁。",
                 "options": [
                   "孤舟蓑笠翁",
+                  "独钓寒江雪",
                   "千山鸟飞绝",
-                  "万径人踪灭",
-                  "独钓寒江雪"
-                ],
-                "answer": [
-                  0
+                  "万径人踪灭"
                 ]
               }
             },
@@ -353,17 +251,15 @@
               "id": "s2l2q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“孤舟蓑笠翁”的意思是？",
                 "options": [
-                  "孤舟上一位披蓑戴笠的老翁",
-                  "孤舟上一位披蓑戴笠的少年",
-                  "孤舟上一位披蓑戴笠的妇人",
-                  "孤舟上一位披蓑戴笠的渔夫"
-                ],
-                "answer": [
-                  0
+                  "一叶孤舟上坐着一位身披蓑衣、头戴斗笠的老翁",
+                  "一只孤雁落在披蓑戴笠的老翁船头",
+                  "孤独的船夫戴着斗笠在江上漂泊",
+                  "一叶小舟上堆着蓑衣和斗笠"
                 ]
               }
             },
@@ -371,17 +267,15 @@
               "id": "s2l2q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "独自在寒冷的江面上垂钓，江上正下着雪。",
+                "content": "独自在寒冷的江面上垂钓，四周是漫天风雪。",
                 "options": [
                   "独钓寒江雪",
+                  "孤舟蓑笠翁",
                   "千山鸟飞绝",
-                  "万径人踪灭",
-                  "孤舟蓑笠翁"
-                ],
-                "answer": [
-                  0
+                  "万径人踪灭"
                 ]
               }
             },
@@ -389,76 +283,15 @@
               "id": "s2l2q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“独钓寒江雪”的意思是？",
                 "options": [
-                  "独自在寒冷的江雪中垂钓",
-                  "独自在寒冷的江边看雪",
-                  "独自在寒冷的江上划船",
-                  "独自在寒冷的江边等人"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "理解",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "千山鸟飞绝",
-                  "万径人踪灭"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q2",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "孤舟蓑笠翁",
-                  "独钓寒江雪"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "万径人踪灭",
-                  "千山鸟飞绝",
-                  "独钓寒江雪",
-                  "孤舟蓑笠翁"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "独钓寒江雪",
-                  "孤舟蓑笠翁",
-                  "千山鸟飞绝",
-                  "万径人踪灭"
+                  "独自在寒冷的江面上垂钓，四周是漫天风雪",
+                  "独自在寒冷的江边欣赏雪景",
+                  "孤独地钓起寒江中的积雪",
+                  "独自在雪后的江面上垂钓"
                 ]
               }
             }
@@ -483,10 +316,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "jué"
+                "show": false
               },
               "otherInfo": {
                 "content": "千山鸟飞__",
@@ -502,14 +340,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zōng"
+                "show": false
               },
               "otherInfo": {
-                "content": "万径人__灭",
-                "answer": "踪"
+                "content": "万__人踪灭",
+                "answer": "径"
               }
             },
             {
@@ -517,18 +360,23 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
-                  1
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "suō"
+                "show": false
               },
               "otherInfo": {
-                "content": "孤舟__笠翁",
-                "answer": "蓑"
+                "content": "万径人__灭",
+                "answer": "踪"
               }
             },
             {
@@ -540,14 +388,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "lì"
+                "show": false
               },
               "otherInfo": {
-                "content": "孤舟蓑__翁",
-                "answer": "笠"
+                "content": "__舟蓑笠翁",
+                "answer": "孤"
               }
             },
             {
@@ -556,17 +409,22 @@
               "covered": [
                 [
                   2,
-                  2
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "diào"
+                "show": false
               },
               "otherInfo": {
-                "content": "独__寒江雪",
-                "answer": "钓"
+                "content": "孤舟__笠翁",
+                "answer": "蓑"
               }
             },
             {
@@ -574,18 +432,23 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
                   1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "qiān"
+                "show": false
               },
               "otherInfo": {
-                "content": "__山鸟飞绝",
-                "answer": "千"
+                "content": "孤舟蓑__翁",
+                "answer": "笠"
               }
             },
             {
@@ -593,18 +456,23 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
                   2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "wàn"
+                "show": false
               },
               "otherInfo": {
-                "content": "__径人踪灭",
-                "answer": "万"
+                "content": "独__寒江雪",
+                "answer": "钓"
               }
             },
             {
@@ -613,17 +481,22 @@
               "covered": [
                 [
                   2,
-                  1
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "gū"
+                "show": false
               },
               "otherInfo": {
-                "content": "__舟蓑笠翁",
-                "answer": "孤"
+                "content": "独钓__江雪",
+                "answer": "寒"
               }
             },
             {
@@ -635,14 +508,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "hán"
+                "show": false
               },
               "otherInfo": {
-                "content": "独钓__江雪",
-                "answer": "寒"
+                "content": "独钓寒__雪",
+                "answer": "江"
               }
             },
             {
@@ -650,18 +528,23 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
                   2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "miè"
+                "show": false
               },
               "otherInfo": {
-                "content": "万径人踪__",
-                "answer": "灭"
+                "content": "独钓寒江__",
+                "answer": "雪"
               }
             }
           ]
@@ -685,6 +568,16 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -703,6 +596,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -716,6 +619,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -739,6 +652,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -753,33 +676,33 @@
         {
           "name": "默写",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "千山鸟飞绝，万径人踪灭。______，______",
-                "answer": "孤舟蓑笠翁，独钓寒江雪"
+                "lines": [
+                  "千山鸟飞绝",
+                  "万径人踪灭"
+                ]
               }
             },
             {
               "id": "s4l2q2",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
                   2,
@@ -790,13 +713,45 @@
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "千山鸟飞绝，万径人踪灭。______，______",
-                "answer": "孤舟蓑笠翁，独钓寒江雪"
+                "lines": [
+                  "孤舟蓑笠翁",
+                  "独钓寒江雪"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "千山鸟飞绝",
+                  "万径人踪灭",
+                  "孤舟蓑笠翁",
+                  "独钓寒江雪"
+                ]
               }
             }
           ]
@@ -804,20 +759,12 @@
         {
           "name": "默写",
           "id": "s4l3",
-          "shuffle": false,
+          "shuffle": true,
           "questions": [
             {
               "id": "s4l3q1",
-              "type": "order",
+              "type": "spell",
               "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
                 [
                   2,
                   1
@@ -827,18 +774,66 @@
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "独钓寒江雪",
-                  "千山鸟飞绝",
-                  "孤舟蓑笠翁",
-                  "万径人踪灭"
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "孤舟蓑笠翁，独钓寒江雪"
               }
             },
             {
               "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "孤舟蓑笠翁，独钓寒江雪"
+              }
+            }
+          ]
+        },
+        {
+          "name": "默写",
+          "id": "s4l4",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -858,18 +853,19 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
+                  "千山鸟飞绝",
                   "万径人踪灭",
                   "孤舟蓑笠翁",
-                  "千山鸟飞绝",
                   "独钓寒江雪"
                 ]
               }
             },
             {
-              "id": "s4l3q3",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -889,49 +885,19 @@
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "孤舟蓑笠翁",
-                  "独钓寒江雪",
-                  "千山鸟飞绝",
-                  "万径人踪灭"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q4",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
                   "千山鸟飞绝",
-                  "独钓寒江雪",
                   "万径人踪灭",
-                  "孤舟蓑笠翁"
+                  "孤舟蓑笠翁",
+                  "独钓寒江雪"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q3",
               "type": "order",
               "covered": [
                 [
@@ -951,13 +917,78 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "独钓寒江雪",
+                  "千山鸟飞绝",
                   "万径人踪灭",
                   "孤舟蓑笠翁",
-                  "千山鸟飞绝"
+                  "独钓寒江雪"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "千山鸟飞绝",
+                  "万径人踪灭",
+                  "孤舟蓑笠翁",
+                  "独钓寒江雪"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "千山鸟飞绝",
+                  "万径人踪灭",
+                  "孤舟蓑笠翁",
+                  "独钓寒江雪"
                 ]
               }
             }

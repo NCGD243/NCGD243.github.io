@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "感知",
+          "name": "朗读感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -68,7 +92,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "理解",
+          "name": "选词义（一）",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -76,6 +100,7 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“天门中断楚江开”中“中断”的意思是？",
@@ -83,10 +108,7 @@
                   "从中间断开",
                   "中途停止",
                   "断绝关系",
-                  "中间段落"
-                ],
-                "answer": [
-                  0
+                  "中间打断"
                 ]
               }
             },
@@ -94,17 +116,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“碧水东流至此回”中“回”的意思是？",
+                "content": "“天门中断楚江开”中“开”的意思是？",
                 "options": [
-                  "回旋，掉转方向",
-                  "返回原地",
-                  "回答",
-                  "回头"
-                ],
-                "answer": [
-                  0
+                  "打开，指江水冲开天门山",
+                  "开始",
+                  "开阔",
+                  "开放"
                 ]
               }
             },
@@ -112,6 +132,23 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“碧水东流至此回”中“回”的意思是？",
+                "options": [
+                  "回旋，掉转方向",
+                  "返回",
+                  "回答",
+                  "回头"
+                ]
+              }
+            },
+            {
+              "id": "s2l1q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“两岸青山相对出”中“出”的意思是？",
@@ -120,34 +157,13 @@
                   "出来",
                   "出发",
                   "出产"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q4",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“孤帆一片日边来”中“孤帆”的意思是？",
-                "options": [
-                  "一只小船",
-                  "孤独的帆布",
-                  "孤单的船夫",
-                  "一片孤云"
-                ],
-                "answer": [
-                  0
                 ]
               }
             }
           ]
         },
         {
-          "name": "理解",
+          "name": "选诗句与选意思",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -155,6 +171,7 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
                 "content": "天门山从中间断开，楚江从断口奔涌而出。",
@@ -163,9 +180,6 @@
                   "碧水东流至此回",
                   "两岸青山相对出",
                   "孤帆一片日边来"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -173,17 +187,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“碧水东流至此回”的意思是？",
+                "content": "“天门中断楚江开”的意思是？",
                 "options": [
-                  "碧绿的江水向东流到这里回旋",
-                  "碧绿的江水向东流到这里返回故乡",
-                  "碧绿的江水向东流到这里汇入大海",
-                  "碧绿的江水向东流到这里停止不前"
-                ],
-                "answer": [
-                  0
+                  "天门山从中间断开，楚江从断口奔涌而出",
+                  "天门山从中间断开，楚江从断口缓缓流过",
+                  "天门山从中间断开，楚江从断口向北流去",
+                  "天门山从中间断开，楚江从断口向西流去"
                 ]
               }
             },
@@ -191,17 +203,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "两岸的青山相对耸立，仿佛迎面扑来。",
+                "content": "碧绿的江水向东流到这里回旋。",
                 "options": [
-                  "两岸青山相对出",
+                  "碧水东流至此回",
                   "天门中断楚江开",
-                  "孤帆一片日边来",
-                  "碧水东流至此回"
-                ],
-                "answer": [
-                  0
+                  "两岸青山相对出",
+                  "孤帆一片日边来"
                 ]
               }
             },
@@ -209,110 +219,79 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“孤帆一片日边来”的意思是？",
+                "content": "“碧水东流至此回”的意思是？",
                 "options": [
-                  "一片孤帆从太阳升起的地方驶来",
-                  "一片孤帆从太阳落下的地方驶来",
-                  "一片孤帆从日边驶向远方",
-                  "一片孤帆在日光下渐渐消失"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "理解",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "楚江开",
-                  "天门中断"
+                  "碧绿的江水向东流到这里回旋",
+                  "碧绿的江水向东流到这里返回",
+                  "碧绿的江水向西流到这里回旋",
+                  "碧绿的江水向东流到这里停止"
                 ]
               }
             },
             {
-              "id": "s2l3q2",
-              "type": "order",
+              "id": "s2l2q5",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "lines": [
-                  "至此回",
-                  "碧水东流"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "相对出",
-                  "两岸青山"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "日边来",
-                  "孤帆一片"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q5",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
+                "content": "两岸的青山相对耸立出现。",
+                "options": [
+                  "两岸青山相对出",
+                  "天门中断楚江开",
                   "碧水东流至此回",
-                  "天门中断楚江开"
+                  "孤帆一片日边来"
                 ]
               }
             },
             {
-              "id": "s2l3q6",
-              "type": "order",
+              "id": "s2l2q6",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
+                "content": "“两岸青山相对出”的意思是？",
+                "options": [
+                  "两岸的青山相对耸立出现",
+                  "两岸的青山相对着退去",
+                  "两岸的青山相对着移动",
+                  "两岸的青山相对着消失"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q7",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "一叶孤舟从太阳升起的地方驶来。",
+                "options": [
                   "孤帆一片日边来",
+                  "天门中断楚江开",
+                  "碧水东流至此回",
                   "两岸青山相对出"
                 ]
               }
             },
             {
-              "id": "s2l3q7",
-              "type": "order",
+              "id": "s2l2q8",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
-                  "孤帆一片日边来",
-                  "天门中断楚江开",
-                  "两岸青山相对出",
-                  "碧水东流至此回"
+                "content": "“孤帆一片日边来”的意思是？",
+                "options": [
+                  "一叶孤舟从太阳升起的地方驶来",
+                  "一叶孤舟从太阳落下的地方驶来",
+                  "一叶孤舟从月亮升起的地方驶来",
+                  "一叶孤舟从太阳升起的地方驶去"
                 ]
               }
             }
@@ -324,7 +303,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -337,14 +316,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhōng"
+                "show": false
               },
               "otherInfo": {
-                "content": "天门__断楚江开",
-                "answer": "中"
+                "content": "天门中__楚江开",
+                "answer": "断"
               }
             },
             {
@@ -356,14 +340,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "liú"
+                "show": false
               },
               "otherInfo": {
-                "content": "碧水东__至此回",
-                "answer": "流"
+                "content": "碧水东流至此__",
+                "answer": "回"
               }
             },
             {
@@ -375,10 +364,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "chū"
+                "show": false
               },
               "otherInfo": {
                 "content": "两岸青山相对__",
@@ -394,14 +388,163 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "lái"
+                "show": false
               },
               "otherInfo": {
                 "content": "孤帆一片日边__",
                 "answer": "来"
+              }
+            },
+            {
+              "id": "s3l1q5",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "天门中断楚江__",
+                "answer": "开"
+              }
+            },
+            {
+              "id": "s3l1q6",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "碧水东流__此回",
+                "answer": "至"
+              }
+            },
+            {
+              "id": "s3l1q7",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "两岸青山__对出",
+                "answer": "相"
+              }
+            },
+            {
+              "id": "s3l1q8",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "孤帆__片日边来",
+                "answer": "一"
+              }
+            },
+            {
+              "id": "s3l1q9",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "天门中断__江开",
+                "answer": "楚"
+              }
+            },
+            {
+              "id": "s3l1q10",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "孤帆一片__边来",
+                "answer": "日"
               }
             }
           ]
@@ -412,7 +555,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "默写",
+          "name": "上下句填空",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -420,6 +563,16 @@
               "id": "s4l1q1",
               "type": "spell",
               "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
                 [
                   1,
                   2
@@ -443,6 +596,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -456,6 +619,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -479,6 +652,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -491,12 +674,127 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "排序",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "天门中断楚江开",
+                  "碧水东流至此回"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q2",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "两岸青山相对出",
+                  "孤帆一片日边来"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "天门中断楚江开",
+                  "碧水东流至此回",
+                  "两岸青山相对出",
+                  "孤帆一片日边来"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "天门中断楚江开",
+                  "碧水东流至此回",
+                  "两岸青山相对出",
+                  "孤帆一片日边来"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "联句填空",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
               "type": "spell",
               "covered": [
                 [
@@ -508,24 +806,66 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "天门中断楚江开，碧水东流至此回。______，______",
+                "content": "第1联。______",
+                "answer": "两岸青山相对出，孤帆一片日边来"
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
                 "answer": "两岸青山相对出，孤帆一片日边来"
               }
             }
           ]
         },
         {
-          "name": "默写",
-          "id": "s4l3",
+          "name": "全诗排序",
+          "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
-              "id": "s4l3q1",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -545,136 +885,141 @@
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "孤帆一片日边来",
-                  "天门中断楚江开",
-                  "两岸青山相对出",
-                  "碧水东流至此回"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q2",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "碧水东流至此回",
-                  "孤帆一片日边来",
-                  "天门中断楚江开",
-                  "两岸青山相对出"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q3",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "两岸青山相对出",
-                  "碧水东流至此回",
-                  "孤帆一片日边来",
-                  "天门中断楚江开"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q4",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
                   "天门中断楚江开",
-                  "孤帆一片日边来",
-                  "碧水东流至此回",
-                  "两岸青山相对出"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q5",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
                   "碧水东流至此回",
                   "两岸青山相对出",
+                  "孤帆一片日边来"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q2",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
                   "天门中断楚江开",
+                  "碧水东流至此回",
+                  "两岸青山相对出",
+                  "孤帆一片日边来"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "天门中断楚江开",
+                  "碧水东流至此回",
+                  "两岸青山相对出",
+                  "孤帆一片日边来"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "天门中断楚江开",
+                  "碧水东流至此回",
+                  "两岸青山相对出",
+                  "孤帆一片日边来"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "天门中断楚江开",
+                  "碧水东流至此回",
+                  "两岸青山相对出",
                   "孤帆一片日边来"
                 ]
               }

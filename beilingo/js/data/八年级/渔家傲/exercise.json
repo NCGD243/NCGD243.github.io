@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "朗读",
+          "name": "感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -12,104 +12,152 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "sāi xià qiū lái fēng jǐng yì"
+                "pinyin": "tiān jiē yún tāo lián xiǎo wù"
               },
               "otherInfo": {
-                "line": "塞下秋来风景异"
+                "line": "天接云涛连晓雾"
               }
             },
             {
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "héng yáng yàn qù wú liú yì"
+                "pinyin": "xīng hé yù zhuǎn qiān fān wǔ"
               },
               "otherInfo": {
-                "line": "衡阳雁去无留意"
+                "line": "星河欲转千帆舞"
               }
             },
             {
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "sì miàn biān shēng lián jiǎo qǐ"
+                "pinyin": "fǎng fú mèng hún guī dì suǒ"
               },
               "otherInfo": {
-                "line": "四面边声连角起"
+                "line": "仿佛梦魂归帝所"
               }
             },
             {
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "qiān zhàng lǐ cháng yān luò rì gū chéng bì"
+                "pinyin": "wén tiān yǔ yīn qín wèn wǒ guī hé chù"
               },
               "otherInfo": {
-                "line": "千嶂里长烟落日孤城闭"
+                "line": "闻天语，殷勤问我归何处"
               }
             },
             {
               "id": "s1l1q5",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "zhuó jiǔ yī bēi jiā wàn lǐ"
+                "pinyin": "wǒ bào lù cháng jiē rì mù"
               },
               "otherInfo": {
-                "line": "浊酒一杯家万里"
+                "line": "我报路长嗟日暮"
               }
             },
             {
               "id": "s1l1q6",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "yān rán wèi lè guī wú jì"
+                "pinyin": "xué shī màn yǒu jīng rén jù"
               },
               "otherInfo": {
-                "line": "燕然未勒归无计"
+                "line": "学诗谩有惊人句"
               }
             },
             {
               "id": "s1l1q7",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "qiāng guǎn yōu yōu shuāng mǎn dì"
+                "pinyin": "jiǔ wàn lǐ fēng péng zhèng jǔ"
               },
               "otherInfo": {
-                "line": "羌管悠悠霜满地"
+                "line": "九万里风鹏正举"
               }
             },
             {
               "id": "s1l1q8",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "rén bù mèi jiāng jūn bái fà zhēng fū lèi"
+                "pinyin": "fēng xiū zhù péng zhōu chuī qǔ sān shān qù"
               },
               "otherInfo": {
-                "line": "人不寐将军白发征夫泪"
+                "line": "风休住，蓬舟吹取三山去"
               }
             }
           ]
@@ -128,17 +176,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“塞下秋来风景异”中“异”的意思是？",
+                "content": "“天接云涛连晓雾”中“云涛”的意思是？",
                 "options": [
-                  "不同",
-                  "奇异",
-                  "惊异",
-                  "分开"
-                ],
-                "answer": [
-                  0
+                  "如波涛翻滚的云",
+                  "云中的波涛",
+                  "云和涛两种景物",
+                  "云朵像棉花"
                 ]
               }
             },
@@ -146,17 +192,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“衡阳雁去无留意”中“去”的意思是？",
+                "content": "“星河欲转千帆舞”中“星河”的意思是？",
                 "options": [
-                  "离开",
-                  "前往",
-                  "除去",
-                  "距离"
-                ],
-                "answer": [
-                  0
+                  "银河",
+                  "星星和河流",
+                  "河的名字",
+                  "流星"
                 ]
               }
             },
@@ -164,17 +208,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“四面边声连角起”中“角”的意思是？",
+                "content": "“仿佛梦魂归帝所”中“帝所”的意思是？",
                 "options": [
-                  "号角",
-                  "角落",
-                  "角逐",
-                  "角度"
-                ],
-                "answer": [
-                  0
+                  "天帝居住的地方",
+                  "皇帝办公的地方",
+                  "帝都",
+                  "神仙的住所"
                 ]
               }
             },
@@ -182,17 +224,15 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“千嶂里”中“嶂”的意思是？",
+                "content": "“闻天语，殷勤问我归何处”中“殷勤”的意思是？",
                 "options": [
-                  "像屏障一样的山峰",
-                  "高耸的城墙",
-                  "浓密的树林",
-                  "曲折的河流"
-                ],
-                "answer": [
-                  0
+                  "情意恳切",
+                  "勤劳",
+                  "频繁",
+                  "热情招待"
                 ]
               }
             },
@@ -200,17 +240,15 @@
               "id": "s2l1q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“浊酒一杯家万里”中“浊酒”的意思是？",
+                "content": "“我报路长嗟日暮”中“嗟”的意思是？",
                 "options": [
-                  "未滤清的酒",
-                  "浑浊的河水",
-                  "浓烈的茶",
-                  "粗劣的饭"
-                ],
-                "answer": [
-                  0
+                  "叹息",
+                  "赞叹",
+                  "呼唤",
+                  "答应"
                 ]
               }
             },
@@ -218,17 +256,15 @@
               "id": "s2l1q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“燕然未勒归无计”中“勒”的意思是？",
+                "content": "“学诗谩有惊人句”中“谩”的意思是？",
                 "options": [
-                  "刻石记功",
-                  "勒紧缰绳",
-                  "约束",
-                  "统率"
-                ],
-                "answer": [
-                  0
+                  "徒然",
+                  "轻慢",
+                  "欺骗",
+                  "漫长"
                 ]
               }
             },
@@ -236,17 +272,15 @@
               "id": "s2l1q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“羌管悠悠霜满地”中“悠悠”的意思是？",
+                "content": "“九万里风鹏正举”中“举”的意思是？",
                 "options": [
-                  "声音绵长不断",
-                  "悠闲自在",
-                  "忧思不绝",
-                  "遥远漫长"
-                ],
-                "answer": [
-                  0
+                  "高飞",
+                  "举起",
+                  "推举",
+                  "全部"
                 ]
               }
             },
@@ -254,53 +288,15 @@
               "id": "s2l1q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“人不寐”中“寐”的意思是？",
+                "content": "“风休住，蓬舟吹取三山去”中“三山”的意思是？",
                 "options": [
-                  "睡觉",
-                  "休息",
-                  "醒来",
-                  "沉思"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“将军白发征夫泪”中“征夫”的意思是？",
-                "options": [
-                  "出征的士兵",
-                  "远行的商人",
-                  "服役的农夫",
-                  "流浪的百姓"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q10",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“长烟落日孤城闭”中“长烟”的意思是？",
-                "options": [
-                  "大片的烟雾",
-                  "长长的炊烟",
-                  "远处的云气",
-                  "升腾的狼烟"
-                ],
-                "answer": [
-                  0
+                  "神话中的三座仙山",
+                  "三座山的总称",
+                  "三座名山",
+                  "三山岛"
                 ]
               }
             }
@@ -315,17 +311,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "边塞的秋天到了，这里的风光与中原大不相同。",
+                "content": "天空连接着如波涛翻滚的云，又连着拂晓的雾气。",
                 "options": [
-                  "塞下秋来风景异",
-                  "衡阳雁去无留意",
-                  "四面边声连角起",
-                  "浊酒一杯家万里"
-                ],
-                "answer": [
-                  0
+                  "天接云涛连晓雾",
+                  "星河欲转千帆舞",
+                  "仿佛梦魂归帝所",
+                  "我报路长嗟日暮"
                 ]
               }
             },
@@ -333,17 +327,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“衡阳雁去无留意”的意思是？",
+                "content": "“天接云涛连晓雾”的意思是？",
                 "options": [
-                  "大雁飞往衡阳，毫无留恋之意",
-                  "大雁飞到衡阳后，不再向南飞去",
-                  "衡阳的大雁离去，没有留下音信",
-                  "大雁离开衡阳，心中没有牵挂"
-                ],
-                "answer": [
-                  0
+                  "天空连接着如波涛翻滚的云，又连着拂晓的雾气",
+                  "天空连接着云朵，又连着傍晚的雾气",
+                  "天空连接着云涛，又连着清晨的露水",
+                  "天边涌起云涛，连接着拂晓的星光"
                 ]
               }
             },
@@ -351,17 +343,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "层峦叠嶂之中，落日孤城紧闭城门。",
+                "content": "银河欲转，千帆如舞。",
                 "options": [
-                  "千嶂里长烟落日孤城闭",
-                  "塞下秋来风景异",
-                  "羌管悠悠霜满地",
-                  "燕然未勒归无计"
-                ],
-                "answer": [
-                  0
+                  "星河欲转千帆舞",
+                  "天接云涛连晓雾",
+                  "仿佛梦魂归帝所",
+                  "九万里风鹏正举"
                 ]
               }
             },
@@ -369,17 +359,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“四面边声连角起”的意思是？",
+                "content": "“星河欲转千帆舞”的意思是？",
                 "options": [
-                  "四面的边地声响随着号角声响起",
-                  "四面的边民接连吹响号角",
-                  "四面的军队连成一片，号角震天",
-                  "四面的风声夹杂着号角声传来"
-                ],
-                "answer": [
-                  0
+                  "银河欲转，千帆如舞",
+                  "星河转动，千帆飞舞",
+                  "银河欲落，千帆竞发",
+                  "星河欲转，千帆停泊"
                 ]
               }
             },
@@ -387,17 +375,15 @@
               "id": "s2l2q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "饮下一杯浊酒，思念着万里之外的家乡。",
+                "content": "仿佛梦魂归到天帝居住的地方。",
                 "options": [
-                  "浊酒一杯家万里",
-                  "羌管悠悠霜满地",
-                  "人不寐将军白发征夫泪",
-                  "衡阳雁去无留意"
-                ],
-                "answer": [
-                  0
+                  "仿佛梦魂归帝所",
+                  "闻天语，殷勤问我归何处",
+                  "我报路长嗟日暮",
+                  "风休住，蓬舟吹取三山去"
                 ]
               }
             },
@@ -405,17 +391,15 @@
               "id": "s2l2q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“燕然未勒归无计”的意思是？",
+                "content": "“仿佛梦魂归帝所”的意思是？",
                 "options": [
-                  "尚未刻石记功，无法计划归乡",
-                  "燕然山还没有攻下，归途无计可施",
-                  "没有在燕然山勒马，归期难以确定",
-                  "燕然山未刻字，归乡没有盘缠"
-                ],
-                "answer": [
-                  0
+                  "仿佛梦魂归到天帝居住的地方",
+                  "仿佛梦魂回到皇帝所在的地方",
+                  "仿佛梦魂归到神仙居住的岛",
+                  "仿佛梦魂回到故乡"
                 ]
               }
             },
@@ -423,17 +407,15 @@
               "id": "s2l2q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "羌笛声悠长，寒霜铺满大地。",
+                "content": "听到天帝说话，情意恳切地问我回到哪里去。",
                 "options": [
-                  "羌管悠悠霜满地",
-                  "四面边声连角起",
-                  "千嶂里长烟落日孤城闭",
-                  "塞下秋来风景异"
-                ],
-                "answer": [
-                  0
+                  "闻天语，殷勤问我归何处",
+                  "仿佛梦魂归帝所",
+                  "我报路长嗟日暮",
+                  "九万里风鹏正举"
                 ]
               }
             },
@@ -441,132 +423,143 @@
               "id": "s2l2q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“人不寐将军白发征夫泪”的意思是？",
+                "content": "“闻天语，殷勤问我归何处”的意思是？",
                 "options": [
-                  "将士们都无法入睡，将军白了头发，士兵流下眼泪",
-                  "人们都不睡觉，将军白发苍苍，征夫泪流满面",
-                  "士兵们夜不能寐，将军年老发白，征夫暗自落泪",
-                  "将士们难以入眠，将军愁白了头，征夫思乡流泪"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "排序",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "衡阳雁去无留意",
-                  "塞下秋来风景异"
+                  "听到天帝说话，情意恳切地问我回到哪里去",
+                  "听到天帝说话，热情地问我从哪里来",
+                  "听到天帝说话，频繁地问我住在何处",
+                  "听到天帝说话，恳切地问我是否回去"
                 ]
               }
             },
             {
-              "id": "s2l3q2",
-              "type": "order",
+              "id": "s2l2q9",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "lines": [
-                  "千嶂里长烟落日孤城闭",
-                  "四面边声连角起"
+                "content": "我回答路途漫长，感叹天色已晚。",
+                "options": [
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句",
+                  "闻天语，殷勤问我归何处",
+                  "风休住，蓬舟吹取三山去"
                 ]
               }
             },
             {
-              "id": "s2l3q3",
-              "type": "order",
+              "id": "s2l2q10",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
-                  "燕然未勒归无计",
-                  "浊酒一杯家万里"
+                "content": "“我报路长嗟日暮”的意思是？",
+                "options": [
+                  "我回答路途漫长，感叹天色已晚",
+                  "我报告路途遥远，感叹太阳落山",
+                  "我回答路途漫长，叹息时间还早",
+                  "我抱怨路途漫长，感叹天色已晚"
                 ]
               }
             },
             {
-              "id": "s2l3q4",
-              "type": "order",
+              "id": "s2l2q11",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "lines": [
-                  "人不寐将军白发征夫泪",
-                  "羌管悠悠霜满地"
+                "content": "学诗徒然有惊人的诗句。",
+                "options": [
+                  "学诗谩有惊人句",
+                  "我报路长嗟日暮",
+                  "九万里风鹏正举",
+                  "天接云涛连晓雾"
                 ]
               }
             },
             {
-              "id": "s2l3q5",
-              "type": "order",
+              "id": "s2l2q12",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
-                  "四面边声连角起",
-                  "塞下秋来风景异",
-                  "衡阳雁去无留意",
-                  "千嶂里长烟落日孤城闭"
+                "content": "“学诗谩有惊人句”的意思是？",
+                "options": [
+                  "学诗徒然有惊人的诗句",
+                  "学诗轻慢地写出惊人的诗句",
+                  "学诗欺骗人有惊人的诗句",
+                  "学诗漫长地写出惊人的诗句"
                 ]
               }
             },
             {
-              "id": "s2l3q6",
-              "type": "order",
+              "id": "s2l2q13",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "lines": [
-                  "燕然未勒归无计",
-                  "千嶂里长烟落日孤城闭",
-                  "浊酒一杯家万里",
-                  "四面边声连角起"
+                "content": "九万里长风，大鹏正高飞。",
+                "options": [
+                  "九万里风鹏正举",
+                  "风休住，蓬舟吹取三山去",
+                  "星河欲转千帆舞",
+                  "仿佛梦魂归帝所"
                 ]
               }
             },
             {
-              "id": "s2l3q7",
-              "type": "order",
+              "id": "s2l2q14",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
-                  "羌管悠悠霜满地",
-                  "燕然未勒归无计",
-                  "人不寐将军白发征夫泪",
-                  "浊酒一杯家万里"
+                "content": "“九万里风鹏正举”的意思是？",
+                "options": [
+                  "九万里长风，大鹏正高飞",
+                  "九万里长风，大鹏正举起",
+                  "九万里高空，大鹏正推举",
+                  "九万里长风，大鹏正全部"
                 ]
               }
             },
             {
-              "id": "s2l3q8",
-              "type": "order",
+              "id": "s2l2q15",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "lines": [
-                  "人不寐将军白发征夫泪",
-                  "塞下秋来风景异",
-                  "羌管悠悠霜满地",
-                  "衡阳雁去无留意",
-                  "燕然未勒归无计",
-                  "千嶂里长烟落日孤城闭",
-                  "浊酒一杯家万里",
-                  "四面边声连角起"
+                "content": "风不要停住，把我的蓬舟吹到三座仙山去。",
+                "options": [
+                  "风休住，蓬舟吹取三山去",
+                  "九万里风鹏正举",
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q16",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“风休住，蓬舟吹取三山去”的意思是？",
+                "options": [
+                  "风不要停住，把我的蓬舟吹到三座仙山去",
+                  "风停下来，把我的蓬舟吹到三座山去",
+                  "风不要停住，把我的蓬舟吹到三山岛去",
+                  "风休息了，把我的蓬舟吹到三座仙山去"
                 ]
               }
             }
@@ -578,7 +571,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "填写句子",
+          "name": "字形",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -591,14 +584,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "sāi"
+                "show": false
               },
               "otherInfo": {
-                "content": "__下秋来风景异",
-                "answer": "塞"
+                "content": "天接云__连晓雾",
+                "answer": "涛"
               }
             },
             {
@@ -610,14 +608,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yàn"
+                "show": false
               },
               "otherInfo": {
-                "content": "衡阳__去无留意",
-                "answer": "雁"
+                "content": "星河欲转千__舞",
+                "answer": "帆"
               }
             },
             {
@@ -629,14 +632,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "jiǎo"
+                "show": false
               },
               "otherInfo": {
-                "content": "四面边声连__起",
-                "answer": "角"
+                "content": "仿佛梦魂归__所",
+                "answer": "帝"
               }
             },
             {
@@ -648,14 +656,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhàng"
+                "show": false
               },
               "otherInfo": {
-                "content": "千__里长烟落日孤城闭",
-                "answer": "嶂"
+                "content": "闻天语，__勤问我归何处",
+                "answer": "殷"
               }
             },
             {
@@ -667,14 +680,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhuó"
+                "show": false
               },
               "otherInfo": {
-                "content": "__酒一杯家万里",
-                "answer": "浊"
+                "content": "我报路长__日暮",
+                "answer": "嗟"
               }
             },
             {
@@ -686,14 +704,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "lè"
+                "show": false
               },
               "otherInfo": {
-                "content": "燕然未__归无计",
-                "answer": "勒"
+                "content": "学诗__有惊人句",
+                "answer": "谩"
               }
             },
             {
@@ -705,14 +728,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "qiāng"
+                "show": false
               },
               "otherInfo": {
-                "content": "__管悠悠霜满地",
-                "answer": "羌"
+                "content": "九万里风__正举",
+                "answer": "鹏"
               }
             },
             {
@@ -724,20 +752,7 @@
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "mèi"
-              },
-              "otherInfo": {
-                "content": "人不__将军白发征夫泪",
-                "answer": "寐"
-              }
-            },
-            {
-              "id": "s3l1q9",
-              "type": "spell",
-              "covered": [
+              "highlighted": [
                 [
                   4,
                   2
@@ -745,31 +760,11 @@
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "fà"
+                "show": false
               },
               "otherInfo": {
-                "content": "人不寐将军白__征夫泪",
-                "answer": "发"
-              }
-            },
-            {
-              "id": "s3l1q10",
-              "type": "spell",
-              "covered": [
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "bì"
-              },
-              "otherInfo": {
-                "content": "千嶂里长烟落日孤城__",
-                "answer": "闭"
+                "content": "风休住，__舟吹取三山去",
+                "answer": "蓬"
               }
             }
           ]
@@ -780,7 +775,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "上下句填空",
+          "name": "默写填空",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -793,13 +788,23 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "塞下秋来风景异，______",
-                "answer": "衡阳雁去无留意"
+                "content": "天接云涛连晓雾，______",
+                "answer": "星河欲转千帆舞"
               }
             },
             {
@@ -811,13 +816,23 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "______，衡阳雁去无留意",
-                "answer": "塞下秋来风景异"
+                "content": "______，星河欲转千帆舞",
+                "answer": "天接云涛连晓雾"
               }
             },
             {
@@ -829,13 +844,23 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "四面边声连角起，______",
-                "answer": "千嶂里长烟落日孤城闭"
+                "content": "仿佛梦魂归帝所，______",
+                "answer": "闻天语，殷勤问我归何处"
               }
             },
             {
@@ -847,13 +872,23 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "______，千嶂里长烟落日孤城闭",
-                "answer": "四面边声连角起"
+                "content": "______，闻天语，殷勤问我归何处",
+                "answer": "仿佛梦魂归帝所"
               }
             },
             {
@@ -865,13 +900,23 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "浊酒一杯家万里，______",
-                "answer": "燕然未勒归无计"
+                "content": "我报路长嗟日暮，______",
+                "answer": "学诗谩有惊人句"
               }
             },
             {
@@ -883,13 +928,23 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "______，燕然未勒归无计",
-                "answer": "浊酒一杯家万里"
+                "content": "______，学诗谩有惊人句",
+                "answer": "我报路长嗟日暮"
               }
             },
             {
@@ -901,13 +956,23 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "羌管悠悠霜满地，______",
-                "answer": "人不寐将军白发征夫泪"
+                "content": "九万里风鹏正举，______",
+                "answer": "风休住，蓬舟吹取三山去"
               }
             },
             {
@@ -919,90 +984,341 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "______，人不寐将军白发征夫泪",
-                "answer": "羌管悠悠霜满地"
+                "content": "______，风休住，蓬舟吹取三山去",
+                "answer": "九万里风鹏正举"
               }
             }
           ]
         },
         {
-          "name": "联句填空",
+          "name": "排序",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "塞下秋来风景异，衡阳雁去无留意。______，______",
-                "answer": "四面边声连角起，千嶂里长烟落日孤城闭"
+                "lines": [
+                  "天接云涛连晓雾",
+                  "星河欲转千帆舞"
+                ]
               }
             },
             {
               "id": "s4l2q2",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  3,
+                  2,
                   1
                 ],
                 [
-                  3,
+                  2,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "四面边声连角起，千嶂里长烟落日孤城闭。______，______",
-                "answer": "浊酒一杯家万里，燕然未勒归无计"
+                "lines": [
+                  "仿佛梦魂归帝所",
+                  "闻天语，殷勤问我归何处"
+                ]
               }
             },
             {
               "id": "s4l2q3",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  4,
+                  3,
                   1
                 ],
                 [
-                  4,
+                  3,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "浊酒一杯家万里，燕然未勒归无计。______，______",
-                "answer": "羌管悠悠霜满地，人不寐将军白发征夫泪"
+                "lines": [
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句"
+                ]
               }
             },
             {
               "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "九万里风鹏正举",
+                  "风休住，蓬舟吹取三山去"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "天接云涛连晓雾",
+                  "星河欲转千帆舞",
+                  "仿佛梦魂归帝所",
+                  "闻天语，殷勤问我归何处"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q6",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "仿佛梦魂归帝所",
+                  "闻天语，殷勤问我归何处",
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q7",
+              "type": "order",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句",
+                  "九万里风鹏正举",
+                  "风休住，蓬舟吹取三山去"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q8",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "天接云涛连晓雾",
+                  "星河欲转千帆舞",
+                  "仿佛梦魂归帝所",
+                  "闻天语，殷勤问我归何处",
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句",
+                  "九万里风鹏正举",
+                  "风休住，蓬舟吹取三山去"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "联句默写",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "仿佛梦魂归帝所，闻天语，殷勤问我归何处"
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第2联。______",
+                "answer": "我报路长嗟日暮，学诗谩有惊人句"
+              }
+            },
+            {
+              "id": "s4l3q3",
               "type": "spell",
               "covered": [
                 [
@@ -1014,24 +1330,66 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "浊酒一杯家万里，燕然未勒归无计。______，______",
-                "answer": "羌管悠悠霜满地，人不寐将军白发征夫泪"
+                "content": "第3联。______",
+                "answer": "九万里风鹏正举，风休住，蓬舟吹取三山去"
+              }
+            },
+            {
+              "id": "s4l3q4",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第3联。______",
+                "answer": "九万里风鹏正举，风休住，蓬舟吹取三山去"
               }
             }
           ]
         },
         {
           "name": "全诗排序",
-          "id": "s4l3",
+          "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
-              "id": "s4l3q1",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -1067,22 +1425,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "千嶂里长烟落日孤城闭",
-                  "人不寐将军白发征夫泪",
-                  "塞下秋来风景异",
-                  "燕然未勒归无计",
-                  "四面边声连角起",
-                  "浊酒一杯家万里",
-                  "衡阳雁去无留意",
-                  "羌管悠悠霜满地"
+                  "天接云涛连晓雾",
+                  "星河欲转千帆舞",
+                  "仿佛梦魂归帝所",
+                  "闻天语，殷勤问我归何处",
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句",
+                  "九万里风鹏正举",
+                  "风休住，蓬舟吹取三山去"
                 ]
               }
             },
             {
-              "id": "s4l3q2",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -1118,22 +1477,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "羌管悠悠霜满地",
-                  "衡阳雁去无留意",
-                  "燕然未勒归无计",
-                  "塞下秋来风景异",
-                  "人不寐将军白发征夫泪",
-                  "四面边声连角起",
-                  "浊酒一杯家万里",
-                  "千嶂里长烟落日孤城闭"
+                  "天接云涛连晓雾",
+                  "星河欲转千帆舞",
+                  "仿佛梦魂归帝所",
+                  "闻天语，殷勤问我归何处",
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句",
+                  "九万里风鹏正举",
+                  "风休住，蓬舟吹取三山去"
                 ]
               }
             },
             {
-              "id": "s4l3q3",
+              "id": "s4l4q3",
               "type": "order",
               "covered": [
                 [
@@ -1169,22 +1529,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "浊酒一杯家万里",
-                  "千嶂里长烟落日孤城闭",
-                  "人不寐将军白发征夫泪",
-                  "塞下秋来风景异",
-                  "羌管悠悠霜满地",
-                  "衡阳雁去无留意",
-                  "四面边声连角起",
-                  "燕然未勒归无计"
+                  "天接云涛连晓雾",
+                  "星河欲转千帆舞",
+                  "仿佛梦魂归帝所",
+                  "闻天语，殷勤问我归何处",
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句",
+                  "九万里风鹏正举",
+                  "风休住，蓬舟吹取三山去"
                 ]
               }
             },
             {
-              "id": "s4l3q4",
+              "id": "s4l4q4",
               "type": "order",
               "covered": [
                 [
@@ -1220,22 +1581,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "四面边声连角起",
-                  "羌管悠悠霜满地",
-                  "衡阳雁去无留意",
-                  "燕然未勒归无计",
-                  "塞下秋来风景异",
-                  "人不寐将军白发征夫泪",
-                  "千嶂里长烟落日孤城闭",
-                  "浊酒一杯家万里"
+                  "天接云涛连晓雾",
+                  "星河欲转千帆舞",
+                  "仿佛梦魂归帝所",
+                  "闻天语，殷勤问我归何处",
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句",
+                  "九万里风鹏正举",
+                  "风休住，蓬舟吹取三山去"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q5",
               "type": "order",
               "covered": [
                 [
@@ -1271,17 +1633,18 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "燕然未勒归无计",
-                  "塞下秋来风景异",
-                  "人不寐将军白发征夫泪",
-                  "四面边声连角起",
-                  "衡阳雁去无留意",
-                  "浊酒一杯家万里",
-                  "羌管悠悠霜满地",
-                  "千嶂里长烟落日孤城闭"
+                  "天接云涛连晓雾",
+                  "星河欲转千帆舞",
+                  "仿佛梦魂归帝所",
+                  "闻天语，殷勤问我归何处",
+                  "我报路长嗟日暮",
+                  "学诗谩有惊人句",
+                  "九万里风鹏正举",
+                  "风休住，蓬舟吹取三山去"
                 ]
               }
             }

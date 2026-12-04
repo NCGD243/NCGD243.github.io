@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -76,17 +100,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“敕勒川”的意思是？",
+                "content": "“敕勒川”中“川”的意思是？",
                 "options": [
-                  "敕勒族居住的平原",
-                  "皇帝下令开凿的河川",
-                  "北方边境的关隘",
-                  "草原上的湖泊"
-                ],
-                "answer": [
-                  0
+                  "平原",
+                  "河流",
+                  "山川",
+                  "道路"
                 ]
               }
             },
@@ -94,17 +116,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“阴山”的意思是？",
+                "content": "“阴山下”中“阴”的意思是？",
                 "options": [
-                  "北方的山脉名",
-                  "太阳照不到的山坡",
-                  "背阴处的土丘",
-                  "终年积雪的高山"
-                ],
-                "answer": [
-                  0
+                  "山的北面",
+                  "阴天",
+                  "阴影",
+                  "阴险"
                 ]
               }
             },
@@ -112,17 +132,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“穹庐”的意思是？",
+                "content": "“天似穹庐”中“穹庐”的意思是？",
                 "options": [
-                  "游牧民族住的毡帐",
-                  "天空中的云气",
-                  "高大的土屋",
-                  "圆形的粮仓"
-                ],
-                "answer": [
-                  0
+                  "圆顶帐篷",
+                  "天空",
+                  "房屋",
+                  "洞穴"
                 ]
               }
             },
@@ -130,125 +148,15 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“笼盖”的意思是？",
-                "options": [
-                  "笼罩覆盖",
-                  "用笼子装起来",
-                  "从上面压住",
-                  "像伞一样撑开"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q5",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“四野”的意思是？",
+                "content": "“笼盖四野”中“四野”的意思是？",
                 "options": [
                   "四方的原野",
+                  "四个方向",
                   "四块田地",
-                  "四面的围墙",
-                  "四季的野外"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q6",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“苍苍”的意思是？",
-                "options": [
-                  "深青色",
-                  "灰白色",
-                  "昏暗的样子",
-                  "草木茂盛"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q7",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“茫茫”的意思是？",
-                "options": [
-                  "辽阔无边",
-                  "模糊不清",
-                  "人烟稀少",
-                  "水势浩大"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q8",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“见牛羊”中“见”的意思是？",
-                "options": [
-                  "同“现”，显现",
-                  "看见",
-                  "遇见",
-                  "见解"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“风吹草低”的意思是？",
-                "options": [
-                  "风吹过，草低下头",
-                  "风把草吹倒了",
-                  "风从草上低低吹过",
-                  "草被风吹得低矮"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q10",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“天似穹庐”的意思是？",
-                "options": [
-                  "天空像巨大的毡帐",
-                  "天空好像圆形的屋顶",
-                  "天色像帐幕一样昏暗",
-                  "天边像毡帐的轮廓"
-                ],
-                "answer": [
-                  0
+                  "四座山野"
                 ]
               }
             }
@@ -263,17 +171,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "敕勒族居住的平原，就在阴山脚下。",
+                "content": "天空像圆顶帐篷一样笼罩着四方的原野。",
                 "options": [
-                  "敕勒川，阴山下",
                   "天似穹庐，笼盖四野",
                   "天苍苍，野茫茫",
+                  "敕勒川，阴山下",
                   "风吹草低见牛羊"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -281,17 +187,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“敕勒川，阴山下”的意思是？",
+                "content": "“天似穹庐，笼盖四野”的意思是？",
                 "options": [
-                  "敕勒族居住的平原，就在阴山脚下",
-                  "敕勒的河流发源于阴山",
-                  "敕勒川和阴山遥遥相望",
-                  "阴山脚下有一条敕勒河"
-                ],
-                "answer": [
-                  0
+                  "天空像圆顶帐篷一样笼罩着四方的原野",
+                  "天空像圆顶帐篷一样覆盖着四方的天空",
+                  "天空像圆顶帐篷一样笼罩着四方的河流",
+                  "天空像圆顶帐篷一样笼罩着四方的山野"
                 ]
               }
             },
@@ -299,17 +203,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "天空像巨大的毡帐，笼罩着四方的原野。",
+                "content": "天空青苍苍，原野茫茫无际。",
                 "options": [
+                  "天苍苍，野茫茫",
                   "天似穹庐，笼盖四野",
                   "敕勒川，阴山下",
-                  "天苍苍，野茫茫",
                   "风吹草低见牛羊"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -317,182 +219,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“天似穹庐，笼盖四野”的意思是？",
-                "options": [
-                  "天空像巨大的毡帐，笼罩着四方的原野",
-                  "天空像圆顶房屋，盖住了四面田野",
-                  "天边像毡帐一样低垂，四野昏暗",
-                  "天和地像毡帐一样合拢起来"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q5",
-              "type": "option",
-              "covered": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "天空深青，原野辽阔无边。",
-                "options": [
-                  "天苍苍，野茫茫",
-                  "天似穹庐，笼盖四野",
-                  "敕勒川，阴山下",
-                  "风吹草低见牛羊"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q6",
-              "type": "option",
-              "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“天苍苍，野茫茫”的意思是？",
                 "options": [
-                  "天空深青，原野辽阔无边",
-                  "天色灰白，野外雾气弥漫",
-                  "天空高远，原野人烟稀少",
-                  "天光昏暗，四野草木丛生"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q7",
-              "type": "option",
-              "covered": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "风吹过，草低下头，显露出成群的牛羊。",
-                "options": [
-                  "风吹草低见牛羊",
-                  "天苍苍，野茫茫",
-                  "天似穹庐，笼盖四野",
-                  "敕勒川，阴山下"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q8",
-              "type": "option",
-              "covered": [],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“风吹草低见牛羊”的意思是？",
-                "options": [
-                  "风吹过，草低下头，显露出成群的牛羊",
-                  "风把草吹低，牛羊在草中吃草",
-                  "风吹草动，牛羊受到惊吓",
-                  "风从低矮的草丛中吹过，牛羊隐没其中"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "理解",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "阴山下",
-                  "敕勒川"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q2",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "笼盖四野",
-                  "天似穹庐"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "野茫茫",
-                  "天苍苍"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "敕勒川，阴山下",
-                  "天似穹庐，笼盖四野"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q5",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "天似穹庐，笼盖四野",
-                  "天苍苍，野茫茫"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q6",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "天苍苍，野茫茫",
-                  "风吹草低见牛羊"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q7",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "天似穹庐，笼盖四野",
-                  "敕勒川，阴山下",
-                  "风吹草低见牛羊",
-                  "天苍苍，野茫茫"
+                  "天空青苍苍，原野茫茫无际",
+                  "天空灰蒙蒙，原野茫茫无际",
+                  "天空青苍苍，原野辽阔无边",
+                  "天空青苍苍，原野草木茂盛"
                 ]
               }
             }
@@ -517,14 +252,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "chì"
+                "show": false
               },
               "otherInfo": {
-                "content": "__勒川，阴山下",
-                "answer": "敕"
+                "content": "敕勒__，阴山下",
+                "answer": "川"
               }
             },
             {
@@ -533,17 +273,22 @@
               "covered": [
                 [
                   1,
-                  2
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yīn"
+                "show": false
               },
               "otherInfo": {
-                "content": "敕勒川，__山下",
-                "answer": "阴"
+                "content": "敕勒川，阴__下",
+                "answer": "山"
               }
             },
             {
@@ -551,14 +296,19 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
-                  1
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "qióng"
+                "show": false
               },
               "otherInfo": {
                 "content": "天似__庐，笼盖四野",
@@ -570,18 +320,23 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
                   2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "lǒng"
+                "show": false
               },
               "otherInfo": {
-                "content": "天似穹庐，__盖四野",
-                "answer": "笼"
+                "content": "天似穹庐，笼__四野",
+                "answer": "盖"
               }
             },
             {
@@ -589,14 +344,19 @@
               "type": "spell",
               "covered": [
                 [
-                  3,
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
                   1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "cāng"
+                "show": false
               },
               "otherInfo": {
                 "content": "天__苍，野茫茫",
@@ -608,14 +368,19 @@
               "type": "spell",
               "covered": [
                 [
-                  3,
-                  2
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "máng"
+                "show": false
               },
               "otherInfo": {
                 "content": "天苍苍，野__茫",
@@ -627,14 +392,19 @@
               "type": "spell",
               "covered": [
                 [
-                  4,
-                  1
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "dī"
+                "show": false
               },
               "otherInfo": {
                 "content": "风吹草__见牛羊",
@@ -646,14 +416,19 @@
               "type": "spell",
               "covered": [
                 [
-                  4,
-                  1
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "xiàn"
+                "show": false
               },
               "otherInfo": {
                 "content": "风吹草低__牛羊",
@@ -665,18 +440,23 @@
               "type": "spell",
               "covered": [
                 [
-                  4,
-                  1
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "niú"
+                "show": false
               },
               "otherInfo": {
-                "content": "风吹草低见__羊",
-                "answer": "牛"
+                "content": "风吹草低见牛__",
+                "answer": "羊"
               }
             },
             {
@@ -684,18 +464,23 @@
               "type": "spell",
               "covered": [
                 [
-                  4,
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
                   1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yáng"
+                "show": false
               },
               "otherInfo": {
-                "content": "风吹草低见牛__",
-                "answer": "羊"
+                "content": "__勒川，阴山下",
+                "answer": "敕"
               }
             }
           ]
@@ -719,13 +504,23 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "敕勒川，______",
-                "answer": "阴山下"
+                "content": "敕勒川，阴山下。______",
+                "answer": "天似穹庐，笼盖四野"
               }
             },
             {
@@ -737,13 +532,23 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "______，阴山下",
-                "answer": "敕勒川"
+                "content": "______，天似穹庐，笼盖四野",
+                "answer": "敕勒川，阴山下"
               }
             },
             {
@@ -755,13 +560,23 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "天似穹庐，______",
-                "answer": "笼盖四野"
+                "content": "天苍苍，野茫茫。______",
+                "answer": "风吹草低见牛羊"
               }
             },
             {
@@ -773,21 +588,13 @@
                   1
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
-              "otherInfo": {
-                "content": "______，笼盖四野",
-                "answer": "天似穹庐"
-              }
-            },
-            {
-              "id": "s4l1q5",
-              "type": "spell",
-              "covered": [
+              "highlighted": [
                 [
-                  3,
+                  2,
+                  1
+                ],
+                [
+                  2,
                   2
                 ]
               ],
@@ -796,62 +603,8 @@
                 "show": false
               },
               "otherInfo": {
-                "content": "天苍苍，______",
-                "answer": "野茫茫"
-              }
-            },
-            {
-              "id": "s4l1q6",
-              "type": "spell",
-              "covered": [
-                [
-                  3,
-                  1
-                ]
-              ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
-              "otherInfo": {
-                "content": "______，野茫茫",
-                "answer": "天苍苍"
-              }
-            },
-            {
-              "id": "s4l1q7",
-              "type": "spell",
-              "covered": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
-              "otherInfo": {
-                "content": "______",
-                "answer": "风吹草低见牛羊"
-              }
-            },
-            {
-              "id": "s4l1q8",
-              "type": "spell",
-              "covered": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
-              "otherInfo": {
-                "content": "天苍苍，野茫茫，______",
-                "answer": "风吹草低见牛羊"
+                "content": "______，风吹草低见牛羊",
+                "answer": "天苍苍，野茫茫"
               }
             }
           ]
@@ -859,68 +612,114 @@
         {
           "name": "默写",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "敕勒川，阴山下。______，______",
-                "answer": "天似穹庐，笼盖四野"
+                "lines": [
+                  "敕勒川，阴山下",
+                  "天似穹庐，笼盖四野"
+                ]
               }
             },
             {
               "id": "s4l2q2",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  3,
+                  2,
                   1
                 ],
                 [
-                  3,
+                  2,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "天似穹庐，笼盖四野。______，______",
-                "answer": "天苍苍，野茫茫"
+                "lines": [
+                  "天苍苍，野茫茫",
+                  "风吹草低见牛羊"
+                ]
               }
             },
             {
               "id": "s4l2q3",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  4,
+                  1,
                   1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "天苍苍，野茫茫。______",
-                "answer": "风吹草低见牛羊"
+                "lines": [
+                  "敕勒川，阴山下",
+                  "天似穹庐，笼盖四野",
+                  "天苍苍，野茫茫",
+                  "风吹草低见牛羊"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "敕勒川，阴山下",
+                  "天似穹庐，笼盖四野",
+                  "天苍苍，野茫茫",
+                  "风吹草低见牛羊"
+                ]
               }
             }
           ]
@@ -928,96 +727,81 @@
         {
           "name": "默写",
           "id": "s4l3",
-          "shuffle": false,
+          "shuffle": true,
           "questions": [
             {
               "id": "s4l3q1",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
                   2,
                   1
                 ],
                 [
                   2,
                   2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "天苍苍，野茫茫",
-                  "敕勒川，阴山下",
-                  "风吹草低见牛羊",
-                  "天似穹庐，笼盖四野"
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "天苍苍，野茫茫。风吹草低见牛羊"
               }
             },
             {
               "id": "s4l3q2",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
                   2,
                   1
                 ],
                 [
                   2,
                   2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "天似穹庐，笼盖四野",
-                  "风吹草低见牛羊",
-                  "敕勒川，阴山下",
-                  "天苍苍，野茫茫"
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "天苍苍，野茫茫。风吹草低见牛羊"
               }
-            },
+            }
+          ]
+        },
+        {
+          "name": "默写",
+          "id": "s4l4",
+          "shuffle": false,
+          "questions": [
             {
-              "id": "s4l3q3",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -1035,75 +819,21 @@
                 [
                   2,
                   2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "风吹草低见牛羊",
-                  "天苍苍，野茫茫",
-                  "敕勒川，阴山下",
-                  "天似穹庐，笼盖四野"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q4",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ]
-              ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
                   "敕勒川，阴山下",
-                  "天苍苍，野茫茫",
                   "天似穹庐，笼盖四野",
+                  "天苍苍，野茫茫",
                   "风吹草低见牛羊"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -1121,27 +851,112 @@
                 [
                   2,
                   2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "天似穹庐，笼盖四野",
                   "敕勒川，阴山下",
-                  "风吹草低见牛羊",
-                  "天苍苍，野茫茫"
+                  "天似穹庐，笼盖四野",
+                  "天苍苍，野茫茫",
+                  "风吹草低见牛羊"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "敕勒川，阴山下",
+                  "天似穹庐，笼盖四野",
+                  "天苍苍，野茫茫",
+                  "风吹草低见牛羊"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "敕勒川，阴山下",
+                  "天似穹庐，笼盖四野",
+                  "天苍苍，野茫茫",
+                  "风吹草低见牛羊"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "敕勒川，阴山下",
+                  "天似穹庐，笼盖四野",
+                  "天苍苍，野茫茫",
+                  "风吹草低见牛羊"
                 ]
               }
             }

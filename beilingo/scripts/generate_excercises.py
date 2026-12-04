@@ -5,26 +5,27 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
-
 import requests
 
 # ============ 配置（仅从环境变量读取密钥） ============
+PROMPT_TEMPLATE_PATH = Path(r"C:\Users\lijim\WebstormProjects\NCGD243.github.io\beilingo\scripts\generate_exercises_command.txt")
 API_KEY = os.environ.get("DEEPSEEK_API_KEY")
-if not API_KEY:
-    sys.exit("错误：未设置环境变量 DEEPSEEK_API_KEY，请先 export DEEPSEEK_API_KEY=你的密钥")
-
 API_URL = "https://api.deepseek.com/v1/chat/completions"
-MODEL = "deepseek-chat"
-MAX_TOKEN_EXPONENT = 14
-
+MODEL = "deepseek-flash"
 POEMS_FILE = Path(r"C:\Users\lijim\WebstormProjects\NCGD243.github.io\beilingo\scripts\poems.txt")
 OUTPUT_BASE = Path("../js/data")
+POEM_CHAR = "{{诗名}}"
+INFO_LEVEL = "信息"
+WARNING_LEVEL = "警告"
+SUCCEEDED_LEVEL = "成功"
+GRADE_PATTERN = re.compile(r"[一二三四五六七八九]年级")
+MAX_TOKEN_EXPONENT = 14
 
-PROMPT_TEMPLATE = open(
-    r"C:\Users\lijim\WebstormProjects\NCGD243.github.io\beilingo\scripts\generate_exercises_command.txt",
-    "r", encoding="utf-8"
-).read()
+PROMPT_TEMPLATE = open(PROMPT_TEMPLATE_PATH, "r", encoding="utf-8").read()
 
+# check validity
+if not API_KEY:
+    sys.exit("错误：未设置环境变量 DEEPSEEK_API_KEY，请先 export DEEPSEEK_API_KEY=你的密钥")
 
 def log(level: str, message: str) -> None:
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -40,9 +41,9 @@ def load_poems(path: Path) -> list[tuple[str, str]]:
             continue
         parts = re.split(r"[,，]", line, maxsplit=1)
         poem = parts[0].strip()
-        grade = parts[1].strip() if len(parts) > 1 and parts[1].strip() else "未分类"
+        grade = re.match(GRADE_PATTERN, parts[1].strip()).group(0) if len(parts) > 1 and parts[1].strip() else "未分类"
         if not poem:
-            log("警告", f"poems.txt 第 {lineno} 行诗名为空，已跳过")
+            log(WARNING_LEVEL, f"poems.txt 第 {lineno} 行诗名为空，已跳过")
             continue
         items.append((poem, grade))
     return items
@@ -72,7 +73,7 @@ def call_deepseek(prompt: str, max_retries: int = 5) -> str:
         actual = len(resp.content)
         if declared is not None and int(declared) != actual:
             attempt += 1
-            log("警告", f"响应体不完整（声明 {declared} 字节，实收 {actual} 字节），第 {attempt} 次重试 ...")
+            log(WARNING_LEVEL, f"响应体不完整（声明 {declared} 字节，实收 {actual} 字节），第 {attempt} 次重试 ...")
             time.sleep(1.5 * attempt)
             continue
 
@@ -82,11 +83,11 @@ def call_deepseek(prompt: str, max_retries: int = 5) -> str:
         accumulated += content
 
         if finish_reason != "length":
-            log("成功", f"生成完成（finish_reason={finish_reason}，共 {len(accumulated)} 字符）")
+            log(SUCCEEDED_LEVEL, f"生成完成（finish_reason={finish_reason}，共 {len(accumulated)} 字符）")
             return accumulated
 
         attempt += 1
-        log("警告", f"输出被截断（finish_reason=length），已生成 {len(accumulated)} 字符，第 {attempt} 次续写 ...")
+        log(WARNING_LEVEL, f"输出被截断（finish_reason=length），已生成 {len(accumulated)} 字符，第 {attempt} 次续写 ...")
         messages = [
             {"role": "user", "content": prompt},
             {"role": "assistant", "content": accumulated},
@@ -188,15 +189,15 @@ def fix_unescaped_quotes(text: str) -> str:
 def main():
     poems = load_poems(POEMS_FILE)
     total = len(poems)
-    log("信息", f"共 {total} 首诗待生成题库，输出目录：{OUTPUT_BASE}")
+    log(INFO_LEVEL, f"共 {total} 首诗待生成题库，输出目录：{OUTPUT_BASE}")
     print("=" * 72)
 
     ok = 0
     failed = []
 
     for idx, (poem, grade) in enumerate(poems, start=1):
-        log("信息", f"[{idx}/{total}] 开始生成《{poem}》（{grade}）题库")
-        prompt = PROMPT_TEMPLATE.replace("{{诗名}}", poem)
+        log(INFO_LEVEL, f"[{idx}/{total}] 开始生成《{poem}》（{grade}）题库")
+        prompt = PROMPT_TEMPLATE.replace(POEM_CHAR, poem)
         raw = call_deepseek(prompt)
         cleaned = clean_json(raw)
 
@@ -204,20 +205,20 @@ def main():
         try:
             data = json.loads(cleaned)
         except json.JSONDecodeError as e1:
-            log("警告", f"首次解析失败：{e1}，尝试补全末尾 ...")
+            log(WARNING_LEVEL, f"首次解析失败：{e1}，尝试补全末尾 ...")
             try:
                 data = json.loads(try_close_json(cleaned))
-                log("成功", "补全末尾后解析成功")
+                log(SUCCEEDED_LEVEL, "补全末尾后解析成功")
             except json.JSONDecodeError as e2:
-                log("警告", f"补全末尾仍失败：{e2}，尝试修复未转义引号 ...")
+                log(WARNING_LEVEL, f"补全末尾仍失败：{e2}，尝试修复未转义引号 ...")
                 try:
                     data = json.loads(fix_unescaped_quotes(cleaned))
-                    log("成功", "修复引号后解析成功")
+                    log(SUCCEEDED_LEVEL, "修复引号后解析成功")
                 except json.JSONDecodeError as e3:
                     log("错误", f"修复引号后仍失败：{e3}")
                     debug_path = Path(f"debug_{poem}.txt")
                     debug_path.write_text(raw, encoding="utf-8")
-                    log("信息", f"原始响应已保存至 {debug_path}")
+                    log(INFO_LEVEL, f"原始响应已保存至 {debug_path}")
                     failed.append(poem)
                     print("-" * 72)
                     continue
@@ -229,7 +230,7 @@ def main():
             json.dumps(data, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        log("成功", f"已写入 {out_path}")
+        log(SUCCEEDED_LEVEL, f"已写入 {out_path}")
         ok += 1
         print("-" * 72)
         time.sleep(1.5)

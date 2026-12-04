@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -64,6 +88,12 @@
               "id": "s1l1q5",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -77,6 +107,12 @@
               "id": "s1l1q6",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -90,6 +126,12 @@
               "id": "s1l1q7",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -103,6 +145,12 @@
               "id": "s1l1q8",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -120,7 +168,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "理解",
+          "name": "选词义",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -128,17 +176,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“郁孤台”的意思是？",
                 "options": [
-                  "江西赣州的一座楼台",
-                  "一处荒废的孤坟",
-                  "一座孤立的寺庙",
-                  "一片郁闭的树林"
-                ],
-                "answer": [
-                  0
+                  "台名，在今江西赣州西南",
+                  "一座孤独的楼阁",
+                  "郁郁葱葱的山台",
+                  "作者书斋的名称"
                 ]
               }
             },
@@ -146,17 +192,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“行人”的意思是？",
                 "options": [
-                  "逃难流离的百姓",
-                  "赶路的商贩",
-                  "巡逻的士兵",
-                  "送别的友人"
-                ],
-                "answer": [
-                  0
+                  "逃难的人",
+                  "赶路的人",
+                  "送信的人",
+                  "巡逻的士兵"
                 ]
               }
             },
@@ -164,17 +208,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“长安”在词中借指？",
+                "content": "“长安”的意思是？",
                 "options": [
-                  "南宋都城临安",
-                  "唐朝都城长安",
+                  "借指北宋都城汴京",
+                  "唐代都城长安",
                   "作者故乡",
-                  "沦陷的汴京"
-                ],
-                "answer": [
-                  0
+                  "泛指北方"
                 ]
               }
             },
@@ -182,17 +224,15 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“可怜”的意思是？",
                 "options": [
                   "可惜",
+                  "值得怜悯",
                   "可爱",
-                  "怜悯",
-                  "值得同情"
-                ],
-                "answer": [
-                  0
+                  "可悲"
                 ]
               }
             },
@@ -200,17 +240,15 @@
               "id": "s2l1q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“遮”的意思是？",
                 "options": [
-                  "阻挡",
+                  "遮挡",
                   "遮盖",
-                  "掩护",
-                  "遮蔽"
-                ],
-                "answer": [
-                  0
+                  "遮蔽",
+                  "阻挡"
                 ]
               }
             },
@@ -218,17 +256,15 @@
               "id": "s2l1q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“毕竟”的意思是？",
                 "options": [
                   "终究",
                   "到底",
-                  "究竟",
-                  "终归"
-                ],
-                "answer": [
-                  0
+                  "终归",
+                  "究竟"
                 ]
               }
             },
@@ -236,6 +272,7 @@
               "id": "s2l1q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“愁余”的意思是？",
@@ -243,10 +280,7 @@
                   "使我发愁",
                   "我发愁",
                   "愁绪多余",
-                  "多余的愁"
-                ],
-                "answer": [
-                  0
+                  "多余的忧愁"
                 ]
               }
             },
@@ -254,60 +288,22 @@
               "id": "s2l1q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“鹧鸪”在词中常象征？",
+                "content": "“鹧鸪”的意思是？",
                 "options": [
-                  "凄苦的啼声",
-                  "吉祥的征兆",
-                  "春天的到来",
-                  "归乡的喜悦"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“清江水”的“清”意思是？",
-                "options": [
-                  "清澈",
-                  "清冷",
-                  "清晨",
-                  "清静"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q10",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“东流去”的“去”意思是？",
-                "options": [
-                  "流去",
-                  "离去",
-                  "过去",
-                  "去掉"
-                ],
-                "answer": [
-                  0
+                  "一种鸟，叫声凄切",
+                  "一种野兽",
+                  "一种昆虫",
+                  "一种花草"
                 ]
               }
             }
           ]
         },
         {
-          "name": "理解",
+          "name": "选诗句与选意思",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -315,17 +311,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "郁孤台下的江水清澈流淌。",
+                "content": "郁孤台下的清江水，中间流淌着多少逃难者的眼泪。",
                 "options": [
-                  "郁孤台下清江水",
-                  "中间多少行人泪",
-                  "西北望长安",
-                  "青山遮不住"
-                ],
-                "answer": [
-                  0
+                  "郁孤台下清江水，中间多少行人泪",
+                  "西北望长安，可怜无数山",
+                  "青山遮不住，毕竟东流去",
+                  "江晚正愁余，山深闻鹧鸪"
                 ]
               }
             },
@@ -333,17 +327,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“中间多少行人泪”的意思是？",
+                "content": "“郁孤台下清江水，中间多少行人泪”的意思是？",
                 "options": [
-                  "江水中混着多少逃难百姓的泪水",
-                  "江水流过多少行人的眼泪",
-                  "中间有多少行人落泪",
-                  "两岸有多少行人洒泪"
-                ],
-                "answer": [
-                  0
+                  "郁孤台下的清江水，中间流淌着多少逃难者的眼泪",
+                  "郁孤台下的清江水，中间有多少行人流下的汗水",
+                  "郁孤台下的清水江，中间流淌着多少行人的泪水",
+                  "郁孤台下的清江水，中间有多少行人洒下的血泪"
                 ]
               }
             },
@@ -351,17 +343,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "向西北遥望故都。",
+                "content": "向西北遥望故都汴京，可惜被无数青山遮住了视线。",
                 "options": [
-                  "西北望长安",
-                  "可怜无数山",
-                  "青山遮不住",
-                  "毕竟东流去"
-                ],
-                "answer": [
-                  0
+                  "西北望长安，可怜无数山",
+                  "郁孤台下清江水，中间多少行人泪",
+                  "青山遮不住，毕竟东流去",
+                  "江晚正愁余，山深闻鹧鸪"
                 ]
               }
             },
@@ -369,17 +359,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“可怜无数山”的意思是？",
+                "content": "“西北望长安，可怜无数山”的意思是？",
                 "options": [
-                  "可惜被无数青山阻隔",
-                  "可怜那无数座山",
-                  "无数山峦令人怜爱",
-                  "山虽多却不可怜"
-                ],
-                "answer": [
-                  0
+                  "向西北遥望故都汴京，可惜被无数青山遮住了视线",
+                  "向西北遥望唐代长安，可惜有无数青山阻隔",
+                  "向西北遥望故都汴京，怜惜那无数座青山",
+                  "向西北遥望长安城，可怜那无数山峦"
                 ]
               }
             },
@@ -387,17 +375,15 @@
               "id": "s2l2q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "青山挡不住江水。",
+                "content": "青山遮挡不住江水，江水终究向东流去。",
                 "options": [
-                  "青山遮不住",
-                  "毕竟东流去",
-                  "江晚正愁余",
-                  "山深闻鹧鸪"
-                ],
-                "answer": [
-                  0
+                  "青山遮不住，毕竟东流去",
+                  "郁孤台下清江水，中间多少行人泪",
+                  "西北望长安，可怜无数山",
+                  "江晚正愁余，山深闻鹧鸪"
                 ]
               }
             },
@@ -405,17 +391,15 @@
               "id": "s2l2q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“毕竟东流去”的意思是？",
+                "content": "“青山遮不住，毕竟东流去”的意思是？",
                 "options": [
-                  "江水终究还是向东流去",
-                  "毕竟要向东流走",
-                  "到底流向了东方",
-                  "终归东流不复回"
-                ],
-                "answer": [
-                  0
+                  "青山遮挡不住江水，江水终究向东流去",
+                  "青山遮不住视线，江水毕竟向东流去",
+                  "青山阻挡不了行人，行人终究向东走去",
+                  "青山遮不住太阳，太阳毕竟向东落去"
                 ]
               }
             },
@@ -423,17 +407,15 @@
               "id": "s2l2q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "江边傍晚正使我发愁。",
+                "content": "江上傍晚正使我发愁，深山里又传来鹧鸪的叫声。",
                 "options": [
-                  "江晚正愁余",
-                  "山深闻鹧鸪",
-                  "郁孤台下清江水",
-                  "西北望长安"
-                ],
-                "answer": [
-                  0
+                  "江晚正愁余，山深闻鹧鸪",
+                  "郁孤台下清江水，中间多少行人泪",
+                  "西北望长安，可怜无数山",
+                  "青山遮不住，毕竟东流去"
                 ]
               }
             },
@@ -441,132 +423,15 @@
               "id": "s2l2q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“山深闻鹧鸪”的意思是？",
+                "content": "“江晚正愁余，山深闻鹧鸪”的意思是？",
                 "options": [
-                  "深山里传来鹧鸪的啼声",
-                  "山深之处听见鹧鸪",
-                  "山中有鹧鸪鸣叫",
-                  "深山鹧鸪声声哀"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "理解",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "中间多少行人泪",
-                  "郁孤台下清江水"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q2",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "可怜无数山",
-                  "西北望长安"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "毕竟东流去",
-                  "青山遮不住"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "山深闻鹧鸪",
-                  "江晚正愁余"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q5",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "西北望长安",
-                  "中间多少行人泪",
-                  "郁孤台下清江水",
-                  "可怜无数山"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q6",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "青山遮不住",
-                  "可怜无数山",
-                  "西北望长安",
-                  "毕竟东流去"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q7",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "江晚正愁余",
-                  "毕竟东流去",
-                  "青山遮不住",
-                  "山深闻鹧鸪"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q8",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "山深闻鹧鸪",
-                  "青山遮不住",
-                  "郁孤台下清江水",
-                  "江晚正愁余",
-                  "中间多少行人泪",
-                  "毕竟东流去",
-                  "西北望长安",
-                  "可怜无数山"
+                  "江上傍晚正使我发愁，深山里又传来鹧鸪的叫声",
+                  "江上傍晚我正发愁，深山里听见鹧鸪飞过",
+                  "江上夜晚正使我忧愁，深山中闻到鹧鸪的气味",
+                  "江上傍晚正使我发愁，山深处看见鹧鸪的身影"
                 ]
               }
             }
@@ -591,14 +456,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yù"
+                "show": false
               },
               "otherInfo": {
-                "content": "__孤台下清江水",
-                "answer": "郁"
+                "content": "郁孤台下清江__",
+                "answer": "水"
               }
             },
             {
@@ -610,10 +480,15 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "lèi"
+                "show": false
               },
               "otherInfo": {
                 "content": "中间多少行人__",
@@ -629,14 +504,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "wàng"
+                "show": false
               },
               "otherInfo": {
-                "content": "西北__长安",
-                "answer": "望"
+                "content": "西北望长__",
+                "answer": "安"
               }
             },
             {
@@ -648,14 +528,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "lián"
+                "show": false
               },
               "otherInfo": {
-                "content": "可__无数山",
-                "answer": "怜"
+                "content": "可怜无数__",
+                "answer": "山"
               }
             },
             {
@@ -667,14 +552,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhē"
+                "show": false
               },
               "otherInfo": {
-                "content": "青山__不住",
-                "answer": "遮"
+                "content": "青山遮不__",
+                "answer": "住"
               }
             },
             {
@@ -686,14 +576,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "jìng"
+                "show": false
               },
               "otherInfo": {
-                "content": "毕__东流去",
-                "answer": "竟"
+                "content": "毕竟东流__",
+                "answer": "去"
               }
             },
             {
@@ -705,14 +600,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "chóu"
+                "show": false
               },
               "otherInfo": {
-                "content": "江晚正__余",
-                "answer": "愁"
+                "content": "江晚正愁__",
+                "answer": "余"
               }
             },
             {
@@ -724,39 +624,7 @@
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhè"
-              },
-              "otherInfo": {
-                "content": "山深闻__鸪",
-                "answer": "鹧"
-              }
-            },
-            {
-              "id": "s3l1q9",
-              "type": "spell",
-              "covered": [
-                [
-                  1,
-                  1
-                ]
-              ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "tái"
-              },
-              "otherInfo": {
-                "content": "郁孤__下清江水",
-                "answer": "台"
-              }
-            },
-            {
-              "id": "s3l1q10",
-              "type": "spell",
-              "covered": [
+              "highlighted": [
                 [
                   4,
                   2
@@ -764,8 +632,7 @@
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "gū"
+                "show": false
               },
               "otherInfo": {
                 "content": "山深闻鹧__",
@@ -793,6 +660,16 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -811,6 +688,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -824,6 +711,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -847,6 +744,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -860,6 +767,16 @@
               "id": "s4l1q5",
               "type": "spell",
               "covered": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
                 [
                   3,
                   2
@@ -883,6 +800,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -896,6 +823,16 @@
               "id": "s4l1q7",
               "type": "spell",
               "covered": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
                 [
                   4,
                   2
@@ -919,6 +856,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -931,78 +878,319 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "排序",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "郁孤台下清江水，中间多少行人泪。______，______",
-                "answer": "西北望长安，可怜无数山"
+                "lines": [
+                  "郁孤台下清江水",
+                  "中间多少行人泪"
+                ]
               }
             },
             {
               "id": "s4l2q2",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  3,
+                  2,
                   1
                 ],
                 [
-                  3,
+                  2,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "西北望长安，可怜无数山。______，______",
-                "answer": "青山遮不住，毕竟东流去"
+                "lines": [
+                  "西北望长安",
+                  "可怜无数山"
+                ]
               }
             },
             {
               "id": "s4l2q3",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  4,
+                  3,
                   1
                 ],
                 [
-                  4,
+                  3,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "青山遮不住，毕竟东流去。______，______",
-                "answer": "江晚正愁余，山深闻鹧鸪"
+                "lines": [
+                  "青山遮不住",
+                  "毕竟东流去"
+                ]
               }
             },
             {
               "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "江晚正愁余",
+                  "山深闻鹧鸪"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "郁孤台下清江水",
+                  "中间多少行人泪",
+                  "西北望长安",
+                  "可怜无数山"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q6",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "西北望长安",
+                  "可怜无数山",
+                  "青山遮不住",
+                  "毕竟东流去"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q7",
+              "type": "order",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "青山遮不住",
+                  "毕竟东流去",
+                  "江晚正愁余",
+                  "山深闻鹧鸪"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q8",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "郁孤台下清江水",
+                  "中间多少行人泪",
+                  "西北望长安",
+                  "可怜无数山",
+                  "青山遮不住",
+                  "毕竟东流去",
+                  "江晚正愁余",
+                  "山深闻鹧鸪"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "联句填空",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "西北望长安，可怜无数山"
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第2联。______",
+                "answer": "青山遮不住，毕竟东流去"
+              }
+            },
+            {
+              "id": "s4l3q3",
               "type": "spell",
               "covered": [
                 [
@@ -1014,24 +1202,66 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "青山遮不住，毕竟东流去。______，______",
+                "content": "第3联。______",
+                "answer": "江晚正愁余，山深闻鹧鸪"
+              }
+            },
+            {
+              "id": "s4l3q4",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第3联。______",
                 "answer": "江晚正愁余，山深闻鹧鸪"
               }
             }
           ]
         },
         {
-          "name": "默写",
-          "id": "s4l3",
+          "name": "全诗排序",
+          "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
-              "id": "s4l3q1",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -1067,22 +1297,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "毕竟东流去",
-                  "中间多少行人泪",
-                  "山深闻鹧鸪",
-                  "西北望长安",
-                  "江晚正愁余",
                   "郁孤台下清江水",
+                  "中间多少行人泪",
+                  "西北望长安",
                   "可怜无数山",
-                  "青山遮不住"
+                  "青山遮不住",
+                  "毕竟东流去",
+                  "江晚正愁余",
+                  "山深闻鹧鸪"
                 ]
               }
             },
             {
-              "id": "s4l3q2",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -1118,22 +1349,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "可怜无数山",
-                  "江晚正愁余",
-                  "青山遮不住",
                   "郁孤台下清江水",
-                  "山深闻鹧鸪",
+                  "中间多少行人泪",
                   "西北望长安",
+                  "可怜无数山",
+                  "青山遮不住",
                   "毕竟东流去",
-                  "中间多少行人泪"
+                  "江晚正愁余",
+                  "山深闻鹧鸪"
                 ]
               }
             },
             {
-              "id": "s4l3q3",
+              "id": "s4l4q3",
               "type": "order",
               "covered": [
                 [
@@ -1169,22 +1401,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "西北望长安",
-                  "山深闻鹧鸪",
-                  "中间多少行人泪",
-                  "毕竟东流去",
                   "郁孤台下清江水",
+                  "中间多少行人泪",
+                  "西北望长安",
                   "可怜无数山",
                   "青山遮不住",
-                  "江晚正愁余"
+                  "毕竟东流去",
+                  "江晚正愁余",
+                  "山深闻鹧鸪"
                 ]
               }
             },
             {
-              "id": "s4l3q4",
+              "id": "s4l4q4",
               "type": "order",
               "covered": [
                 [
@@ -1220,22 +1453,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "青山遮不住",
                   "郁孤台下清江水",
-                  "江晚正愁余",
-                  "可怜无数山",
                   "中间多少行人泪",
-                  "山深闻鹧鸪",
                   "西北望长安",
-                  "毕竟东流去"
+                  "可怜无数山",
+                  "青山遮不住",
+                  "毕竟东流去",
+                  "江晚正愁余",
+                  "山深闻鹧鸪"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q5",
               "type": "order",
               "covered": [
                 [
@@ -1271,16 +1505,17 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "江晚正愁余",
-                  "可怜无数山",
-                  "毕竟东流去",
                   "郁孤台下清江水",
-                  "西北望长安",
-                  "青山遮不住",
                   "中间多少行人泪",
+                  "西北望长安",
+                  "可怜无数山",
+                  "青山遮不住",
+                  "毕竟东流去",
+                  "江晚正愁余",
                   "山深闻鹧鸪"
                 ]
               }

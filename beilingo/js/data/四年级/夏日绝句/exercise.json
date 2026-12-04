@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "朗读感知",
+          "name": "感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -68,7 +92,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "选词义",
+          "name": "理解",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -76,17 +100,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“人杰”的意思是？",
+                "content": "“生当作人杰”中“人杰”的意思是？",
                 "options": [
-                  "杰出的人",
-                  "普通百姓",
-                  "古代官职",
-                  "神话人物"
-                ],
-                "answer": [
-                  0
+                  "人中的豪杰",
+                  "杰出的人才",
+                  "平民百姓",
+                  "古代圣贤"
                 ]
               }
             },
@@ -94,17 +116,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“鬼雄”的意思是？",
+                "content": "“死亦为鬼雄”中“鬼雄”的意思是？",
                 "options": [
                   "鬼中的英雄",
-                  "阴间的首领",
-                  "凶恶的鬼怪",
-                  "传说中的神仙"
-                ],
-                "answer": [
-                  0
+                  "鬼怪的首领",
+                  "阴间的君主",
+                  "死后的魂魄"
                 ]
               }
             },
@@ -112,17 +132,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“思”的意思是？",
+                "content": "“至今思项羽”中“思”的意思是？",
                 "options": [
                   "怀念",
                   "思考",
-                  "思念家乡",
-                  "想要"
-                ],
-                "answer": [
-                  0
+                  "思念",
+                  "思索"
                 ]
               }
             },
@@ -130,24 +148,22 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“江东”的意思是？",
+                "content": "“不肯过江东”中“江东”的意思是？",
                 "options": [
                   "长江下游以南地区",
                   "长江以东地区",
                   "江的东岸",
                   "江南水乡"
-                ],
-                "answer": [
-                  0
                 ]
               }
             }
           ]
         },
         {
-          "name": "选诗句与选意思",
+          "name": "理解",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -155,6 +171,7 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
                 "content": "活着应当做人中的豪杰。",
@@ -163,9 +180,6 @@
                   "死亦为鬼雄",
                   "至今思项羽",
                   "不肯过江东"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -173,17 +187,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“生当作人杰”的意思是？",
                 "options": [
                   "活着应当做人中的豪杰",
-                  "活着应当享受荣华富贵",
-                  "活着应当远离战乱",
-                  "活着应当建功立业"
-                ],
-                "answer": [
-                  0
+                  "活着应当做杰出的人才",
+                  "活着应当做平民百姓",
+                  "活着应当做古代圣贤"
                 ]
               }
             },
@@ -191,17 +203,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "死了也要做鬼中的英雄。",
+                "content": "死了也要成为鬼中的英雄。",
                 "options": [
                   "死亦为鬼雄",
                   "生当作人杰",
                   "至今思项羽",
                   "不肯过江东"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -209,17 +219,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“死亦为鬼雄”的意思是？",
                 "options": [
-                  "死了也要做鬼中的英雄",
-                  "死了也要成为神仙",
-                  "死了也要被人铭记",
-                  "死了也要回归故乡"
-                ],
-                "answer": [
-                  0
+                  "死了也要成为鬼中的英雄",
+                  "死了也要成为鬼怪的首领",
+                  "死了也要成为阴间的君主",
+                  "死了也要成为死后的魂魄"
                 ]
               }
             },
@@ -227,6 +235,7 @@
               "id": "s2l2q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
                 "content": "到现在还怀念项羽。",
@@ -235,9 +244,6 @@
                   "生当作人杰",
                   "死亦为鬼雄",
                   "不肯过江东"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -245,17 +251,15 @@
               "id": "s2l2q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“至今思项羽”的意思是？",
                 "options": [
                   "到现在还怀念项羽",
-                  "到现在还害怕项羽",
-                  "到现在还批评项羽",
-                  "到现在还模仿项羽"
-                ],
-                "answer": [
-                  0
+                  "到现在还思考项羽",
+                  "到现在还思念项羽",
+                  "到现在还思索项羽"
                 ]
               }
             },
@@ -263,17 +267,15 @@
               "id": "s2l2q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "不肯逃回江东。",
+                "content": "（项羽）不肯逃回江东。",
                 "options": [
                   "不肯过江东",
                   "生当作人杰",
                   "死亦为鬼雄",
                   "至今思项羽"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -281,76 +283,15 @@
               "id": "s2l2q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“不肯过江东”的意思是？",
                 "options": [
-                  "不肯逃回江东",
-                  "不肯渡过长江",
-                  "不肯离开江东",
-                  "不肯回到故乡"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "排序",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "死亦为鬼雄",
-                  "生当作人杰"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q2",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "不肯过江东",
-                  "至今思项羽"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "死亦为鬼雄",
-                  "至今思项羽",
-                  "生当作人杰",
-                  "不肯过江东"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "不肯过江东",
-                  "生当作人杰",
-                  "至今思项羽",
-                  "死亦为鬼雄"
+                  "（项羽）不肯逃回江东",
+                  "（项羽）不肯渡过长江以东",
+                  "（项羽）不肯经过江的东岸",
+                  "（项羽）不肯路过江南水乡"
                 ]
               }
             }
@@ -362,7 +303,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "填写句子",
+          "name": "字形",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -375,10 +316,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "jié"
+                "show": false
               },
               "otherInfo": {
                 "content": "生当作人__",
@@ -394,10 +340,15 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "xióng"
+                "show": false
               },
               "otherInfo": {
                 "content": "死亦为鬼__",
@@ -413,14 +364,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "xiàng"
+                "show": false
               },
               "otherInfo": {
-                "content": "至今思__羽",
-                "answer": "项"
+                "content": "至今思项__",
+                "answer": "羽"
               }
             },
             {
@@ -432,10 +388,159 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "jiāng"
+                "show": false
+              },
+              "otherInfo": {
+                "content": "不肯过江__",
+                "answer": "东"
+              }
+            },
+            {
+              "id": "s3l1q5",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "__当作人杰",
+                "answer": "生"
+              }
+            },
+            {
+              "id": "s3l1q6",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "死__为鬼雄",
+                "answer": "亦"
+              }
+            },
+            {
+              "id": "s3l1q7",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "至__思项羽",
+                "answer": "今"
+              }
+            },
+            {
+              "id": "s3l1q8",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "不__过江东",
+                "answer": "肯"
+              }
+            },
+            {
+              "id": "s3l1q9",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "生当作__杰",
+                "answer": "人"
+              }
+            },
+            {
+              "id": "s3l1q10",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
               },
               "otherInfo": {
                 "content": "不肯过__东",
@@ -450,7 +555,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "上下句默写",
+          "name": "默写",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -458,6 +563,16 @@
               "id": "s4l1q1",
               "type": "spell",
               "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
                 [
                   1,
                   2
@@ -481,6 +596,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -494,6 +619,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -517,6 +652,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -529,12 +674,127 @@
           ]
         },
         {
-          "name": "联句默写",
+          "name": "默写",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "生当作人杰",
+                  "死亦为鬼雄"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q2",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "至今思项羽",
+                  "不肯过江东"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "生当作人杰",
+                  "死亦为鬼雄",
+                  "至今思项羽",
+                  "不肯过江东"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "生当作人杰",
+                  "死亦为鬼雄",
+                  "至今思项羽",
+                  "不肯过江东"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "默写",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
               "type": "spell",
               "covered": [
                 [
@@ -546,24 +806,66 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "生当作人杰，死亦为鬼雄。______，______",
+                "content": "第1联。______",
+                "answer": "至今思项羽，不肯过江东"
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
                 "answer": "至今思项羽，不肯过江东"
               }
             }
           ]
         },
         {
-          "name": "全诗排序",
-          "id": "s4l3",
+          "name": "默写",
+          "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
-              "id": "s4l3q1",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -583,111 +885,19 @@
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "不肯过江东",
-                  "生当作人杰",
-                  "至今思项羽",
-                  "死亦为鬼雄"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q2",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "至今思项羽",
-                  "死亦为鬼雄",
-                  "不肯过江东",
-                  "生当作人杰"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q3",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "死亦为鬼雄",
-                  "不肯过江东",
-                  "生当作人杰",
-                  "至今思项羽"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q4",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
                   "生当作人杰",
-                  "至今思项羽",
                   "死亦为鬼雄",
+                  "至今思项羽",
                   "不肯过江东"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -707,13 +917,110 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "不肯过江东",
-                  "至今思项羽",
                   "生当作人杰",
-                  "死亦为鬼雄"
+                  "死亦为鬼雄",
+                  "至今思项羽",
+                  "不肯过江东"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "生当作人杰",
+                  "死亦为鬼雄",
+                  "至今思项羽",
+                  "不肯过江东"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "生当作人杰",
+                  "死亦为鬼雄",
+                  "至今思项羽",
+                  "不肯过江东"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "生当作人杰",
+                  "死亦为鬼雄",
+                  "至今思项羽",
+                  "不肯过江东"
                 ]
               }
             }

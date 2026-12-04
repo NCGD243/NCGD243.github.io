@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -64,6 +88,12 @@
               "id": "s1l1q5",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -77,6 +107,12 @@
               "id": "s1l1q6",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -90,6 +126,12 @@
               "id": "s1l1q7",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -103,6 +145,12 @@
               "id": "s1l1q8",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -120,7 +168,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "理解",
+          "name": "选词义",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -128,17 +176,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“昔人”的意思是？",
+                "content": "“昔人已乘黄鹤去”中“昔人”的意思是？",
                 "options": [
-                  "从前的人",
-                  "傍晚的人",
-                  "故乡的人",
-                  "远行的人"
-                ],
-                "answer": [
-                  0
+                  "指传说中骑鹤的仙人",
+                  "指从前的人，古人",
+                  "指昨天来此游玩的人",
+                  "指已经去世的亲人"
                 ]
               }
             },
@@ -146,17 +192,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“空余”的意思是？",
+                "content": "“此地空余黄鹤楼”中“空余”的意思是？",
                 "options": [
-                  "只剩下",
-                  "空荡荡地多余",
-                  "白白地留下",
-                  "空闲的余地"
-                ],
-                "answer": [
-                  0
+                  "只留下",
+                  "白白剩下，没有用处",
+                  "空荡荡的楼阁",
+                  "空闲的时间"
                 ]
               }
             },
@@ -164,17 +208,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“不复返”的意思是？",
+                "content": "“黄鹤一去不复返”中“复”的意思是？",
                 "options": [
-                  "不再回来",
-                  "不再反复",
-                  "不能返回",
-                  "不再归还"
-                ],
-                "answer": [
-                  0
+                  "再，又",
+                  "恢复",
+                  "重复",
+                  "回答"
                 ]
               }
             },
@@ -182,17 +224,15 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“千载”的意思是？",
+                "content": "“白云千载空悠悠”中“悠悠”的意思是？",
                 "options": [
-                  "千年",
-                  "千次",
-                  "千岁",
-                  "千载难逢"
-                ],
-                "answer": [
-                  0
+                  "飘荡的样子",
+                  "悠闲自在的样子",
+                  "长久、遥远的样子",
+                  "忧愁思虑的样子"
                 ]
               }
             },
@@ -200,17 +240,15 @@
               "id": "s2l1q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“历历”的意思是？",
+                "content": "“晴川历历汉阳树”中“历历”的意思是？",
                 "options": [
-                  "清楚分明的样子",
-                  "经历很多的样子",
-                  "严厉的样子",
-                  "稀疏的样子"
-                ],
-                "answer": [
-                  0
+                  "清楚可数的样子",
+                  "经历了很多次",
+                  "历史悠久的",
+                  "严厉的样子"
                 ]
               }
             },
@@ -218,17 +256,15 @@
               "id": "s2l1q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“萋萋”的意思是？",
+                "content": "“芳草萋萋鹦鹉洲”中“萋萋”的意思是？",
                 "options": [
                   "草木茂盛的样子",
-                  "凄凉冷落的样子",
+                  "凄凉的样子",
                   "香气浓郁的样子",
-                  "颜色青翠的样子"
-                ],
-                "answer": [
-                  0
+                  "枯萎的样子"
                 ]
               }
             },
@@ -236,17 +272,15 @@
               "id": "s2l1q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“乡关”的意思是？",
+                "content": "“日暮乡关何处是”中“乡关”的意思是？",
                 "options": [
                   "故乡",
-                  "乡村关卡",
-                  "家乡的关口",
-                  "乡间的道路"
-                ],
-                "answer": [
-                  0
+                  "乡村的关口",
+                  "家乡的城门",
+                  "关押乡人的地方"
                 ]
               }
             },
@@ -254,60 +288,22 @@
               "id": "s2l1q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“烟波”的意思是？",
+                "content": "“烟波江上使人愁”中“烟波”的意思是？",
                 "options": [
-                  "烟雾笼罩的水面",
+                  "烟雾笼罩的江面",
                   "像烟一样的波浪",
-                  "炊烟与波涛",
-                  "烟尘与风波"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“使人愁”的意思是？",
-                "options": [
-                  "让人发愁",
-                  "使人忧愁地离开",
-                  "叫人愁苦不堪",
-                  "令人愁眉不展"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q10",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“黄鹤楼”中的“楼”的意思是？",
-                "options": [
-                  "楼房",
-                  "城楼",
-                  "门楼",
-                  "高楼"
-                ],
-                "answer": [
-                  0
+                  "江上燃起的烽烟",
+                  "波涛汹涌的江水"
                 ]
               }
             }
           ]
         },
         {
-          "name": "理解",
+          "name": "选诗句与选意思",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -315,17 +311,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "传说中的人物已经乘着黄鹤离去。",
+                "content": "传说中骑鹤的仙人已经乘着黄鹤离去。",
                 "options": [
                   "昔人已乘黄鹤去",
                   "黄鹤一去不复返",
                   "此地空余黄鹤楼",
                   "白云千载空悠悠"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -333,17 +327,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“此地空余黄鹤楼”的意思是？",
+                "content": "“昔人已乘黄鹤去”的意思是？",
                 "options": [
-                  "这里只剩下空荡荡的黄鹤楼",
-                  "这里白白地多出一座黄鹤楼",
-                  "这里的黄鹤楼空空地闲置着",
-                  "这里空留黄鹤楼供人凭吊"
-                ],
-                "answer": [
-                  0
+                  "传说中骑鹤的仙人已经乘着黄鹤离去",
+                  "从前的人已经骑着黄鹤飞走了",
+                  "昨天的人已经乘坐黄鹤离开了",
+                  "仙人已经骑着黄鹤回到了这里"
                 ]
               }
             },
@@ -351,6 +343,39 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "这里只剩下空荡荡的黄鹤楼。",
+                "options": [
+                  "此地空余黄鹤楼",
+                  "昔人已乘黄鹤去",
+                  "黄鹤一去不复返",
+                  "烟波江上使人愁"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“此地空余黄鹤楼”的意思是？",
+                "options": [
+                  "这里只剩下空荡荡的黄鹤楼",
+                  "这个地方白白多出了一座黄鹤楼",
+                  "此地空闲着黄鹤楼无人居住",
+                  "这里空出地方修建了黄鹤楼"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q5",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
                 "content": "黄鹤一旦离去就再也没有回来。",
@@ -359,45 +384,6 @@
                   "昔人已乘黄鹤去",
                   "白云千载空悠悠",
                   "晴川历历汉阳树"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q4",
-              "type": "option",
-              "covered": [],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“白云千载空悠悠”的意思是？",
-                "options": [
-                  "白云千百年来徒然自在地飘荡",
-                  "白云千年以来空空地等待",
-                  "白云载着千年时光悠闲飘过",
-                  "白云千载难逢地悠然出现"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q5",
-              "type": "option",
-              "covered": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "晴朗的江面上汉阳的树木清晰可见。",
-                "options": [
-                  "晴川历历汉阳树",
-                  "芳草萋萋鹦鹉洲",
-                  "日暮乡关何处是",
-                  "烟波江上使人愁"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -405,17 +391,15 @@
               "id": "s2l2q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“芳草萋萋鹦鹉洲”的意思是？",
+                "content": "“黄鹤一去不复返”的意思是？",
                 "options": [
-                  "鹦鹉洲上芳草长得十分茂盛",
-                  "鹦鹉洲上芳草散发着香气",
-                  "鹦鹉洲上芳草显得凄清冷落",
-                  "鹦鹉洲上芳草颜色青翠欲滴"
-                ],
-                "answer": [
-                  0
+                  "黄鹤一旦离去就再也没有回来",
+                  "黄鹤飞走了一次就不再返回",
+                  "黄鹤离开后不再重复飞翔",
+                  "黄鹤一去就恢复了自由不再回来"
                 ]
               }
             },
@@ -423,17 +407,15 @@
               "id": "s2l2q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "天色已晚，故乡在哪里呢？",
+                "content": "千百年来白云在空中飘荡，空空荡荡。",
                 "options": [
-                  "日暮乡关何处是",
-                  "烟波江上使人愁",
-                  "晴川历历汉阳树",
-                  "白云千载空悠悠"
-                ],
-                "answer": [
-                  0
+                  "白云千载空悠悠",
+                  "黄鹤一去不复返",
+                  "芳草萋萋鹦鹉洲",
+                  "日暮乡关何处是"
                 ]
               }
             },
@@ -441,132 +423,143 @@
               "id": "s2l2q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“烟波江上使人愁”的意思是？",
+                "content": "“白云千载空悠悠”的意思是？",
                 "options": [
-                  "江上烟雾笼罩的水面让人发愁",
-                  "江上烟波浩渺使人忧愁地离去",
-                  "江上炊烟与波涛叫人愁苦不堪",
-                  "江上烟尘风波令人愁眉不展"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "理解",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "此地空余黄鹤楼",
-                  "昔人已乘黄鹤去"
+                  "千百年来白云在空中飘荡，空空荡荡",
+                  "白云载着千年时光悠闲地飘动",
+                  "白云千年以来白白地悠闲自在",
+                  "千载白云空空地悠闲飘荡"
                 ]
               }
             },
             {
-              "id": "s2l3q2",
-              "type": "order",
+              "id": "s2l2q9",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "lines": [
-                  "白云千载空悠悠",
-                  "黄鹤一去不复返"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
+                "content": "晴朗的江面上，汉阳的树木清晰可数。",
+                "options": [
+                  "晴川历历汉阳树",
                   "芳草萋萋鹦鹉洲",
-                  "晴川历历汉阳树"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "烟波江上使人愁",
+                  "白云千载空悠悠",
                   "日暮乡关何处是"
                 ]
               }
             },
             {
-              "id": "s2l3q5",
-              "type": "order",
+              "id": "s2l2q10",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
-                  "黄鹤一去不复返",
-                  "此地空余黄鹤楼",
-                  "昔人已乘黄鹤去",
-                  "白云千载空悠悠"
+                "content": "“晴川历历汉阳树”的意思是？",
+                "options": [
+                  "晴朗的江面上，汉阳的树木清晰可数",
+                  "晴天时川流不息的汉阳树木历历在目",
+                  "晴天的平川上，汉阳的树木经历了历史",
+                  "晴朗的江面历尽沧桑，汉阳树依然挺立"
                 ]
               }
             },
             {
-              "id": "s2l3q6",
-              "type": "order",
+              "id": "s2l2q11",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "lines": [
+                "content": "鹦鹉洲上芳草长得十分茂盛。",
+                "options": [
                   "芳草萋萋鹦鹉洲",
-                  "白云千载空悠悠",
                   "晴川历历汉阳树",
-                  "黄鹤一去不复返"
+                  "白云千载空悠悠",
+                  "烟波江上使人愁"
                 ]
               }
             },
             {
-              "id": "s2l3q7",
-              "type": "order",
+              "id": "s2l2q12",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
+                "content": "“芳草萋萋鹦鹉洲”的意思是？",
+                "options": [
+                  "鹦鹉洲上芳草长得十分茂盛",
+                  "鹦鹉洲上芳草凄凄，令人伤感",
+                  "鹦鹉洲上芳草散发着浓郁的香气",
+                  "鹦鹉洲上芳草已经枯萎"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q13",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "天色已晚，眺望故乡，故乡在什么地方呢？",
+                "options": [
                   "日暮乡关何处是",
-                  "晴川历历汉阳树",
                   "烟波江上使人愁",
+                  "晴川历历汉阳树",
                   "芳草萋萋鹦鹉洲"
                 ]
               }
             },
             {
-              "id": "s2l3q8",
-              "type": "order",
+              "id": "s2l2q14",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
-                  "芳草萋萋鹦鹉洲",
-                  "昔人已乘黄鹤去",
+                "content": "“日暮乡关何处是”的意思是？",
+                "options": [
+                  "天色已晚，眺望故乡，故乡在什么地方呢",
+                  "太阳落山了，乡村的关口在哪里呢",
+                  "傍晚时分，家乡的城门在何处",
+                  "日暮时分，关押乡人的地方在哪里"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q15",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "江上烟波浩渺，使人感到忧愁。",
+                "options": [
+                  "烟波江上使人愁",
                   "日暮乡关何处是",
                   "白云千载空悠悠",
-                  "晴川历历汉阳树",
-                  "黄鹤一去不复返",
-                  "烟波江上使人愁",
-                  "此地空余黄鹤楼"
+                  "黄鹤一去不复返"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q16",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“烟波江上使人愁”的意思是？",
+                "options": [
+                  "江上烟波浩渺，使人感到忧愁",
+                  "江上燃起的烽烟波浪使人发愁",
+                  "像烟一样的波涛在江上使人忧愁",
+                  "江上烟雾笼罩，使人愁苦不堪"
                 ]
               }
             }
@@ -591,14 +584,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "chéng"
+                "show": false
               },
               "otherInfo": {
-                "content": "昔人已__黄鹤去",
-                "answer": "乘"
+                "content": "昔人已乘黄__去",
+                "answer": "鹤"
               }
             },
             {
@@ -610,14 +608,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yú"
+                "show": false
               },
               "otherInfo": {
-                "content": "此地空__黄鹤楼",
-                "answer": "余"
+                "content": "此地空余黄鹤__",
+                "answer": "楼"
               }
             },
             {
@@ -629,14 +632,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "fǎn"
+                "show": false
               },
               "otherInfo": {
-                "content": "黄鹤一去不复__",
-                "answer": "返"
+                "content": "黄鹤一去不__返",
+                "answer": "复"
               }
             },
             {
@@ -648,10 +656,15 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zǎi"
+                "show": false
               },
               "otherInfo": {
                 "content": "白云千__空悠悠",
@@ -667,14 +680,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "lì"
+                "show": false
               },
               "otherInfo": {
-                "content": "晴川__历汉阳树",
-                "answer": "历"
+                "content": "晴川历历汉__树",
+                "answer": "阳"
               }
             },
             {
@@ -686,14 +704,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "qī"
+                "show": false
               },
               "otherInfo": {
-                "content": "芳草萋__鹦鹉洲",
-                "answer": "萋"
+                "content": "芳草萋萋鹦__洲",
+                "answer": "鹉"
               }
             },
             {
@@ -705,14 +728,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "mù"
+                "show": false
               },
               "otherInfo": {
-                "content": "日__乡关何处是",
-                "answer": "暮"
+                "content": "日暮乡__何处是",
+                "answer": "关"
               }
             },
             {
@@ -724,10 +752,15 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "chóu"
+                "show": false
               },
               "otherInfo": {
                 "content": "烟波江上使人__",
@@ -739,18 +772,23 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
-                  2
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yōu"
+                "show": false
               },
               "otherInfo": {
-                "content": "白云千载空__悠",
-                "answer": "悠"
+                "content": "__人已乘黄鹤去",
+                "answer": "昔"
               }
             },
             {
@@ -758,18 +796,23 @@
               "type": "spell",
               "covered": [
                 [
-                  3,
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
                   2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yīng"
+                "show": false
               },
               "otherInfo": {
-                "content": "芳草萋萋__鹉洲",
-                "answer": "鹦"
+                "content": "白云千载空__悠",
+                "answer": "悠"
               }
             }
           ]
@@ -780,7 +823,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "默写",
+          "name": "默写填空",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -788,6 +831,16 @@
               "id": "s4l1q1",
               "type": "spell",
               "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
                 [
                   1,
                   2
@@ -811,6 +864,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -824,6 +887,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -847,6 +920,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -860,6 +943,16 @@
               "id": "s4l1q5",
               "type": "spell",
               "covered": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
                 [
                   3,
                   2
@@ -883,6 +976,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -896,6 +999,16 @@
               "id": "s4l1q7",
               "type": "spell",
               "covered": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
                 [
                   4,
                   2
@@ -919,6 +1032,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -931,78 +1054,319 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "排序",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "昔人已乘黄鹤去，此地空余黄鹤楼。______，______",
-                "answer": "黄鹤一去不复返，白云千载空悠悠"
+                "lines": [
+                  "昔人已乘黄鹤去",
+                  "此地空余黄鹤楼"
+                ]
               }
             },
             {
               "id": "s4l2q2",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  3,
+                  2,
                   1
                 ],
                 [
-                  3,
+                  2,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "黄鹤一去不复返，白云千载空悠悠。______，______",
-                "answer": "晴川历历汉阳树，芳草萋萋鹦鹉洲"
+                "lines": [
+                  "黄鹤一去不复返",
+                  "白云千载空悠悠"
+                ]
               }
             },
             {
               "id": "s4l2q3",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  4,
+                  3,
                   1
                 ],
                 [
-                  4,
+                  3,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "晴川历历汉阳树，芳草萋萋鹦鹉洲。______，______",
-                "answer": "日暮乡关何处是，烟波江上使人愁"
+                "lines": [
+                  "晴川历历汉阳树",
+                  "芳草萋萋鹦鹉洲"
+                ]
               }
             },
             {
               "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "日暮乡关何处是",
+                  "烟波江上使人愁"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "昔人已乘黄鹤去",
+                  "此地空余黄鹤楼",
+                  "黄鹤一去不复返",
+                  "白云千载空悠悠"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q6",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "黄鹤一去不复返",
+                  "白云千载空悠悠",
+                  "晴川历历汉阳树",
+                  "芳草萋萋鹦鹉洲"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q7",
+              "type": "order",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "晴川历历汉阳树",
+                  "芳草萋萋鹦鹉洲",
+                  "日暮乡关何处是",
+                  "烟波江上使人愁"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q8",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "昔人已乘黄鹤去",
+                  "此地空余黄鹤楼",
+                  "黄鹤一去不复返",
+                  "白云千载空悠悠",
+                  "晴川历历汉阳树",
+                  "芳草萋萋鹦鹉洲",
+                  "日暮乡关何处是",
+                  "烟波江上使人愁"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "联句默写",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "黄鹤一去不复返，白云千载空悠悠"
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第2联。______",
+                "answer": "晴川历历汉阳树，芳草萋萋鹦鹉洲"
+              }
+            },
+            {
+              "id": "s4l3q3",
               "type": "spell",
               "covered": [
                 [
@@ -1014,24 +1378,66 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "晴川历历汉阳树，芳草萋萋鹦鹉洲。______，______",
+                "content": "第3联。______",
+                "answer": "日暮乡关何处是，烟波江上使人愁"
+              }
+            },
+            {
+              "id": "s4l3q4",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第3联。______",
                 "answer": "日暮乡关何处是，烟波江上使人愁"
               }
             }
           ]
         },
         {
-          "name": "默写",
-          "id": "s4l3",
+          "name": "全诗排序",
+          "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
-              "id": "s4l3q1",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -1067,73 +1473,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "芳草萋萋鹦鹉洲",
                   "昔人已乘黄鹤去",
-                  "日暮乡关何处是",
-                  "白云千载空悠悠",
-                  "晴川历历汉阳树",
-                  "黄鹤一去不复返",
-                  "烟波江上使人愁",
-                  "此地空余黄鹤楼"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q2",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "黄鹤一去不复返",
-                  "烟波江上使人愁",
                   "此地空余黄鹤楼",
-                  "晴川历历汉阳树",
-                  "昔人已乘黄鹤去",
-                  "芳草萋萋鹦鹉洲",
+                  "黄鹤一去不复返",
                   "白云千载空悠悠",
-                  "日暮乡关何处是"
+                  "晴川历历汉阳树",
+                  "芳草萋萋鹦鹉洲",
+                  "日暮乡关何处是",
+                  "烟波江上使人愁"
                 ]
               }
             },
             {
-              "id": "s4l3q3",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -1169,73 +1525,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "日暮乡关何处是",
+                  "昔人已乘黄鹤去",
                   "此地空余黄鹤楼",
-                  "白云千载空悠悠",
-                  "昔人已乘黄鹤去",
-                  "烟波江上使人愁",
                   "黄鹤一去不复返",
-                  "芳草萋萋鹦鹉洲",
-                  "晴川历历汉阳树"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q4",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
+                  "白云千载空悠悠",
                   "晴川历历汉阳树",
-                  "黄鹤一去不复返",
-                  "烟波江上使人愁",
-                  "昔人已乘黄鹤去",
                   "芳草萋萋鹦鹉洲",
                   "日暮乡关何处是",
-                  "白云千载空悠悠",
-                  "此地空余黄鹤楼"
+                  "烟波江上使人愁"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q3",
               "type": "order",
               "covered": [
                 [
@@ -1271,16 +1577,121 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "白云千载空悠悠",
-                  "芳草萋萋鹦鹉洲",
                   "昔人已乘黄鹤去",
-                  "日暮乡关何处是",
-                  "黄鹤一去不复返",
                   "此地空余黄鹤楼",
+                  "黄鹤一去不复返",
+                  "白云千载空悠悠",
                   "晴川历历汉阳树",
+                  "芳草萋萋鹦鹉洲",
+                  "日暮乡关何处是",
+                  "烟波江上使人愁"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "昔人已乘黄鹤去",
+                  "此地空余黄鹤楼",
+                  "黄鹤一去不复返",
+                  "白云千载空悠悠",
+                  "晴川历历汉阳树",
+                  "芳草萋萋鹦鹉洲",
+                  "日暮乡关何处是",
+                  "烟波江上使人愁"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "昔人已乘黄鹤去",
+                  "此地空余黄鹤楼",
+                  "黄鹤一去不复返",
+                  "白云千载空悠悠",
+                  "晴川历历汉阳树",
+                  "芳草萋萋鹦鹉洲",
+                  "日暮乡关何处是",
                   "烟波江上使人愁"
                 ]
               }

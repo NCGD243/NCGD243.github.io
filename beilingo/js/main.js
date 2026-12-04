@@ -34,7 +34,7 @@ async function renderPoemSections(poemEntry) {
     loadPoem(poemEntry),
     loadExercises(poemEntry)
   ]);
-  userState = Storage.load(poem, curriculum);
+  userState = Storage.load(poem, curriculum, poemEntry);
   currentSectionId = "s1";
   document.body.classList.add("is-fixed-view");
   layout.classList.remove("is-home");
@@ -56,7 +56,10 @@ function renderLessons() {
       renderLessons();
     });
     activeLessonView.render();
-  }, renderSectionDashboard).render();
+  }, renderSectionDashboard, sectionId => {
+    currentSectionId = sectionId;
+    renderLessons();
+  }).render();
 }
 
 function renderPoemPanel(poem) {

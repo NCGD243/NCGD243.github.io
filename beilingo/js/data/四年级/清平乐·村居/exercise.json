@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -64,6 +88,12 @@
               "id": "s1l1q5",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -77,6 +107,12 @@
               "id": "s1l1q6",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -90,6 +126,12 @@
               "id": "s1l1q7",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -103,6 +145,12 @@
               "id": "s1l1q8",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -120,7 +168,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "理解",
+          "name": "选词义",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -128,17 +176,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“茅檐”的意思是？",
                 "options": [
-                  "茅草屋的屋檐",
-                  "庭院中的台阶",
-                  "田间的小路",
-                  "溪边的石桥"
-                ],
-                "answer": [
-                  0
+                  "茅草屋的屋檐，代指茅屋",
+                  "茅草编织的帽子",
+                  "长满茅草的山坡",
+                  "屋檐下悬挂的茅草"
                 ]
               }
             },
@@ -146,17 +192,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“吴音”的意思是？",
+                "content": "“溪上”的意思是？",
                 "options": [
-                  "吴地方言",
-                  "江南乐曲",
-                  "吴地歌谣",
-                  "吴国口音"
-                ],
-                "answer": [
-                  0
+                  "溪水边",
+                  "溪水上涨",
+                  "溪水上游",
+                  "溪水中"
                 ]
               }
             },
@@ -164,17 +208,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“相媚好”的意思是？",
+                "content": "“吴音”的意思是？",
                 "options": [
-                  "互相逗趣取乐",
-                  "彼此夸赞容貌",
-                  "相互诉说思念",
-                  "一起欣赏美景"
-                ],
-                "answer": [
-                  0
+                  "吴地方言",
+                  "吴地的音乐",
+                  "吴地的口音腔调",
+                  "吴地的歌谣"
                 ]
               }
             },
@@ -182,17 +224,15 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“翁媪”的意思是？",
+                "content": "“相媚好”的意思是？",
                 "options": [
-                  "老翁和老妇",
-                  "邻居老友",
-                  "父母双亲",
-                  "乡间长者"
-                ],
-                "answer": [
-                  0
+                  "互相逗趣取乐",
+                  "互相赞美容貌",
+                  "彼此讨好奉承",
+                  "相互依偎亲昵"
                 ]
               }
             },
@@ -200,17 +240,15 @@
               "id": "s2l1q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“锄豆”的意思是？",
+                "content": "“翁媪”的意思是？",
                 "options": [
-                  "在豆田里锄草",
-                  "收割成熟的豆子",
-                  "给豆苗浇水",
-                  "把豆子晒干"
-                ],
-                "answer": [
-                  0
+                  "老翁和老妇",
+                  "老翁和孩童",
+                  "老妇和媳妇",
+                  "老翁和儿子"
                 ]
               }
             },
@@ -218,17 +256,15 @@
               "id": "s2l1q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“亡赖”的意思是？",
+                "content": "“锄豆”的意思是？",
                 "options": [
-                  "顽皮可爱",
-                  "蛮横无理",
-                  "游手好闲",
-                  "失去依靠"
-                ],
-                "answer": [
-                  0
+                  "在豆田里锄草",
+                  "挖出地里的豆子",
+                  "用锄头翻晒豆子",
+                  "给豆苗松土施肥"
                 ]
               }
             },
@@ -236,17 +272,15 @@
               "id": "s2l1q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“卧剥”的意思是？",
+                "content": "“正织”的意思是？",
                 "options": [
-                  "趴着剥开",
-                  "躺着剥开",
-                  "坐着剥开",
-                  "站着剥开"
-                ],
-                "answer": [
-                  0
+                  "正在编织",
+                  "正在纺织",
+                  "正好织成",
+                  "端正地编织"
                 ]
               }
             },
@@ -254,60 +288,22 @@
               "id": "s2l1q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“莲蓬”的意思是？",
+                "content": "“亡赖”的意思是？",
                 "options": [
-                  "莲花结的果实",
-                  "莲花的叶子",
-                  "莲花的根茎",
-                  "莲花的别称"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“溪东”的意思是？",
-                "options": [
-                  "小溪的东边",
-                  "小溪的尽头",
-                  "溪水的上游",
-                  "溪边的田地"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q10",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“最喜”的意思是？",
-                "options": [
-                  "最喜欢",
-                  "最疼爱",
-                  "最羡慕",
-                  "最欣赏"
-                ],
-                "answer": [
-                  0
+                  "同“无赖”，这里指顽皮、淘气",
+                  "游手好闲、品行不端",
+                  "没有依靠、无家可归",
+                  "无所事事、百无聊赖"
                 ]
               }
             }
           ]
         },
         {
-          "name": "理解",
+          "name": "选诗句与选意思",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -315,17 +311,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "茅草屋的屋檐低矮，小溪边长满了青翠的草。",
+                "content": "低矮的茅草屋，溪水边长满了青青的草。",
                 "options": [
                   "茅檐低小，溪上青青草",
                   "大儿锄豆溪东，中儿正织鸡笼",
-                  "最喜小儿亡赖，溪头卧剥莲蓬",
-                  "醉里吴音相媚好，白发谁家翁媪"
-                ],
-                "answer": [
-                  0
+                  "醉里吴音相媚好，白发谁家翁媪",
+                  "最喜小儿亡赖，溪头卧剥莲蓬"
                 ]
               }
             },
@@ -333,17 +327,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“醉里吴音相媚好”的意思是？",
+                "content": "“茅檐低小”的意思是？",
                 "options": [
-                  "带着醉意用吴地方言互相逗趣取乐",
-                  "喝醉后听着吴地歌谣感到心情舒畅",
-                  "醉眼朦胧中觉得吴地女子十分美丽",
-                  "醉倒在吴地听到有人亲切地呼唤"
-                ],
-                "answer": [
-                  0
+                  "茅草屋的屋檐低矮短小",
+                  "茅草屋的屋檐下地方狭小",
+                  "茅草屋建得低矮小巧",
+                  "茅草屋的房檐被风吹得低垂"
                 ]
               }
             },
@@ -351,17 +343,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "带着醉意用吴地方言互相逗趣取乐，那满头白发的是谁家的老翁老妇呢？",
+                "content": "含着醉意的吴地方言，听起来温柔又有趣，那满头白发的是谁家的老翁老妇呢？",
                 "options": [
                   "醉里吴音相媚好，白发谁家翁媪",
                   "茅檐低小，溪上青青草",
-                  "大儿锄豆溪东，中儿正织鸡笼",
-                  "最喜小儿亡赖，溪头卧剥莲蓬"
-                ],
-                "answer": [
-                  0
+                  "最喜小儿亡赖，溪头卧剥莲蓬",
+                  "大儿锄豆溪东，中儿正织鸡笼"
                 ]
               }
             },
@@ -369,17 +359,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“白发谁家翁媪”的意思是？",
+                "content": "“醉里吴音相媚好”的意思是？",
                 "options": [
-                  "那满头白发的是谁家的老翁老妇",
-                  "白发苍苍的老人是谁家的亲戚",
-                  "谁家有位白发苍苍的老母亲",
-                  "白发老人不知来自哪个村庄"
-                ],
-                "answer": [
-                  0
+                  "带着醉意用吴地方言互相逗趣取乐",
+                  "喝醉后用吴地音乐互相赞美",
+                  "醉梦中听到吴地歌谣十分动听",
+                  "醉后说着吴地方言互相夸赞容貌"
                 ]
               }
             },
@@ -387,17 +375,15 @@
               "id": "s2l2q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "大儿子在小溪东边的豆田里锄草，二儿子正在编织鸡笼。",
+                "content": "大儿子在溪东的豆田里锄草，二儿子正在编织鸡笼。",
                 "options": [
                   "大儿锄豆溪东，中儿正织鸡笼",
                   "茅檐低小，溪上青青草",
                   "醉里吴音相媚好，白发谁家翁媪",
                   "最喜小儿亡赖，溪头卧剥莲蓬"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -405,17 +391,15 @@
               "id": "s2l2q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“中儿正织鸡笼”的意思是？",
                 "options": [
                   "二儿子正在编织鸡笼",
-                  "二儿子正在修理鸡笼",
-                  "二儿子正在清洗鸡笼",
-                  "二儿子正在搬动鸡笼"
-                ],
-                "answer": [
-                  0
+                  "二儿子正好织好了鸡笼",
+                  "二儿子正在纺织做鸡笼的布",
+                  "二儿子端正地坐着编织鸡笼"
                 ]
               }
             },
@@ -423,17 +407,15 @@
               "id": "s2l2q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "最喜欢顽皮可爱的小儿子，他趴在小溪边剥莲蓬。",
+                "content": "最令人喜爱的是顽皮的小儿子，他正趴在溪头剥着莲蓬。",
                 "options": [
                   "最喜小儿亡赖，溪头卧剥莲蓬",
-                  "大儿锄豆溪东，中儿正织鸡笼",
                   "茅檐低小，溪上青青草",
-                  "醉里吴音相媚好，白发谁家翁媪"
-                ],
-                "answer": [
-                  0
+                  "醉里吴音相媚好，白发谁家翁媪",
+                  "大儿锄豆溪东，中儿正织鸡笼"
                 ]
               }
             },
@@ -441,132 +423,15 @@
               "id": "s2l2q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“溪头卧剥莲蓬”的意思是？",
                 "options": [
-                  "趴在小溪边剥莲蓬",
-                  "躺在溪边看莲蓬",
-                  "蹲在溪头摘莲蓬",
-                  "坐在溪边吃莲蓬"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "理解",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "溪上青青草",
-                  "茅檐低小"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q2",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "白发谁家翁媪",
-                  "醉里吴音相媚好"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "中儿正织鸡笼",
-                  "大儿锄豆溪东"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "溪头卧剥莲蓬",
-                  "最喜小儿亡赖"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q5",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "醉里吴音相媚好",
-                  "茅檐低小",
-                  "白发谁家翁媪",
-                  "溪上青青草"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q6",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "中儿正织鸡笼",
-                  "醉里吴音相媚好",
-                  "大儿锄豆溪东",
-                  "白发谁家翁媪"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q7",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "溪头卧剥莲蓬",
-                  "大儿锄豆溪东",
-                  "最喜小儿亡赖",
-                  "中儿正织鸡笼"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q8",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "中儿正织鸡笼",
-                  "溪上青青草",
-                  "最喜小儿亡赖",
-                  "醉里吴音相媚好",
-                  "茅檐低小",
-                  "溪头卧剥莲蓬",
-                  "大儿锄豆溪东",
-                  "白发谁家翁媪"
+                  "趴在溪水边剥莲蓬",
+                  "躺在溪水边剥莲蓬",
+                  "卧在溪头把莲蓬剥开晒干",
+                  "在溪水源头躺着剥莲蓬"
                 ]
               }
             }
@@ -591,10 +456,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yán"
+                "show": false
               },
               "otherInfo": {
                 "content": "茅__低小",
@@ -610,14 +480,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "qīng"
+                "show": false
               },
               "otherInfo": {
-                "content": "溪上__青草",
-                "answer": "青"
+                "content": "溪上青青__",
+                "answer": "草"
               }
             },
             {
@@ -629,10 +504,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "mèi"
+                "show": false
               },
               "otherInfo": {
                 "content": "醉里吴音相__好",
@@ -648,10 +528,15 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "ǎo"
+                "show": false
               },
               "otherInfo": {
                 "content": "白发谁家翁__",
@@ -667,10 +552,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "chú"
+                "show": false
               },
               "otherInfo": {
                 "content": "大儿__豆溪东",
@@ -686,14 +576,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhī"
+                "show": false
               },
               "otherInfo": {
-                "content": "中儿正__鸡笼",
-                "answer": "织"
+                "content": "中儿正织鸡__",
+                "answer": "笼"
               }
             },
             {
@@ -705,14 +600,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "lài"
+                "show": false
               },
               "otherInfo": {
-                "content": "最喜小儿亡__",
-                "answer": "赖"
+                "content": "最喜小儿__赖",
+                "answer": "亡"
               }
             },
             {
@@ -724,10 +624,15 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "bāo"
+                "show": false
               },
               "otherInfo": {
                 "content": "溪头卧__莲蓬",
@@ -739,18 +644,23 @@
               "type": "spell",
               "covered": [
                 [
-                  4,
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
                   2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "péng"
+                "show": false
               },
               "otherInfo": {
-                "content": "溪头卧剥莲__",
-                "answer": "蓬"
+                "content": "溪上__青草",
+                "answer": "青"
               }
             },
             {
@@ -758,18 +668,23 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
-                  1
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zuì"
+                "show": false
               },
               "otherInfo": {
-                "content": "__里吴音相媚好",
-                "answer": "醉"
+                "content": "溪头卧剥__蓬",
+                "answer": "莲"
               }
             }
           ]
@@ -780,7 +695,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "默写",
+          "name": "上下句填空",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -788,6 +703,16 @@
               "id": "s4l1q1",
               "type": "spell",
               "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
                 [
                   1,
                   2
@@ -811,6 +736,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -824,6 +759,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -847,6 +792,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -860,6 +815,16 @@
               "id": "s4l1q5",
               "type": "spell",
               "covered": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
                 [
                   3,
                   2
@@ -883,6 +848,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -896,6 +871,16 @@
               "id": "s4l1q7",
               "type": "spell",
               "covered": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
                 [
                   4,
                   2
@@ -919,6 +904,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -931,78 +926,319 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "排序",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "茅檐低小，溪上青青草。______，______。",
-                "answer": "醉里吴音相媚好，白发谁家翁媪"
+                "lines": [
+                  "茅檐低小",
+                  "溪上青青草"
+                ]
               }
             },
             {
               "id": "s4l2q2",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  3,
+                  2,
                   1
                 ],
                 [
-                  3,
+                  2,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "醉里吴音相媚好，白发谁家翁媪。______，______。",
-                "answer": "大儿锄豆溪东，中儿正织鸡笼"
+                "lines": [
+                  "醉里吴音相媚好",
+                  "白发谁家翁媪"
+                ]
               }
             },
             {
               "id": "s4l2q3",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  4,
+                  3,
                   1
                 ],
                 [
-                  4,
+                  3,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "大儿锄豆溪东，中儿正织鸡笼。______，______。",
-                "answer": "最喜小儿亡赖，溪头卧剥莲蓬"
+                "lines": [
+                  "大儿锄豆溪东",
+                  "中儿正织鸡笼"
+                ]
               }
             },
             {
               "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "最喜小儿亡赖",
+                  "溪头卧剥莲蓬"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "茅檐低小",
+                  "溪上青青草",
+                  "醉里吴音相媚好",
+                  "白发谁家翁媪"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q6",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "醉里吴音相媚好",
+                  "白发谁家翁媪",
+                  "大儿锄豆溪东",
+                  "中儿正织鸡笼"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q7",
+              "type": "order",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "大儿锄豆溪东",
+                  "中儿正织鸡笼",
+                  "最喜小儿亡赖",
+                  "溪头卧剥莲蓬"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q8",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "茅檐低小",
+                  "溪上青青草",
+                  "醉里吴音相媚好",
+                  "白发谁家翁媪",
+                  "大儿锄豆溪东",
+                  "中儿正织鸡笼",
+                  "最喜小儿亡赖",
+                  "溪头卧剥莲蓬"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "联句接续",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "醉里吴音相媚好，白发谁家翁媪"
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第2联。______",
+                "answer": "大儿锄豆溪东，中儿正织鸡笼"
+              }
+            },
+            {
+              "id": "s4l3q3",
               "type": "spell",
               "covered": [
                 [
@@ -1014,24 +1250,66 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "大儿锄豆溪东，中儿正织鸡笼。______，______。",
+                "content": "第3联。______",
+                "answer": "最喜小儿亡赖，溪头卧剥莲蓬"
+              }
+            },
+            {
+              "id": "s4l3q4",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第3联。______",
                 "answer": "最喜小儿亡赖，溪头卧剥莲蓬"
               }
             }
           ]
         },
         {
-          "name": "默写",
-          "id": "s4l3",
+          "name": "全诗排序",
+          "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
-              "id": "s4l3q1",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -1067,73 +1345,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
+                  "茅檐低小",
                   "溪上青青草",
                   "醉里吴音相媚好",
+                  "白发谁家翁媪",
                   "大儿锄豆溪东",
-                  "溪头卧剥莲蓬",
-                  "茅檐低小",
-                  "白发谁家翁媪",
                   "中儿正织鸡笼",
-                  "最喜小儿亡赖"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q2",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "白发谁家翁媪",
                   "最喜小儿亡赖",
-                  "茅檐低小",
-                  "中儿正织鸡笼",
-                  "醉里吴音相媚好",
-                  "溪上青青草",
-                  "溪头卧剥莲蓬",
-                  "大儿锄豆溪东"
+                  "溪头卧剥莲蓬"
                 ]
               }
             },
             {
-              "id": "s4l3q3",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -1169,119 +1397,174 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "中儿正织鸡笼",
                   "茅檐低小",
-                  "溪头卧剥莲蓬",
+                  "溪上青青草",
                   "醉里吴音相媚好",
-                  "大儿锄豆溪东",
                   "白发谁家翁媪",
-                  "溪上青青草",
-                  "最喜小儿亡赖"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q4",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "最喜小儿亡赖",
                   "大儿锄豆溪东",
-                  "溪上青青草",
-                  "白发谁家翁媪",
-                  "茅檐低小",
-                  "溪头卧剥莲蓬",
-                  "醉里吴音相媚好",
-                  "中儿正织鸡笼"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q5",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "醉里吴音相媚好",
-                  "溪头卧剥莲蓬",
                   "中儿正织鸡笼",
-                  "茅檐低小",
                   "最喜小儿亡赖",
+                  "溪头卧剥莲蓬"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "茅檐低小",
                   "溪上青青草",
+                  "醉里吴音相媚好",
+                  "白发谁家翁媪",
                   "大儿锄豆溪东",
-                  "白发谁家翁媪"
+                  "中儿正织鸡笼",
+                  "最喜小儿亡赖",
+                  "溪头卧剥莲蓬"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "茅檐低小",
+                  "溪上青青草",
+                  "醉里吴音相媚好",
+                  "白发谁家翁媪",
+                  "大儿锄豆溪东",
+                  "中儿正织鸡笼",
+                  "最喜小儿亡赖",
+                  "溪头卧剥莲蓬"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "茅檐低小",
+                  "溪上青青草",
+                  "醉里吴音相媚好",
+                  "白发谁家翁媪",
+                  "大儿锄豆溪东",
+                  "中儿正织鸡笼",
+                  "最喜小儿亡赖",
+                  "溪头卧剥莲蓬"
                 ]
               }
             }

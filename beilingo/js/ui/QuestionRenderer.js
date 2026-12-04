@@ -6,12 +6,15 @@ const correctAnswerAudio = new Audio(new URL("../data/src/soundeffects/correct.w
 const incorrectAnswerAudio = new Audio(new URL("../data/src/soundeffects/incorrect.wav", import.meta.url));
 
 export class QuestionRenderer {
+
   render(container, exercise, onAnswer, isLast = false, userState = null) {
     this.restorePoemPanel();
     this.highlightPoemLines(exercise.highlight);
     this.coverPoemLines(exercise.covered);
+    console.log("Rendering exercise:", exercise.id, "Type:", exercise.type, "Covered:", exercise.covered, "Highlighted:", exercise.highlight);
     const content = document.createElement("section");
     content.className = "question";
+    container.replaceChildren(content);
     const stat = userState?.exerciseStats?.[exercise.id];
     switch (exercise.type) {
       case "read":
@@ -35,6 +38,23 @@ export class QuestionRenderer {
       flag.textContent = "错题";
       content.prepend(flag);
     }
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Enter" || event.isComposing || event.repeat) return;
+
+      const question = document.querySelector(".question");
+      if (!question) return;
+
+      const activeElement = document.activeElement;
+      if (activeElement?.classList.contains("play-button")) return;
+      if (activeElement?.matches("input, textarea, [contenteditable]")) return;
+
+      const action = question.querySelector(".continue-button:not(:disabled)") ??
+          question.querySelector(".answer-button:not(:disabled), .order-submit:not(:disabled)");
+      if (!action) return;
+
+      event.preventDefault();
+      action.click();
+    });
     container.replaceChildren(content);
   }
 
@@ -115,13 +135,14 @@ export class QuestionRenderer {
   }
 
   renderOption(container, exercise, onAnswer) {
-    const choices = shuffleOptions(exercise);
+    const choices = shuffleItems(exercise.options.map((option, index) => ({ option, index })));
+    const correctIndex = choices.findIndex(choice => choice.index === 0);
     container.innerHTML = `
       <p class="question-prompt">${escapeHtml(exercise.prompt)}</p>
       <h2>${escapeHtml(exercise.content)}</h2>
-      ${optionsMarkup(choices.options)}
+      ${optionsMarkup(choices.map(({ option }) => option))}
     `;
-    this.bindOptions(container, choices, onAnswer);
+    this.bindOptions(container, exercise, onAnswer, correctIndex);
   }
 
   renderOrder(container, exercise, onAnswer) {
@@ -366,57 +387,23 @@ export class QuestionRenderer {
     renderAnswer();
   }
 
-  bindOptions(container, exercise, onAnswer) {
-    const correctIndexes = Array.isArray(exercise.answer) ? exercise.answer : [exercise.answer];
-    if (correctIndexes.length === 0 || correctIndexes.some(index =>
-        !Number.isInteger(index) || index < 0 || index >= exercise.options.length)) {
-      throw new RangeError(`Invalid answer indexes for ${exercise.id}`);
+  bindOptions(container, exercise, onAnswer, correctIndex) {
+    if (!Array.isArray(exercise.options) || exercise.options.length === 0) {
+      throw new RangeError(`Invalid options for ${exercise.id}`);
     }
+    const expectedText = exercise.options[0];
     const buttons = [...container.querySelectorAll(".option-button")];
-    const expectedText = correctIndexes.map(index => exercise.options[index]).join("、");
-    if (correctIndexes.length === 1) {
-      buttons.forEach((button, index) => {
-        button.addEventListener("click", () => {
-          const correct = index === correctIndexes[0];
-          buttons.forEach((option, optionIndex) => {
-            option.disabled = true;
-            if (optionIndex === correctIndexes[0]) option.classList.add("is-correct");
-            else if (optionIndex === index) option.classList.add("is-wrong");
-          });
-          this.showAnswerFeedback(container, correct, `正确答案：${expectedText}`, onAnswer);
-        });
-      });
-      return;
-    }
-
-    const selected = new Set();
     buttons.forEach((button, index) => {
       button.addEventListener("click", () => {
-        if (selected.has(index)) {
-          selected.delete(index);
-          button.classList.remove("is-selected");
-        } else {
-          selected.add(index);
-          button.classList.add("is-selected");
-        }
+        const correct = index === correctIndex;
+        buttons.forEach((option, optionIndex) => {
+          option.disabled = true;
+          if (optionIndex === correctIndex) option.classList.add("is-correct");
+          else if (optionIndex === index) option.classList.add("is-wrong");
+        });
+        this.showAnswerFeedback(container, correct, `正确答案：${expectedText}`, onAnswer);
       });
     });
-    const submit = document.createElement("button");
-    submit.className = "primary-button answer-button";
-    submit.type = "button";
-    submit.textContent = "提交";
-    submit.addEventListener("click", () => {
-      const correct = selected.size === correctIndexes.length &&
-          correctIndexes.every(index => selected.has(index));
-      buttons.forEach((button, index) => {
-        button.disabled = true;
-        if (correctIndexes.includes(index)) button.classList.add("is-correct");
-        else if (selected.has(index)) button.classList.add("is-wrong");
-      });
-      submit.disabled = true;
-      this.showAnswerFeedback(container, correct, `正确答案：${expectedText}`, onAnswer);
-    });
-    container.append(submit);
   }
 
   showAnswerFeedback(container, correct, wrongMessage, onAnswer) {
@@ -435,11 +422,18 @@ export class QuestionRenderer {
       console.warn("无法播放答错音效。", error);
     });
     const continueButton = document.createElement("button");
-    continueButton.className = "primary-button continue-button";
+    const actionButton = container.querySelector(".answer-button, .order-submit");
+    continueButton.className = actionButton
+      ? `${actionButton.className} continue-button`
+      : "primary-button continue-button is-fallback";
     continueButton.type = "button";
     continueButton.textContent = "继续";
     continueButton.addEventListener("click", () => onAnswer(false), { once: true });
-    container.append(continueButton);
+    if (actionButton) {
+      actionButton.replaceWith(continueButton);
+    } else {
+      container.append(continueButton);
+    }
   }
 
   showFeedback(container, correct, wrongMessage) {
@@ -478,18 +472,6 @@ function shuffleItems(items) {
     [items[index], items[other]] = [items[other], items[index]];
   }
   return items;
-}
-
-function shuffleOptions(exercise) {
-  const indexedOptions = shuffleItems(exercise.options.map((option, index) => ({ option, index })));
-  const originalAnswers = Array.isArray(exercise.answer) ? exercise.answer : [exercise.answer];
-  const shuffledAnswers = originalAnswers.map(answer =>
-      indexedOptions.findIndex(({ index }) => index === answer));
-  return {
-    ...exercise,
-    options: indexedOptions.map(({ option }) => option),
-    answer: Array.isArray(exercise.answer) ? shuffledAnswers : shuffledAnswers[0]
-  };
 }
 
 function animateMove(element, startRect) {

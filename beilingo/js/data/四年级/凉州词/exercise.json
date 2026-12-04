@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "感知",
+          "name": "朗读感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,10 +31,16 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "yù yǐn pí pá mǎ shàng cuī"
+                "pinyin": "yù yǐn pí pa mǎ shàng cuī"
               },
               "otherInfo": {
                 "line": "欲饮琵琶马上催"
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -68,7 +92,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "理解",
+          "name": "选词义（一）",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -76,17 +100,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“葡萄美酒夜光杯”中“夜光杯”的意思是？",
                 "options": [
-                  "夜里发光的酒杯",
-                  "一种美玉制成的酒杯",
-                  "夜晚用来照明的灯",
-                  "盛满月光的杯子"
-                ],
-                "answer": [
-                  1
+                  "用美玉制成的酒杯，夜间能发光",
+                  "夜晚用来照明的灯盏",
+                  "盛放葡萄的果盘",
+                  "夜间饮酒时点燃的烛台"
                 ]
               }
             },
@@ -94,17 +116,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“欲饮琵琶马上催”中“欲”的意思是？",
+                "content": "“欲饮琵琶马上催”中“催”的意思是？",
                 "options": [
-                  "将要",
-                  "欲望",
-                  "想要",
-                  "已经"
-                ],
-                "answer": [
-                  2
+                  "催人出征",
+                  "催促饮酒",
+                  "催马快跑",
+                  "催人入睡"
                 ]
               }
             },
@@ -112,17 +132,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“欲饮琵琶马上催”中“催”的意思是？",
+                "content": "“醉卧沙场君莫笑”中“沙场”的意思是？",
                 "options": [
-                  "催促",
-                  "摧毁",
-                  "悲伤",
-                  "弹奏"
-                ],
-                "answer": [
-                  0
+                  "战场",
+                  "沙滩",
+                  "沙漠",
+                  "校场"
                 ]
               }
             },
@@ -130,132 +148,22 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“醉卧沙场君莫笑”中“沙场”的意思是？",
-                "options": [
-                  "沙滩",
-                  "战场",
-                  "沙漠",
-                  "校场"
-                ],
-                "answer": [
-                  1
-                ]
-              }
-            },
-            {
-              "id": "s2l1q5",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“醉卧沙场君莫笑”中“莫”的意思是？",
-                "options": [
-                  "不要",
-                  "没有",
-                  "不能",
-                  "莫非"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q6",
-              "type": "option",
-              "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“古来征战几人回”中“古来”的意思是？",
                 "options": [
-                  "古代以来",
                   "自古以来",
-                  "古时候",
-                  "从前"
-                ],
-                "answer": [
-                  1
-                ]
-              }
-            },
-            {
-              "id": "s2l1q7",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“古来征战几人回”中“征战”的意思是？",
-                "options": [
-                  "出征作战",
-                  "长途跋涉",
-                  "争抢战功",
-                  "镇守边关"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q8",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“葡萄美酒夜光杯”中“美酒”的意思是？",
-                "options": [
-                  "美味的酒",
-                  "醇美的酒",
-                  "美丽的酒器",
-                  "甘甜的水"
-                ],
-                "answer": [
-                  1
-                ]
-              }
-            },
-            {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“欲饮琵琶马上催”中“琵琶”在诗中指？",
-                "options": [
-                  "一种弹拨乐器",
-                  "一种打击乐器",
-                  "一种吹奏乐器",
-                  "一种弦乐器的曲调"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q10",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“醉卧沙场君莫笑”中“醉卧”的意思是？",
-                "options": [
-                  "醉酒躺卧",
-                  "沉醉不醒",
-                  "醉后倒下",
-                  "醉眼朦胧"
-                ],
-                "answer": [
-                  0
+                  "古代到来",
+                  "古人归来",
+                  "古时往来"
                 ]
               }
             }
           ]
         },
         {
-          "name": "理解",
+          "name": "选诗句与选意思",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -263,17 +171,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "精美的酒杯里盛满葡萄美酒。",
+                "content": "精美的酒杯中盛满葡萄美酒，正要开怀畅饮，马上的琵琶声却响起来催人出征。",
                 "options": [
-                  "葡萄美酒夜光杯",
-                  "欲饮琵琶马上催",
-                  "醉卧沙场君莫笑",
-                  "古来征战几人回"
-                ],
-                "answer": [
-                  0
+                  "葡萄美酒夜光杯，欲饮琵琶马上催",
+                  "醉卧沙场君莫笑，古来征战几人回",
+                  "劝君更尽一杯酒，西出阳关无故人",
+                  "羌笛何须怨杨柳，春风不度玉门关"
                 ]
               }
             },
@@ -281,17 +187,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“葡萄美酒夜光杯”的意思是？",
+                "content": "“葡萄美酒夜光杯，欲饮琵琶马上催”的意思是？",
                 "options": [
-                  "葡萄和美酒在夜里闪着光",
-                  "精美的酒杯中盛满葡萄美酒",
-                  "夜光杯里装着葡萄和酒",
-                  "用夜光杯盛葡萄来酿酒"
-                ],
-                "answer": [
-                  1
+                  "精美的酒杯盛满葡萄美酒，正要畅饮，马上的琵琶声已响起催人出征",
+                  "葡萄和美酒摆满夜光杯，想喝时琵琶在马上催促客人快饮",
+                  "葡萄美酒斟满夜光杯，正要举杯，琵琶女在马上弹奏助兴",
+                  "夜光杯中盛着葡萄美酒，想饮时却被马上弹琵琶的人催促离开"
                 ]
               }
             },
@@ -299,17 +203,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "正想举杯畅饮，马上的琵琶声已频频催促。",
+                "content": "即使醉倒在战场上你也不要笑话，自古以来出征打仗的人有几个能活着回来。",
                 "options": [
-                  "葡萄美酒夜光杯",
-                  "欲饮琵琶马上催",
-                  "醉卧沙场君莫笑",
-                  "古来征战几人回"
-                ],
-                "answer": [
-                  1
+                  "醉卧沙场君莫笑，古来征战几人回",
+                  "葡萄美酒夜光杯，欲饮琵琶马上催",
+                  "黄沙百战穿金甲，不破楼兰终不还",
+                  "秦时明月汉时关，万里长征人未还"
                 ]
               }
             },
@@ -317,148 +219,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“欲饮琵琶马上催”的意思是？",
+                "content": "“醉卧沙场君莫笑，古来征战几人回”的意思是？",
                 "options": [
-                  "想要弹琵琶却被人催促上马",
-                  "刚想喝酒，马上的琵琶声就催促起来",
-                  "想听琵琶曲，于是催马前行",
-                  "琵琶声响起，催人赶快饮酒"
-                ],
-                "answer": [
-                  1
-                ]
-              }
-            },
-            {
-              "id": "s2l2q5",
-              "type": "option",
-              "covered": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "醉倒在战场上请你不要见笑。",
-                "options": [
-                  "葡萄美酒夜光杯",
-                  "欲饮琵琶马上催",
-                  "醉卧沙场君莫笑",
-                  "古来征战几人回"
-                ],
-                "answer": [
-                  2
-                ]
-              }
-            },
-            {
-              "id": "s2l2q6",
-              "type": "option",
-              "covered": [],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“醉卧沙场君莫笑”的意思是？",
-                "options": [
-                  "我醉倒在沙地上，你不要笑我贪杯",
-                  "我醉卧战场请你不要见笑",
-                  "你醉倒在沙场上，我不笑话你",
-                  "醉后躺在沙滩上，请你不要笑"
-                ],
-                "answer": [
-                  1
-                ]
-              }
-            },
-            {
-              "id": "s2l2q7",
-              "type": "option",
-              "covered": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "自古以来出征打仗的人有几个能回来？",
-                "options": [
-                  "葡萄美酒夜光杯",
-                  "欲饮琵琶马上催",
-                  "醉卧沙场君莫笑",
-                  "古来征战几人回"
-                ],
-                "answer": [
-                  3
-                ]
-              }
-            },
-            {
-              "id": "s2l2q8",
-              "type": "option",
-              "covered": [],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“古来征战几人回”的意思是？",
-                "options": [
-                  "自古以来出征作战的人很少能回来",
-                  "古人打仗回来的人有几个",
-                  "自古以来征战的人都不愿回去",
-                  "古时候出征的人回来要问有几人"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "理解",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "欲饮琵琶马上催",
-                  "葡萄美酒夜光杯"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q2",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "古来征战几人回",
-                  "醉卧沙场君莫笑"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "醉卧沙场君莫笑",
-                  "欲饮琵琶马上催",
-                  "葡萄美酒夜光杯",
-                  "古来征战几人回"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "古来征战几人回",
-                  "葡萄美酒夜光杯",
-                  "醉卧沙场君莫笑",
-                  "欲饮琵琶马上催"
+                  "醉倒在战场上你不要见笑，自古以来出征作战的人有几个能回来",
+                  "醉卧在沙滩上你不要笑我，古时征战的人大多乘船而归",
+                  "醉倒在沙场上请你不要嘲笑，古人出征往往很快就能返回",
+                  "醉卧在校场中你不要取笑，自古以来征战的人都能平安归来"
                 ]
               }
             }
@@ -470,7 +239,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -483,14 +252,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "pú"
+                "show": false
               },
               "otherInfo": {
-                "content": "__萄美酒夜光杯",
-                "answer": "葡"
+                "content": "葡__美酒夜光杯",
+                "answer": "萄"
               }
             },
             {
@@ -502,10 +276,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "bēi"
+                "show": false
               },
               "otherInfo": {
                 "content": "葡萄美酒夜光__",
@@ -521,14 +300,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "pí"
+                "show": false
               },
               "otherInfo": {
-                "content": "欲饮__琶马上催",
-                "answer": "琵"
+                "content": "欲饮琵__马上催",
+                "answer": "琶"
               }
             },
             {
@@ -540,14 +324,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "cuī"
+                "show": false
               },
               "otherInfo": {
-                "content": "欲饮琵琶马上__",
-                "answer": "催"
+                "content": "欲饮琵琶马__催",
+                "answer": "上"
               }
             },
             {
@@ -559,14 +348,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "wò"
+                "show": false
               },
               "otherInfo": {
-                "content": "醉__沙场君莫笑",
-                "answer": "卧"
+                "content": "醉卧沙__君莫笑",
+                "answer": "场"
               }
             },
             {
@@ -578,14 +372,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "chǎng"
+                "show": false
               },
               "otherInfo": {
-                "content": "醉卧沙__君莫笑",
-                "answer": "场"
+                "content": "醉卧沙场君__笑",
+                "answer": "莫"
               }
             },
             {
@@ -594,17 +393,22 @@
               "covered": [
                 [
                   2,
-                  1
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "xiào"
+                "show": false
               },
               "otherInfo": {
-                "content": "醉卧沙场君莫__",
-                "answer": "笑"
+                "content": "古来征战几__回",
+                "answer": "人"
               }
             },
             {
@@ -616,20 +420,7 @@
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhēng"
-              },
-              "otherInfo": {
-                "content": "古来__战几人回",
-                "answer": "征"
-              }
-            },
-            {
-              "id": "s3l1q9",
-              "type": "spell",
-              "covered": [
+              "highlighted": [
                 [
                   2,
                   2
@@ -637,12 +428,35 @@
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhàn"
+                "show": false
               },
               "otherInfo": {
-                "content": "古来征__几人回",
-                "answer": "战"
+                "content": "古来征战几人__",
+                "answer": "回"
+              }
+            },
+            {
+              "id": "s3l1q9",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "葡萄美__夜光杯",
+                "answer": "酒"
               }
             },
             {
@@ -651,17 +465,22 @@
               "covered": [
                 [
                   2,
-                  2
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "huí"
+                "show": false
               },
               "otherInfo": {
-                "content": "古来征战几人__",
-                "answer": "回"
+                "content": "__卧沙场君莫笑",
+                "answer": "醉"
               }
             }
           ]
@@ -672,7 +491,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "默写",
+          "name": "上下句默写",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -680,6 +499,16 @@
               "id": "s4l1q1",
               "type": "spell",
               "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
                 [
                   1,
                   2
@@ -703,6 +532,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -716,6 +555,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -739,6 +588,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -751,34 +610,127 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "诗句排序",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "葡萄美酒夜光杯，欲饮琵琶马上催。______，______",
-                "answer": "醉卧沙场君莫笑，古来征战几人回"
+                "lines": [
+                  "葡萄美酒夜光杯",
+                  "欲饮琵琶马上催"
+                ]
               }
             },
             {
               "id": "s4l2q2",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "醉卧沙场君莫笑",
+                  "古来征战几人回"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "葡萄美酒夜光杯",
+                  "欲饮琵琶马上催",
+                  "醉卧沙场君莫笑",
+                  "古来征战几人回"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "葡萄美酒夜光杯",
+                  "欲饮琵琶马上催",
+                  "醉卧沙场君莫笑",
+                  "古来征战几人回"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "联句默写",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
               "type": "spell",
               "covered": [
                 [
@@ -790,24 +742,66 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "葡萄美酒夜光杯，欲饮琵琶马上催。______，______",
+                "content": "第1联。______",
+                "answer": "醉卧沙场君莫笑，古来征战几人回"
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
                 "answer": "醉卧沙场君莫笑，古来征战几人回"
               }
             }
           ]
         },
         {
-          "name": "默写",
-          "id": "s4l3",
+          "name": "全诗排序",
+          "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
-              "id": "s4l3q1",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -827,111 +821,19 @@
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "欲饮琵琶马上催",
-                  "古来征战几人回",
-                  "葡萄美酒夜光杯",
-                  "醉卧沙场君莫笑"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q2",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "醉卧沙场君莫笑",
-                  "葡萄美酒夜光杯",
-                  "古来征战几人回",
-                  "欲饮琵琶马上催"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q3",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "古来征战几人回",
-                  "欲饮琵琶马上催",
-                  "醉卧沙场君莫笑",
-                  "葡萄美酒夜光杯"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q4",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
                   "葡萄美酒夜光杯",
-                  "醉卧沙场君莫笑",
                   "欲饮琵琶马上催",
+                  "醉卧沙场君莫笑",
                   "古来征战几人回"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -951,13 +853,110 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
+                  "葡萄美酒夜光杯",
                   "欲饮琵琶马上催",
                   "醉卧沙场君莫笑",
-                  "古来征战几人回",
-                  "葡萄美酒夜光杯"
+                  "古来征战几人回"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "葡萄美酒夜光杯",
+                  "欲饮琵琶马上催",
+                  "醉卧沙场君莫笑",
+                  "古来征战几人回"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "葡萄美酒夜光杯",
+                  "欲饮琵琶马上催",
+                  "醉卧沙场君莫笑",
+                  "古来征战几人回"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "葡萄美酒夜光杯",
+                  "欲饮琵琶马上催",
+                  "醉卧沙场君莫笑",
+                  "古来征战几人回"
                 ]
               }
             }

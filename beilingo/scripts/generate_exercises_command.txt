@@ -1,55 +1,82 @@
-你是一名古诗文题库工程师。请依据统编版初中语文教材，为指定古诗生成一份可直接用于背诗网站的题库 JSON。
+请仔细阅读。
 
-【一、诗文范围（唯一可替换处）】
+你是一名古诗文题库工程师。请依据人教版初中语文教材，为指定古诗生成一份可直接用于背诗网站的题库 JSON。
+
+【一、诗歌】
 诗题：{{诗名}}
-作者：（由你依据统编版教材确定）
-联数：N（由你依据教材确定该诗联数，后续题量全部由 N 推导）
+联数：N（后续题量均由 N 推导）
+诗句 = {{诗句}}（一维列表，如 ["第一句", "第二句", "第三句", ...]，按原诗顺序排列）
+诗联 = {{诗联}}（二维数组，如 [["第一句", "第二句"], ["第三句", "第四句"]]，couplet_index 从 1 开始，line_index 从 1 开始）
+换诗时只替换本节的诗题、作者、联数 N 及诗句内容，其余编码格式、字段结构、题量推导、lesson 组织、shuffle 规则均不得改动。
 
-【二、顶层结构与字段顺序】
-顶层必须是 {"sections": {"s1": ..., "s2": ..., "s3": ..., "s4": ...}}。
-每个 section 对象必须包含 "name" 字段，取值固定：s1="感知"，s2="理解"，s3="字形"，s4="默写"。不得省略。
-每个 lesson 必须含 name、id、shuffle、questions 四个字段，顺序固定。
-每道题字段及顺序固定：id、type、covered、prompt、pinyinInfo、otherInfo。
-id 格式 "s{节号}l{课号}q{题号}"，题号从 1 连续编号。
+【二、题型与全局字段】
+所有题型字段顺序严格固定为：id、type、covered、highlighted、prompt、otherInfo、pinyinInfo。
 type 只能取 read / option / order / spell。
-covered 为二维数组，每个子数组为 [couplet_index, line_index]，couplet_index 从 1 开始，line_index 为 1 或 2。
-pinyinInfo 仅 read 和需要拼音的 spell 题出现，格式 {"show": true|false, "pinyin": "..."}；option 与 order 不出现此字段。不需要 pinyinInfo 的题不要写该字段（不要写 null）。
-输出必须是合法 JSON，不要注释，不要 markdown 代码块外的多余文字，只输出 JSON 本身。
-拼音必须带声调且准确。
 
-【三、各 section 规则】
-s1 感知：1 课，shuffle=false。共 2N 题，type=read，prompt="朗读"。按第1联上句、第1联下句、第2联上句……第N联下句顺序出题。所有 read 题的 covered 必须是空数组 []。pinyinInfo={"show": true, "pinyin": "整句拼音，带声调，音节间空格"}。otherInfo={"line": "该句原文"}。
+- read（朗读题）
+  covered=[]，highlighted=当前朗读句的位置 [[k, line]]（参考诗联确定）。
+  prompt="朗读"。
+  otherInfo={"line": "该句原文"}（参考诗句确定）。
+  pinyinInfo={"show": true, "pinyin": "整句拼音，带声调，音节间空格"}。
+
+- option（选择题）
+  covered=[]，highlighted=题目考查的词/句所在的 1 个位置 [[k, line]]（参考诗联确定）。
+  prompt 为 "选词义" / "选诗句" / "选意思"。
+  otherInfo={"content": "...", "options": [四个选项]}。
+  pinyinInfo={"show": false}。
+  options 长度必须为 4，第一个选项默认是正确答案。
+  【重点】选项差异化：
+  · 不能是近义、改写或包含关系；正确项与干扰项在语义类别上必须有明显区别（字面误解、古今异义、张冠李戴、望文生义等）。
+  · 书面语，无口语；同一题内不得有两个意思相同的选项。
+  · 选诗句题：四个选项必须是四句不同的原诗句。干扰句首选本诗其他联（参考诗句列表）或同作者/同题材诗句，不能是正确句的改写。
+  · 选意思题：四个释义对应不同的理解偏差；若无法凑出四种明显误解，可用“偷换细节”的仿真翻译（如把“太阳”改成“月亮”），必须在句式和表述上与正确翻译高度相似，不能是纯粹的同义改写。
+
+- order（排序题）
+  highlighted=[]，prompt="排序"。
+  covered 为该题涉及的所有句子的位置 [[k,line], ...]（参考诗联确定）。
+  otherInfo={"lines": [正确排序的诗句数组]}（从诗句列表中按正确顺序抽取）。
+  lines 存的是正确答案，按原诗顺序给出；生成时不得打乱。
+  pinyinInfo={"show": false}。
+
+- spell（拼写/填空题）
+  prompt="填写句子"。
+  otherInfo={"content": "含空格的句子提示", "answer": "答案原文"}（文本参考诗句）。
+  空格规则：__ 对应一个字；一句对应 ______；多句（一联）用 ______，______，…… 表示。
+  pinyinInfo 根据所在 section 决定 true/false。
+
+【三、section 规则与位置标记】
+顶层必须是 {"sections": {"s1": ..., "s2": ..., "s3": ..., "s4": ...}}。
+每个 section 必须含 "name"（s1="感知"，s2="理解"，s3="字形"，s4="默写"）。
+每个 lesson 必须含 name、id、shuffle、questions 四个字段。
+每道题字段顺序固定：id、type、covered、highlighted、prompt、otherInfo、pinyinInfo。
+id 格式 "s{节号}l{课号}q{题号}"，题号从 1 连续编号。课号写实际数字，不写表达式。
+
+位置坐标（二维数组 [[couplet_index, line_index], ...]，严格依据“诗联”进行坐标定位）：
+covered 表示被挖空/被覆盖的位置；
+highlighted 表示该题高亮的位置。二者语义不同，不得混用。
+
+s1 感知：1 课，shuffle=false，题型 read，共 2N 题。按阅读顺序每句一题。covered=[]，highlighted=该句在诗联中的位置，pinyin 为该句拼音。
 
 s2 理解：
-- s2l1：shuffle=true，共 10 题（若 2N<10，则取 2N 题），type=option，prompt="选词义"。选取重点字词，尽量分散在不同联，同一句最多出 1 题。covered=[]。otherInfo={"content": "“某词”的意思是？", "options": [四个选项], "answer": [正确索引]}。options 长度必须为 4，answer 为数组。
-- s2l2：shuffle=true，共 2N 题，type=option。每联 2 题：1 题 prompt="选诗句"，1 题 prompt="选意思"。covered=[]。
-  · 选诗句题：content 必须是该联的白话翻译。四个选项必须是四句不同的诗句，干扰诗句应来自本诗其他联或同作者/同题材的常见诗句。answer 为正确诗句索引。
-  · 选意思题：content 为““本联某句”的意思是？”。四个释义要分别对应不同的理解偏差。
-  · 四个选项之间不能是近义改写或包含关系；正确项与每个干扰项必须在语义类别上有明确区别；干扰项不能“一眼假”。
-- s2l3：shuffle=false，共 2N 题，type=order，prompt="排序"。前 N 题为单联排序；接着 N-1 题为相邻两联合并排序；最后 1 题为全诗排序。所有 lines 必须打乱。
+“选词义”类题一句一题，共 2N 题。按每课最多 10 题切分为 n_s2 课（余数 m<5 时与前一课合并，单课最多 14 题）。
+· s2l1 ~ s2l{n_s2}：shuffle=true，option，"选词义"，content 为“某词”的意思是？。
+· s2l{n_s2+1}：shuffle=true，option，共 2N 题。每联 2 题：1 题 "选诗句"（content 为该联白话翻译），1 题 "选意思"（content 为““本联某句”的意思是？”）。
+· 所有 s2 题：covered=[]，highlighted=该题考查的词/句在诗联中的 1 个位置，pinyinInfo.show=false。
 
-s3 字形：1 课，shuffle=true，共 10 题（若 2N<10，则取 2N 题），type=spell，prompt="填写句子"。尽量分散在不同联，同一句最多挖 1 个字。covered 为该字所在句的位置 [[couplet_index, line_index]]。pinyinInfo={"show": true, "pinyin": "只写被挖的那个字的拼音，带声调"}。otherInfo={"content": "含 __（两个下划线）的句子", "answer": "被挖的字"}。空格用 “__”。
+s3 字形：1 课，shuffle=true，spell，共 min(10, 2N) 题。尽量分散在不同联，同一句最多挖 1 个字。
+covered=highlighted=该字所在句在诗联中的位置；pinyinInfo={"show": true, "pinyin": "仅被挖字的拼音，带声调"}。
 
 s4 默写：
-- s4l1：shuffle=true，共 2N 题，type=spell，prompt="填写句子"。每联 2 题（给上句填下句、给下句填上句）。pinyinInfo={"show": false}。covered 只含被填写的那一句的位置。空格用 “______”（六个下划线）。
-- s4l2：shuffle=true，共 N 题，type=spell，prompt="填写句子"。第 k 题（k=1..N-1）给出第 k 联填第 k+1 联；第 N 题给出第 N-1 联填第 N 联。pinyinInfo={"show": false}。covered 只含需要填写的那一联两句的位置。answer 不重复且不含第一联作为答案。空格用 “______”。
-- s4l3：shuffle=false，共 5 题，type=order，prompt="排序"。每题 covered 为全部 2N 句位置，otherInfo={"lines": [打乱后的全诗 2N 句]}。
+- s4l1：shuffle=true，spell，共 2N 题。每联 2 题（给上句填下句、给下句填上句）。
+  content 如 "上句，______" 或 "______，下句"（从诗句提取），answer 为另一句。
+  covered=被填写句在诗联中的位置；highlighted=同一联两句的位置 [[k,1],[k,2]]禁止 covered 写成两句。
+  pinyinInfo.show=false。
+- s4l2：shuffle=false，order，共 2N 题。前 N 题单联排序，接着 N-1 题相邻两联排序，最后 1 题全诗排序。
+  covered 按对应结构依据诗联给出；otherInfo.lines 必须从诗句列表中按正确顺序抽取。highlighted=[]，pinyinInfo.show=false。
+- s4l3：shuffle=true，spell，共 N 题。第 k 题（k=1..N-1）给第 k 联填第 k+1 联；第 N 题给第 N-1 联填第 N 联。
+  content/answer 文本从诗句提取，covered=目标联两句在诗联中的位置；highlighted=提示的上一联两句的位置。禁止 covered 包含提示联。
+  pinyinInfo.show=false。
+- s4l4：shuffle=false，order，共 5 题。每题覆盖全诗。
+  covered=全部 2N 句的位置；highlighted=[]；otherInfo.lines 从诗句列表中提取。pinyinInfo.show=false。
 
-【四、选择题选项差异化要求】
-四个选项之间不能是近义改写或包含关系。正确项与每个干扰项必须在语义类别上有明确区别。干扰项不能“一眼假”。四个选项长度、语气尽量接近。同一题内四个选项不得有两个意思相同或相近。选诗句题：四个选项必须是四句不同的诗句。选意思题：四个释义要分别对应不同的理解偏差。
-
-【五、自检 12 条】
-1. 顶层只有 sections，且 s1~s4 齐全。
-2. 每个 lesson 含 name、id、shuffle、questions 四字段且顺序固定。
-3. 每题字段顺序为 id、type、covered、prompt、pinyinInfo、otherInfo；不需要 pinyinInfo 的题不出现该字段。
-4. id 格式正确，题号从 1 连续编号。
-5. s1 所有 read 题 covered 均为 []。
-6. s2 所有题 covered 均为 []。
-7. s3 每题 covered 恰为 1 个位置，pinyin 只写被挖单字拼音。
-8. s4l1 每题 covered 恰为 1 个位置，且不写成 [[k,1],[k,2]]。
-9. s4l2 每题 covered 恰为 2 个位置，answer 不重复且不含第一联作为答案。
-10. s2l3 前 N 题为单联、接着 N-1 题为相邻两联、最后 1 题为全诗；所有 order 的 lines 均已打乱。
-11. s2l2 共 2N 题，每联 2 题；s2l1 共 10 题（或 2N 题）且同一句最多 1 题。
-12. 所有 option 的 options 长度为 4，answer 为数组；拼音带声调且准确；输出为合法 JSON。
-
-现在只输出 JSON 本身。诗题：{{诗名}}
+现在只输出 JSON 本身。若指令有矛盾，请指明矛盾处并停止生成。

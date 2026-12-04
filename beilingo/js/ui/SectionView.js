@@ -1,4 +1,5 @@
 import { SectionUnlocker } from "../core/SectionUnlocker.js";
+import { createCompletionDialog } from "./CompletionDialog.js";
 
 export class SectionView {
   constructor(root, userState, onOpenSection, onHome) {
@@ -41,6 +42,15 @@ export class SectionView {
     this.root.querySelectorAll(".enter-section").forEach(button => {
       button.addEventListener("click", () => this.onOpenSection(button.dataset.section));
     });
+
+    const poemComplete = sections.every(({ id }) =>
+      this.user.sections[id]?.allCompleted === true
+    );
+    if (poemComplete) {
+      const dialog = createCompletionDialog();
+      this.root.append(dialog);
+      dialog.querySelector(".completion-close").focus();
+    }
   }
 }
 

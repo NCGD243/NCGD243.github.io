@@ -2,6 +2,7 @@ import { Session } from "../core/Session.js";
 import { Storage } from "../storage/Storage.js";
 import { QuestionRenderer } from "./QuestionRenderer.js";
 import { QuitDialog } from "./QuitDialog.js";
+import { createCompletionDialog } from "./CompletionDialog.js";
 
 export class LessonView {
   constructor(root, userState, sectionId, lessonIndex, onExit) {
@@ -89,20 +90,30 @@ export class LessonView {
     Storage.save(this.user);
     this.active = false;
     const complete = section.allCompleted;
+    const poemComplete = this.user.curriculum.sections.every(({ id }) =>
+      this.user.sections[id]?.allCompleted === true
+    );
+    const completionMessage = complete
+      ? poemComplete ? "太棒了！这首诗的所有课程已完成。" : "太棒了！下一阶段现已开放。"
+      : "做得很好，下一课已经解锁。";
     this.root.innerHTML = `
       <section class="finish-card">
         <div class="finish-mark">${complete ? "✦" : "✓"}</div>
         <p class="eyebrow">${escapeHtml(this.user.curriculum.sections.find(section =>
           section.id === this.sectionId)?.name ?? "")}</p>
         <h1>${complete ? "阶段全部完成！" : `第 ${this.lessonIndex + 1} 课完成！`}</h1>
-        <p>${complete
-          ? "太棒了！下一阶段现已开放。"
-          : "做得很好，下一课已经解锁。"}
-        </p>
+        <p>${completionMessage}</p>
         <button class="primary-button return-button" type="button">返回课程</button>
       </section>
     `;
     this.root.querySelector(".return-button").addEventListener("click", this.onExit);
+    if (poemComplete) {
+      const dialog = createCompletionDialog(() => {
+        this.root.querySelector(".return-button").focus();
+      });
+      this.root.append(dialog);
+      dialog.querySelector(".completion-close").focus();
+    }
   }
 
   closePoemPanel() {

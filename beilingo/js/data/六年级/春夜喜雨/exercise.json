@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "朗读感知",
+          "name": "感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -64,6 +88,12 @@
               "id": "s1l1q5",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -77,6 +107,12 @@
               "id": "s1l1q6",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -90,6 +126,12 @@
               "id": "s1l1q7",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -103,6 +145,12 @@
               "id": "s1l1q8",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -120,7 +168,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "选词义",
+          "name": "理解",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -128,17 +176,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“好雨”的“好”的意思是？",
+                "content": "“好雨”中“好”的意思是？",
                 "options": [
-                  "美好、令人喜爱",
+                  "及时、令人喜爱的",
+                  "美好、漂亮",
                   "喜欢、爱好",
-                  "容易、便于",
-                  "完成、完毕"
-                ],
-                "answer": [
-                  0
+                  "友好、和善"
                 ]
               }
             },
@@ -146,17 +192,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“当春乃发生”的“乃”的意思是？",
+                "content": "“当春乃发生”中“发生”的意思是？",
                 "options": [
-                  "于是、就",
-                  "竟然",
-                  "是",
-                  "你"
-                ],
-                "answer": [
-                  0
+                  "使植物萌发、生长",
+                  "事情出现、产生",
+                  "发生意外事件",
+                  "发出声音"
                 ]
               }
             },
@@ -164,17 +208,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“随风潜入夜”的“潜”的意思是？",
+                "content": "“随风潜入夜”中“潜”的意思是？",
                 "options": [
-                  "暗暗地、悄悄地",
+                  "悄悄地、暗暗地",
                   "潜入水中",
                   "隐藏身份",
-                  "深深地"
-                ],
-                "answer": [
-                  0
+                  "潜在的力量"
                 ]
               }
             },
@@ -182,17 +224,15 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“润物细无声”的“润”的意思是？",
+                "content": "“润物细无声”中“润”的意思是？",
                 "options": [
-                  "滋润",
-                  "湿润",
-                  "利润",
-                  "光滑"
-                ],
-                "answer": [
-                  0
+                  "滋润、滋养",
+                  "湿润、潮湿",
+                  "利润、好处",
+                  "润色、修饰"
                 ]
               }
             },
@@ -200,17 +240,15 @@
               "id": "s2l1q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“野径云俱黑”的“俱”的意思是？",
+                "content": "“野径云俱黑”中“俱”的意思是？",
                 "options": [
-                  "全、都",
-                  "一起",
-                  "具备",
-                  "恐惧"
-                ],
-                "answer": [
-                  0
+                  "都、全",
+                  "一起、共同",
+                  "具备、具有",
+                  "恐惧、害怕"
                 ]
               }
             },
@@ -218,17 +256,15 @@
               "id": "s2l1q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“江船火独明”的“独”的意思是？",
+                "content": "“江船火独明”中“独”的意思是？",
                 "options": [
                   "独自、唯独",
-                  "孤独",
-                  "难道",
-                  "老而无子"
-                ],
-                "answer": [
-                  0
+                  "孤独、孤单",
+                  "老而无子",
+                  "难道、岂"
                 ]
               }
             },
@@ -236,17 +272,15 @@
               "id": "s2l1q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“晓看红湿处”的“晓”的意思是？",
+                "content": "“晓看红湿处”中“晓”的意思是？",
                 "options": [
-                  "早晨",
-                  "知道",
-                  "明白",
-                  "天亮前"
-                ],
-                "answer": [
-                  0
+                  "早晨、天亮时",
+                  "知道、明白",
+                  "告知、使知道",
+                  "通晓、精通"
                 ]
               }
             },
@@ -254,60 +288,22 @@
               "id": "s2l1q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“花重锦官城”的“重”的意思是？",
+                "content": "“花重锦官城”中“重”的意思是？",
                 "options": [
                   "沉重、沉甸甸",
-                  "重复",
-                  "重视",
-                  "层"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“当春乃发生”的“发生”的意思是？",
-                "options": [
-                  "使植物萌发、生长",
-                  "事情出现",
-                  "产生矛盾",
-                  "发出声音"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q10",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“花重锦官城”的“锦官城”指？",
-                "options": [
-                  "成都",
-                  "长安",
-                  "洛阳",
-                  "金陵"
-                ],
-                "answer": [
-                  0
+                  "重复、再次",
+                  "重视、看重",
+                  "层、层叠"
                 ]
               }
             }
           ]
         },
         {
-          "name": "选诗句与选意思",
+          "name": "理解",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -315,17 +311,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "好雨知道下雨的节气，正是在春天植物萌发的时候。",
+                "content": "好雨知道下雨的节气，正是在春天植物萌发生长的时候。",
                 "options": [
                   "好雨知时节，当春乃发生",
                   "随风潜入夜，润物细无声",
                   "野径云俱黑，江船火独明",
                   "晓看红湿处，花重锦官城"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -333,17 +327,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“好雨知时节”的意思是？",
                 "options": [
-                  "好雨仿佛懂得下雨的节令",
-                  "好雨知道季节已经变换",
-                  "好雨预报了节气的到来",
-                  "好雨在时节里被人知晓"
-                ],
-                "answer": [
-                  0
+                  "好雨知道下雨的节气",
+                  "好雨知道季节的变化",
+                  "好雨懂得时令的珍贵",
+                  "好雨知晓春天的到来"
                 ]
               }
             },
@@ -351,17 +343,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "它随着春风在夜里悄悄落下，无声地滋润着万物。",
+                "content": "它随着春风在夜里悄悄地落下，悄然无声地滋润着大地万物。",
                 "options": [
                   "随风潜入夜，润物细无声",
                   "好雨知时节，当春乃发生",
                   "野径云俱黑，江船火独明",
                   "晓看红湿处，花重锦官城"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -369,17 +359,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“润物细无声”的意思是？",
+                "content": "“随风潜入夜”的意思是？",
                 "options": [
-                  "细雨无声地滋润着万物",
-                  "万物在细雨中没有声音",
-                  "润湿的东西细得听不见",
-                  "细雨润湿了无声的万物"
-                ],
-                "answer": [
-                  0
+                  "随着春风在夜里悄悄地落下",
+                  "随着风偷偷地进入夜晚",
+                  "迎着风在夜间潜入",
+                  "顺着风在夜里隐藏起来"
                 ]
               }
             },
@@ -387,17 +375,15 @@
               "id": "s2l2q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "田野间的小路和天上的云都黑沉沉的，只有江上船中的灯火独自明亮。",
+                "content": "田野小路和天上的云都黑沉沉的，只有江上船里的灯火独自明亮。",
                 "options": [
                   "野径云俱黑，江船火独明",
                   "好雨知时节，当春乃发生",
                   "随风潜入夜，润物细无声",
                   "晓看红湿处，花重锦官城"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -405,17 +391,15 @@
               "id": "s2l2q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“江船火独明”的意思是？",
+                "content": "“野径云俱黑”的意思是？",
                 "options": [
-                  "江上船中的灯火独自明亮",
-                  "江边的船火特别明亮",
-                  "江船上的火把照亮了江面",
-                  "江上船只的灯火都很明亮"
-                ],
-                "answer": [
-                  0
+                  "田野小路和天上的云都黑沉沉的",
+                  "野外的路径和云彩一起变黑了",
+                  "荒野的小路被乌云遮得漆黑",
+                  "田野的小路和云都显得昏暗"
                 ]
               }
             },
@@ -423,17 +407,15 @@
               "id": "s2l2q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "天亮后看那被雨水打湿的红花之处，成都城里定是繁花似锦、沉甸甸地压满枝头。",
+                "content": "天亮后看那被雨水湿润的红花之处，锦官城里的花朵饱含雨水，沉甸甸的。",
                 "options": [
                   "晓看红湿处，花重锦官城",
                   "好雨知时节，当春乃发生",
                   "随风潜入夜，润物细无声",
                   "野径云俱黑，江船火独明"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -441,132 +423,15 @@
               "id": "s2l2q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“花重锦官城”的意思是？",
                 "options": [
-                  "成都城里花朵饱含雨水而显得沉重",
-                  "成都城里的花一层又一层",
-                  "锦官城的花被看重",
-                  "锦官城的花重复开放"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "排序",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "当春乃发生",
-                  "好雨知时节"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q2",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "润物细无声",
-                  "随风潜入夜"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "江船火独明",
-                  "野径云俱黑"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "花重锦官城",
-                  "晓看红湿处"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q5",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "随风潜入夜",
-                  "好雨知时节",
-                  "润物细无声",
-                  "当春乃发生"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q6",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "野径云俱黑",
-                  "润物细无声",
-                  "随风潜入夜",
-                  "江船火独明"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q7",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "晓看红湿处",
-                  "江船火独明",
-                  "野径云俱黑",
-                  "花重锦官城"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q8",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "花重锦官城",
-                  "随风潜入夜",
-                  "好雨知时节",
-                  "江船火独明",
-                  "润物细无声",
-                  "当春乃发生",
-                  "晓看红湿处",
-                  "野径云俱黑"
+                  "锦官城里的花朵饱含雨水，沉甸甸的",
+                  "锦官城里的花朵重重叠叠",
+                  "锦官城里的花朵再次开放",
+                  "锦官城里的花朵被看重"
                 ]
               }
             }
@@ -578,7 +443,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "填写句子",
+          "name": "字形",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -591,10 +456,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "jié"
+                "show": false
               },
               "otherInfo": {
                 "content": "好雨知时__",
@@ -610,14 +480,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "nǎi"
+                "show": false
               },
               "otherInfo": {
-                "content": "当春__发生",
-                "answer": "乃"
+                "content": "当春乃发__",
+                "answer": "生"
               }
             },
             {
@@ -629,10 +504,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "qián"
+                "show": false
               },
               "otherInfo": {
                 "content": "随风__入夜",
@@ -648,14 +528,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "rùn"
+                "show": false
               },
               "otherInfo": {
-                "content": "__物细无声",
-                "answer": "润"
+                "content": "润物细无__",
+                "answer": "声"
               }
             },
             {
@@ -667,10 +552,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "jìng"
+                "show": false
               },
               "otherInfo": {
                 "content": "野__云俱黑",
@@ -686,14 +576,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "chuán"
+                "show": false
               },
               "otherInfo": {
-                "content": "江__火独明",
-                "answer": "船"
+                "content": "江船火独__",
+                "answer": "明"
               }
             },
             {
@@ -705,14 +600,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "xiǎo"
+                "show": false
               },
               "otherInfo": {
-                "content": "__看红湿处",
-                "answer": "晓"
+                "content": "晓看红__处",
+                "answer": "湿"
               }
             },
             {
@@ -724,14 +624,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhòng"
+                "show": false
               },
               "otherInfo": {
-                "content": "花__锦官城",
-                "answer": "重"
+                "content": "花重锦官__",
+                "answer": "城"
               }
             },
             {
@@ -739,18 +644,23 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
-                  2
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "xì"
+                "show": false
               },
               "otherInfo": {
-                "content": "润物__无声",
-                "answer": "细"
+                "content": "__雨知时节",
+                "answer": "好"
               }
             },
             {
@@ -758,18 +668,23 @@
               "type": "spell",
               "covered": [
                 [
-                  4,
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
                   1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "shī"
+                "show": false
               },
               "otherInfo": {
-                "content": "晓看红__处",
-                "answer": "湿"
+                "content": "随风潜入__",
+                "answer": "夜"
               }
             }
           ]
@@ -780,7 +695,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "上下句填空",
+          "name": "默写",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -788,6 +703,16 @@
               "id": "s4l1q1",
               "type": "spell",
               "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
                 [
                   1,
                   2
@@ -811,6 +736,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -824,6 +759,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -847,6 +792,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -860,6 +815,16 @@
               "id": "s4l1q5",
               "type": "spell",
               "covered": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
                 [
                   3,
                   2
@@ -883,6 +848,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -896,6 +871,16 @@
               "id": "s4l1q7",
               "type": "spell",
               "covered": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
                 [
                   4,
                   2
@@ -919,6 +904,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -931,78 +926,319 @@
           ]
         },
         {
-          "name": "联句填空",
+          "name": "默写",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "好雨知时节，当春乃发生。______，______",
-                "answer": "随风潜入夜，润物细无声"
+                "lines": [
+                  "好雨知时节",
+                  "当春乃发生"
+                ]
               }
             },
             {
               "id": "s4l2q2",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  3,
+                  2,
                   1
                 ],
                 [
-                  3,
+                  2,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "随风潜入夜，润物细无声。______，______",
-                "answer": "野径云俱黑，江船火独明"
+                "lines": [
+                  "随风潜入夜",
+                  "润物细无声"
+                ]
               }
             },
             {
               "id": "s4l2q3",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  4,
+                  3,
                   1
                 ],
                 [
-                  4,
+                  3,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "野径云俱黑，江船火独明。______，______",
-                "answer": "晓看红湿处，花重锦官城"
+                "lines": [
+                  "野径云俱黑",
+                  "江船火独明"
+                ]
               }
             },
             {
               "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "晓看红湿处",
+                  "花重锦官城"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "好雨知时节",
+                  "当春乃发生",
+                  "随风潜入夜",
+                  "润物细无声"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q6",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "随风潜入夜",
+                  "润物细无声",
+                  "野径云俱黑",
+                  "江船火独明"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q7",
+              "type": "order",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "野径云俱黑",
+                  "江船火独明",
+                  "晓看红湿处",
+                  "花重锦官城"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q8",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "好雨知时节",
+                  "当春乃发生",
+                  "随风潜入夜",
+                  "润物细无声",
+                  "野径云俱黑",
+                  "江船火独明",
+                  "晓看红湿处",
+                  "花重锦官城"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "默写",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "随风潜入夜，润物细无声"
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第2联。______",
+                "answer": "野径云俱黑，江船火独明"
+              }
+            },
+            {
+              "id": "s4l3q3",
               "type": "spell",
               "covered": [
                 [
@@ -1014,24 +1250,66 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "野径云俱黑，江船火独明。______，______",
+                "content": "第3联。______",
+                "answer": "晓看红湿处，花重锦官城"
+              }
+            },
+            {
+              "id": "s4l3q4",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第3联。______",
                 "answer": "晓看红湿处，花重锦官城"
               }
             }
           ]
         },
         {
-          "name": "全诗排序",
-          "id": "s4l3",
+          "name": "默写",
+          "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
-              "id": "s4l3q1",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -1067,22 +1345,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "润物细无声",
-                  "晓看红湿处",
                   "好雨知时节",
-                  "江船火独明",
                   "当春乃发生",
-                  "野径云俱黑",
                   "随风潜入夜",
+                  "润物细无声",
+                  "野径云俱黑",
+                  "江船火独明",
+                  "晓看红湿处",
                   "花重锦官城"
                 ]
               }
             },
             {
-              "id": "s4l3q2",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -1118,73 +1397,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "花重锦官城",
+                  "好雨知时节",
+                  "当春乃发生",
                   "随风潜入夜",
-                  "野径云俱黑",
-                  "好雨知时节",
-                  "江船火独明",
-                  "当春乃发生",
-                  "晓看红湿处",
-                  "润物细无声"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q3",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "当春乃发生",
-                  "江船火独明",
-                  "晓看红湿处",
-                  "好雨知时节",
                   "润物细无声",
                   "野径云俱黑",
-                  "花重锦官城",
-                  "随风潜入夜"
+                  "江船火独明",
+                  "晓看红湿处",
+                  "花重锦官城"
                 ]
               }
             },
             {
-              "id": "s4l3q4",
+              "id": "s4l4q3",
               "type": "order",
               "covered": [
                 [
@@ -1220,22 +1449,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "野径云俱黑",
                   "好雨知时节",
-                  "花重锦官城",
+                  "当春乃发生",
                   "随风潜入夜",
-                  "当春乃发生",
-                  "晓看红湿处",
                   "润物细无声",
-                  "江船火独明"
+                  "野径云俱黑",
+                  "江船火独明",
+                  "晓看红湿处",
+                  "花重锦官城"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q4",
               "type": "order",
               "covered": [
                 [
@@ -1271,17 +1501,70 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "晓看红湿处",
-                  "当春乃发生",
-                  "江船火独明",
-                  "润物细无声",
                   "好雨知时节",
-                  "花重锦官城",
+                  "当春乃发生",
+                  "随风潜入夜",
+                  "润物细无声",
                   "野径云俱黑",
-                  "随风潜入夜"
+                  "江船火独明",
+                  "晓看红湿处",
+                  "花重锦官城"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "好雨知时节",
+                  "当春乃发生",
+                  "随风潜入夜",
+                  "润物细无声",
+                  "野径云俱黑",
+                  "江船火独明",
+                  "晓看红湿处",
+                  "花重锦官城"
                 ]
               }
             }

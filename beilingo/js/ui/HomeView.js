@@ -1,3 +1,4 @@
+import { Storage } from "../storage/Storage.js";
 import { POEMS, loadPoem } from "../data/poem.js";
 
 export class HomeView {
@@ -5,34 +6,94 @@ export class HomeView {
     this.root = root;
     this.onSelectPoem = onSelectPoem;
     this.poemInfoRequests = new Map();
+    this.selectedLevel = "all";
   }
 
   render() {
     this.root.innerHTML = `
-      <header class="site-header">
-        <p class="eyebrow">古诗背诵练习</p>
-        <h1>选择一首诗</h1>
-        <p class="home-intro">选一首诗，开始分阶段学习与练习。</p>
-      </header>
-      <section class="poem-grid" aria-label="可学习的诗篇">
-        ${POEMS.length ? POEMS.map(({ level, name }) => `
-          <button class="poem-card" type="button" data-level="${escapeHtml(level)}"
-            data-poem="${escapeHtml(name)}" aria-label="${escapeHtml(name)}">
-            <span class="poem-card-level">${escapeHtml(level)}</span>
-            <span class="poem-card-title">《${escapeHtml(name)}》</span>
-            <span class="poem-card-action">开始学习 →</span>
-            <span class="poem-card-info" aria-live="polite">悬停查看诗歌信息</span>
-          </button>
-        `).join("") : `<p class="home-empty">还没有可学习的诗篇。</p>`}
-      </section>
-      <p class="home-load-status" role="status" aria-live="polite"></p>
+      <div class="home-catalog">
+        <nav class="grade-sidebar" aria-label="按年级筛选诗篇">
+          <h2 class="grade-sidebar-title">年级分类</h2>
+          <div class="grade-filter-list">
+            ${this.renderGradeFilters()}
+          </div>
+        </nav>
+        <div class="home-content">
+          <header class="site-header">
+            <p class="eyebrow">古诗背诵练习</p>
+            <h1>选择一首诗</h1>
+            <p class="home-intro">选一首诗，开始分阶段学习与练习。</p>
+          </header>
+          <section class="poem-grid" aria-label="可学习的诗篇">
+            ${POEMS.length ? POEMS.map(({ level, name }) => `
+              <button class="poem-card" type="button" data-level="${escapeHtml(level)}"
+                data-poem="${escapeHtml(name)}" aria-label="${escapeHtml(name)}">
+                <span class="poem-card-level">${escapeHtml(level)}</span>
+                <span class="poem-card-title">《${escapeHtml(name)}》</span>
+                ${Storage.isPoemMarkedComplete({ level, name })
+                  ? `<span class="poem-card-complete">已完成</span>`
+                  : ""}
+                <span class="poem-card-action">开始学习 →</span>
+                <span class="poem-card-info" aria-live="polite">悬停查看诗歌信息</span>
+              </button>
+            `).join("") : `<p class="home-empty">还没有可学习的诗篇。</p>`}
+          </section>
+          <p class="home-filter-status" role="status" aria-live="polite"></p>
+          <p class="home-load-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
     `;
+    this.root.querySelectorAll(".grade-filter-button").forEach(button => {
+      button.addEventListener("click", () => this.filterByLevel(button.dataset.level));
+    });
     this.root.querySelectorAll(".poem-card").forEach(button => {
       const poemEntry = { level: button.dataset.level, name: button.dataset.poem };
       button.addEventListener("pointerenter", () => this.loadPoemInfo(button, poemEntry));
       button.addEventListener("focus", () => this.loadPoemInfo(button, poemEntry));
       button.addEventListener("click", () => this.selectPoem(button, poemEntry));
     });
+    this.updateFilterStatus();
+  }
+
+  renderGradeFilters() {
+    const levels = [...new Set(POEMS.map(({ level }) => level))];
+    const filters = [{ level: "all", label: "全部年级", count: POEMS.length }];
+    levels.forEach(level => {
+      filters.push({
+        level,
+        label: level,
+        count: POEMS.filter(poem => poem.level === level).length
+      });
+    });
+    return filters.map(({ level, label, count }) => `
+      <button class="grade-filter-button${level === this.selectedLevel ? " is-active" : ""}"
+        type="button" data-level="${escapeHtml(level)}" aria-pressed="${level === this.selectedLevel}">
+        <span>${escapeHtml(label)}</span>
+        <span class="grade-filter-count">${count}</span>
+      </button>
+    `).join("");
+  }
+
+  filterByLevel(level) {
+    this.selectedLevel = level;
+    this.root.querySelectorAll(".grade-filter-button").forEach(button => {
+      const isActive = button.dataset.level === level;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+    this.root.querySelectorAll(".poem-card").forEach(card => {
+      card.hidden = level !== "all" && card.dataset.level !== level;
+    });
+    this.updateFilterStatus();
+  }
+
+  updateFilterStatus() {
+    const count = this.selectedLevel === "all"
+      ? POEMS.length
+      : POEMS.filter(poem => poem.level === this.selectedLevel).length;
+    const label = this.selectedLevel === "all" ? "全部年级" : this.selectedLevel;
+    this.root.querySelector(".home-filter-status").textContent =
+      `当前显示${label}的 ${count} 首诗篇`;
   }
 
   loadPoemInfo(card, poemEntry) {

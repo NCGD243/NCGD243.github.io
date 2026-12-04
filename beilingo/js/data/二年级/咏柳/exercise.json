@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "朗读",
+          "name": "感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -68,7 +92,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "选词义",
+          "name": "理解",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -76,17 +100,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“碧玉”的意思是？",
                 "options": [
-                  "碧绿色的玉石，这里比喻柳树的嫩绿",
-                  "一种珍贵的香料",
+                  "碧绿色的玉，这里用来比喻柳树的嫩绿",
+                  "一种红色的宝石",
                   "清澈的泉水",
-                  "精美的丝织品"
-                ],
-                "answer": [
-                  0
+                  "青色的丝线"
                 ]
               }
             },
@@ -94,17 +116,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“妆”的意思是？",
                 "options": [
-                  "打扮、装饰",
-                  "嫁娶",
-                  "整理行装",
+                  "装饰，打扮",
+                  "化妆用的脂粉",
+                  "嫁妆",
                   "假装"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -112,17 +132,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“一树”的意思是？",
                 "options": [
-                  "满树",
+                  "满树，整棵树",
                   "一棵树",
-                  "一片树林",
-                  "第一棵树"
-                ],
-                "answer": [
-                  0
+                  "第一棵树",
+                  "一棵大树"
                 ]
               }
             },
@@ -130,6 +148,7 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“万条”的意思是？",
@@ -137,10 +156,7 @@
                   "形容柳枝很多",
                   "一万根枝条",
                   "一万条丝带",
-                  "各种树木的枝条"
-                ],
-                "answer": [
-                  0
+                  "各种各样的枝条"
                 ]
               }
             },
@@ -148,17 +164,15 @@
               "id": "s2l1q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“丝绦”的意思是？",
                 "options": [
                   "丝织的带子，这里比喻柳枝",
-                  "蚕丝",
-                  "捆扎用的绳子",
-                  "一种乐器"
-                ],
-                "answer": [
-                  0
+                  "蚕丝做的衣服",
+                  "一种丝线",
+                  "柳树的根"
                 ]
               }
             },
@@ -166,17 +180,15 @@
               "id": "s2l1q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“细叶”的意思是？",
+                "content": "“垂下”的意思是？",
                 "options": [
-                  "细嫩的柳叶",
-                  "细小的树叶",
-                  "干枯的叶子",
-                  "细长的竹叶"
-                ],
-                "answer": [
-                  0
+                  "垂挂下来",
+                  "垂直落下",
+                  "低头",
+                  "下垂的枝条"
                 ]
               }
             },
@@ -184,17 +196,15 @@
               "id": "s2l1q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“裁”的意思是？",
+                "content": "“细叶”的意思是？",
                 "options": [
-                  "裁剪",
-                  "裁判",
-                  "安排",
-                  "删减"
-                ],
-                "answer": [
-                  0
+                  "细嫩的柳叶",
+                  "细小的树叶",
+                  "细长的叶子",
+                  "细碎的叶片"
                 ]
               }
             },
@@ -202,17 +212,15 @@
               "id": "s2l1q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“似”的意思是？",
+                "content": "“裁”的意思是？",
                 "options": [
-                  "像",
-                  "似乎",
-                  "相似",
-                  "超过"
-                ],
-                "answer": [
-                  0
+                  "裁剪",
+                  "裁判",
+                  "裁缝",
+                  "裁决"
                 ]
               }
             },
@@ -220,17 +228,15 @@
               "id": "s2l1q9",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“二月”的意思是？",
+                "content": "“似”的意思是？",
                 "options": [
-                  "农历二月，早春时节",
-                  "公历二月",
-                  "两个月",
-                  "第二个月份"
-                ],
-                "answer": [
-                  0
+                  "像，好像",
+                  "相似",
+                  "似乎",
+                  "似的"
                 ]
               }
             },
@@ -238,24 +244,22 @@
               "id": "s2l1q10",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“春风”的意思是？",
+                "content": "“二月”的意思是？",
                 "options": [
-                  "春天的风",
-                  "春风得意的风",
-                  "东风",
-                  "和煦的微风"
-                ],
-                "answer": [
-                  0
+                  "农历二月，早春时节",
+                  "公历二月",
+                  "两个月",
+                  "第二个月"
                 ]
               }
             }
           ]
         },
         {
-          "name": "选诗句与选意思",
+          "name": "理解",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -263,17 +267,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "柳树像碧玉装扮成的一样，满树嫩绿，高高的。",
+                "content": "高高的柳树长满了翠绿的新叶，看上去好像用碧玉装扮过一样。",
                 "options": [
                   "碧玉妆成一树高",
                   "万条垂下绿丝绦",
                   "不知细叶谁裁出",
                   "二月春风似剪刀"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -281,17 +283,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“碧玉妆成一树高”的意思是？",
                 "options": [
-                  "柳树像碧玉装扮成的美人，满树嫩绿，高高挺立",
-                  "碧玉被雕成一棵高高的树",
-                  "一棵高大的碧玉树长在庭院中",
-                  "用碧玉装饰的高树非常珍贵"
-                ],
-                "answer": [
-                  0
+                  "高高的柳树长满了翠绿的新叶，看上去好像用碧玉装扮过一样",
+                  "高高的柳树上挂满了碧玉做的装饰",
+                  "一棵高大的柳树像碧玉一样站立着",
+                  "碧玉被装饰成一棵高高的树"
                 ]
               }
             },
@@ -299,17 +299,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "千万条柳枝垂下来，像绿色的丝带。",
+                "content": "无数条柳枝垂下来，就像万条轻轻飘动的绿色丝带。",
                 "options": [
                   "万条垂下绿丝绦",
                   "碧玉妆成一树高",
                   "不知细叶谁裁出",
                   "二月春风似剪刀"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -317,148 +315,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“万条垂下绿丝绦”的意思是？",
                 "options": [
-                  "千万条柳枝垂下来，像绿色的丝带",
-                  "一万条丝带从树上垂下来",
-                  "柳枝像丝线一样又细又长",
-                  "绿丝带挂满了整棵树"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q5",
-              "type": "option",
-              "covered": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "不知道这细嫩的柳叶是谁裁剪出来的。",
-                "options": [
-                  "不知细叶谁裁出",
-                  "二月春风似剪刀",
-                  "碧玉妆成一树高",
-                  "万条垂下绿丝绦"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q6",
-              "type": "option",
-              "covered": [],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“不知细叶谁裁出”的意思是？",
-                "options": [
-                  "不知道这细嫩的柳叶是谁裁剪出来的",
-                  "不知道细叶是谁种出来的",
-                  "细叶不知被谁摘走了",
-                  "不知道谁在裁剪细叶"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q7",
-              "type": "option",
-              "covered": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "原来是二月春风，它像剪刀一样裁出了柳叶。",
-                "options": [
-                  "二月春风似剪刀",
-                  "不知细叶谁裁出",
-                  "碧玉妆成一树高",
-                  "万条垂下绿丝绦"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q8",
-              "type": "option",
-              "covered": [],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“二月春风似剪刀”的意思是？",
-                "options": [
-                  "二月的春风像剪刀一样，裁出了细嫩的柳叶",
-                  "二月的春风像剪刀一样寒冷刺骨",
-                  "春风像剪刀一样剪断了柳枝",
-                  "二月里有人拿着剪刀在春风中裁剪"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "排序",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "万条垂下绿丝绦",
-                  "碧玉妆成一树高"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q2",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "二月春风似剪刀",
-                  "不知细叶谁裁出"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "不知细叶谁裁出",
-                  "万条垂下绿丝绦",
-                  "碧玉妆成一树高",
-                  "二月春风似剪刀"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "二月春风似剪刀",
-                  "碧玉妆成一树高",
-                  "不知细叶谁裁出",
-                  "万条垂下绿丝绦"
+                  "无数条柳枝垂下来，就像万条轻轻飘动的绿色丝带",
+                  "一万条丝带垂挂在绿树上",
+                  "万条柳枝像绿色的丝线一样垂落",
+                  "绿色的丝带从树上垂下来一万条"
                 ]
               }
             }
@@ -470,7 +335,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "填写句子",
+          "name": "字形",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -483,14 +348,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhuāng"
+                "show": false
               },
               "otherInfo": {
-                "content": "碧玉__成一树高",
-                "answer": "妆"
+                "content": "碧玉妆成一树__",
+                "answer": "高"
               }
             },
             {
@@ -502,10 +372,15 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "tāo"
+                "show": false
               },
               "otherInfo": {
                 "content": "万条垂下绿丝__",
@@ -521,10 +396,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "cái"
+                "show": false
               },
               "otherInfo": {
                 "content": "不知细叶谁__出",
@@ -540,10 +420,15 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "jiǎn"
+                "show": false
               },
               "otherInfo": {
                 "content": "二月春风似__刀",
@@ -559,10 +444,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "bì"
+                "show": false
               },
               "otherInfo": {
                 "content": "__玉妆成一树高",
@@ -578,14 +468,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "chuí"
+                "show": false
               },
               "otherInfo": {
-                "content": "万条__下绿丝绦",
-                "answer": "垂"
+                "content": "万条垂下__丝绦",
+                "answer": "绿"
               }
             },
             {
@@ -597,10 +492,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "xì"
+                "show": false
               },
               "otherInfo": {
                 "content": "不知__叶谁裁出",
@@ -616,14 +516,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "sì"
+                "show": false
               },
               "otherInfo": {
-                "content": "二月春风__剪刀",
-                "answer": "似"
+                "content": "二月__风似剪刀",
+                "answer": "春"
               }
             },
             {
@@ -635,14 +540,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "gāo"
+                "show": false
               },
               "otherInfo": {
-                "content": "碧玉妆成一树__",
-                "answer": "高"
+                "content": "碧玉妆__一树高",
+                "answer": "成"
               }
             },
             {
@@ -654,14 +564,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "dāo"
+                "show": false
               },
               "otherInfo": {
-                "content": "二月春风似剪__",
-                "answer": "刀"
+                "content": "二月春风__剪刀",
+                "answer": "似"
               }
             }
           ]
@@ -672,7 +587,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "上下句填空",
+          "name": "默写",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -680,6 +595,16 @@
               "id": "s4l1q1",
               "type": "spell",
               "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
                 [
                   1,
                   2
@@ -703,6 +628,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -716,6 +651,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -739,6 +684,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -751,12 +706,127 @@
           ]
         },
         {
-          "name": "跨联填空",
+          "name": "默写",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "碧玉妆成一树高",
+                  "万条垂下绿丝绦"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q2",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "不知细叶谁裁出",
+                  "二月春风似剪刀"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "碧玉妆成一树高",
+                  "万条垂下绿丝绦",
+                  "不知细叶谁裁出",
+                  "二月春风似剪刀"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "碧玉妆成一树高",
+                  "万条垂下绿丝绦",
+                  "不知细叶谁裁出",
+                  "二月春风似剪刀"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "默写",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
               "type": "spell",
               "covered": [
                 [
@@ -768,24 +838,66 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "碧玉妆成一树高，万条垂下绿丝绦。______，______。",
+                "content": "第1联。______",
+                "answer": "不知细叶谁裁出，二月春风似剪刀"
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
                 "answer": "不知细叶谁裁出，二月春风似剪刀"
               }
             }
           ]
         },
         {
-          "name": "全诗排序",
-          "id": "s4l3",
+          "name": "默写",
+          "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
-              "id": "s4l3q1",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -805,49 +917,19 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "二月春风似剪刀",
                   "碧玉妆成一树高",
-                  "不知细叶谁裁出",
-                  "万条垂下绿丝绦"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q2",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
                   "万条垂下绿丝绦",
                   "不知细叶谁裁出",
-                  "碧玉妆成一树高",
                   "二月春风似剪刀"
                 ]
               }
             },
             {
-              "id": "s4l3q3",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -867,49 +949,19 @@
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "不知细叶谁裁出",
-                  "二月春风似剪刀",
-                  "万条垂下绿丝绦",
-                  "碧玉妆成一树高"
-                ]
-              }
-            },
-            {
-              "id": "s4l3q4",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ]
-              ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
                   "碧玉妆成一树高",
-                  "二月春风似剪刀",
                   "万条垂下绿丝绦",
-                  "不知细叶谁裁出"
+                  "不知细叶谁裁出",
+                  "二月春风似剪刀"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q3",
               "type": "order",
               "covered": [
                 [
@@ -929,13 +981,78 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "二月春风似剪刀",
+                  "碧玉妆成一树高",
                   "万条垂下绿丝绦",
                   "不知细叶谁裁出",
-                  "碧玉妆成一树高"
+                  "二月春风似剪刀"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "碧玉妆成一树高",
+                  "万条垂下绿丝绦",
+                  "不知细叶谁裁出",
+                  "二月春风似剪刀"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "碧玉妆成一树高",
+                  "万条垂下绿丝绦",
+                  "不知细叶谁裁出",
+                  "二月春风似剪刀"
                 ]
               }
             }

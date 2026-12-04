@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -64,6 +88,12 @@
               "id": "s1l1q5",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -77,6 +107,12 @@
               "id": "s1l1q6",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -90,6 +126,12 @@
               "id": "s1l1q7",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -103,6 +145,12 @@
               "id": "s1l1q8",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -128,17 +176,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“剑外忽传收蓟北”中“剑外”的意思是？",
+                "content": "“剑外”的意思是？",
                 "options": [
                   "剑门关以南，指诗人当时所在的蜀地",
-                  "剑门关以北，指叛军盘踞的河北",
-                  "泛指边塞关隘",
-                  "指京城长安一带"
-                ],
-                "answer": [
-                  0
+                  "剑门关以北，指叛军盘踞的河南河北",
+                  "剑门关以西，指吐蕃侵扰的边塞",
+                  "剑门关以东，指朝廷所在的关中"
                 ]
               }
             },
@@ -146,17 +192,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“初闻涕泪满衣裳”中“涕泪”的意思是？",
+                "content": "“蓟北”的意思是？",
                 "options": [
-                  "鼻涕和眼泪",
-                  "眼泪",
-                  "汗水",
-                  "雨水"
-                ],
-                "answer": [
-                  1
+                  "今河北北部一带，安史叛军的老巢",
+                  "今北京一带，唐朝的东都所在",
+                  "今山西北部，唐朝的北都所在",
+                  "今辽宁西部，契丹活动的地区"
                 ]
               }
             },
@@ -164,17 +208,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“却看妻子愁何在”中“妻子”的意思是？",
+                "content": "“涕泪”的意思是？",
                 "options": [
-                  "妻子和儿女",
-                  "妻子",
-                  "家人和仆人",
-                  "亲戚朋友"
-                ],
-                "answer": [
-                  0
+                  "眼泪",
+                  "鼻涕和眼泪",
+                  "汗水",
+                  "血泪"
                 ]
               }
             },
@@ -182,17 +224,15 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“漫卷诗书喜欲狂”中“漫”的意思是？",
+                "content": "“衣裳”的意思是？",
                 "options": [
-                  "随意地",
-                  "漫长地",
-                  "弥漫地",
-                  "徒然地"
-                ],
-                "answer": [
-                  0
+                  "上衣和下裳，泛指衣服",
+                  "专指上衣",
+                  "专指下裳",
+                  "被褥"
                 ]
               }
             },
@@ -200,17 +240,15 @@
               "id": "s2l1q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“白日放歌须纵酒”中“纵酒”的意思是？",
+                "content": "“却看”的意思是？",
                 "options": [
-                  "纵情饮酒",
-                  "放纵酒量",
-                  "酿造美酒",
-                  "戒酒"
-                ],
-                "answer": [
-                  0
+                  "回头看",
+                  "退后看",
+                  "抬头看",
+                  "低头看"
                 ]
               }
             },
@@ -218,17 +256,15 @@
               "id": "s2l1q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“青春作伴好还乡”中“青春”的意思是？",
+                "content": "“妻子”的意思是？",
                 "options": [
-                  "春天的景物",
-                  "年轻的时候",
-                  "青春年华",
-                  "青色的春天"
-                ],
-                "answer": [
-                  0
+                  "妻子和儿女",
+                  "男子的配偶",
+                  "妻子和父母",
+                  "妻子和兄弟"
                 ]
               }
             },
@@ -236,17 +272,15 @@
               "id": "s2l1q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“即从巴峡穿巫峡”中“即”的意思是？",
+                "content": "“漫卷”的意思是？",
                 "options": [
-                  "立即",
-                  "即使",
-                  "靠近",
-                  "就是"
-                ],
-                "answer": [
-                  0
+                  "胡乱地卷起",
+                  "慢慢地卷起",
+                  "漫不经心地展开",
+                  "随意地丢弃"
                 ]
               }
             },
@@ -254,53 +288,15 @@
               "id": "s2l1q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“便下襄阳向洛阳”中“向”的意思是？",
+                "content": "“喜欲狂”的意思是？",
                 "options": [
-                  "奔向",
-                  "方向",
-                  "从前",
-                  "接近"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“初闻涕泪满衣裳”中“初”的意思是？",
-                "options": [
-                  "刚刚",
-                  "当初",
-                  "初次",
-                  "开始"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l1q10",
-              "type": "option",
-              "covered": [],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“却看妻子愁何在”中“却”的意思是？",
-                "options": [
-                  "回头看",
-                  "但是",
-                  "退却",
-                  "再"
-                ],
-                "answer": [
-                  0
+                  "高兴得简直要发狂",
+                  "喜欢得想要疯狂",
+                  "喜悦之情难以抑制",
+                  "欢喜得手舞足蹈"
                 ]
               }
             }
@@ -315,17 +311,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "剑门关外忽然传来官军收复蓟北的消息。",
+                "content": "在剑门关以南忽然传来官军收复蓟北的消息。",
                 "options": [
                   "剑外忽传收蓟北",
                   "初闻涕泪满衣裳",
-                  "即从巴峡穿巫峡",
-                  "便下襄阳向洛阳"
-                ],
-                "answer": [
-                  0
+                  "却看妻子愁何在",
+                  "漫卷诗书喜欲狂"
                 ]
               }
             },
@@ -333,17 +327,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“初闻涕泪满衣裳”的意思是？",
                 "options": [
-                  "刚听到消息，眼泪洒满了衣裳",
-                  "刚听到消息，汗水湿透了衣裳",
-                  "刚听到消息，雨水打湿了衣裳",
-                  "刚听到消息，泪水沾湿了衣襟"
-                ],
-                "answer": [
-                  0
+                  "刚听到这个消息，眼泪就洒满了衣裳",
+                  "刚听到这个消息，鼻涕和眼泪沾满了衣裳",
+                  "刚听到这个消息，汗水浸透了衣裳",
+                  "刚听到这个消息，血泪染红了衣裳"
                 ]
               }
             },
@@ -351,17 +343,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "回头看妻子儿女，往日的忧愁不知去了哪里。",
+                "content": "回头看妻子儿女，往日的愁容哪里还有呢？",
                 "options": [
                   "却看妻子愁何在",
                   "漫卷诗书喜欲狂",
                   "白日放歌须纵酒",
                   "青春作伴好还乡"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -369,17 +359,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“漫卷诗书喜欲狂”的意思是？",
+                "content": "“却看妻子愁何在”的意思是？",
                 "options": [
-                  "随意卷起诗书，高兴得快要发狂",
-                  "慢慢卷起诗书，心中有些发狂",
-                  "胡乱收拾诗书，欢喜得难以自持",
-                  "漫不经心地翻书，喜欢得发狂"
-                ],
-                "answer": [
-                  0
+                  "回头看妻子儿女，往日的愁容哪里还有呢",
+                  "回头看妻子，往日的愁容哪里还有呢",
+                  "回头看妻子儿女，往日的忧愁为何还在呢",
+                  "回头看妻子儿女，往日的愁容还在脸上"
                 ]
               }
             },
@@ -387,6 +375,39 @@
               "id": "s2l2q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "胡乱地卷起诗书，高兴得简直要发狂。",
+                "options": [
+                  "漫卷诗书喜欲狂",
+                  "白日放歌须纵酒",
+                  "青春作伴好还乡",
+                  "即从巴峡穿巫峡"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q6",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“漫卷诗书喜欲狂”的意思是？",
+                "options": [
+                  "胡乱地卷起诗书，高兴得简直要发狂",
+                  "慢慢地卷起诗书，高兴得简直要发狂",
+                  "漫不经心地展开诗书，高兴得简直要发狂",
+                  "随意地丢弃诗书，高兴得简直要发狂"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q7",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
                 "content": "白天放声高歌，应当纵情饮酒。",
@@ -395,45 +416,6 @@
                   "青春作伴好还乡",
                   "即从巴峡穿巫峡",
                   "便下襄阳向洛阳"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q6",
-              "type": "option",
-              "covered": [],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“青春作伴好还乡”的意思是？",
-                "options": [
-                  "春天的景物作伴，正好返回故乡",
-                  "年轻时的伙伴相伴，正好回家乡",
-                  "趁着青春年华，正好回故乡",
-                  "青春作伴，喜欢回到家乡"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            },
-            {
-              "id": "s2l2q7",
-              "type": "option",
-              "covered": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "立即从巴峡穿过巫峡。",
-                "options": [
-                  "即从巴峡穿巫峡",
-                  "便下襄阳向洛阳",
-                  "剑外忽传收蓟北",
-                  "初闻涕泪满衣裳"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -441,132 +423,111 @@
               "id": "s2l2q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“便下襄阳向洛阳”的意思是？",
+                "content": "“白日放歌须纵酒”的意思是？",
                 "options": [
-                  "就顺流而下到襄阳，再奔向洛阳",
-                  "就离开襄阳，走向洛阳",
-                  "便从襄阳出发，回到洛阳",
-                  "便下到襄阳，面向洛阳"
-                ],
-                "answer": [
-                  0
+                  "白天放声高歌，应当纵情饮酒",
+                  "白天放声高歌，必须纵情饮酒",
+                  "白天放声高歌，无须纵情饮酒",
+                  "白天放声高歌，应当节制饮酒"
                 ]
               }
-            }
-          ]
-        },
-        {
-          "name": "理解",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
+            },
             {
-              "id": "s2l3q1",
-              "type": "order",
+              "id": "s2l2q9",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "lines": [
-                  "初闻涕泪满衣裳",
+                "content": "趁着明媚的春光与妻儿作伴，正好返回故乡。",
+                "options": [
+                  "青春作伴好还乡",
+                  "即从巴峡穿巫峡",
+                  "便下襄阳向洛阳",
                   "剑外忽传收蓟北"
                 ]
               }
             },
             {
-              "id": "s2l3q2",
-              "type": "order",
+              "id": "s2l2q10",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
-                  "漫卷诗书喜欲狂",
+                "content": "“青春作伴好还乡”的意思是？",
+                "options": [
+                  "趁着明媚的春光与妻儿作伴，正好返回故乡",
+                  "趁着明媚的春光与青春作伴，正好返回故乡",
+                  "趁着明媚的春光与妻儿作伴，正好返回洛阳",
+                  "趁着明媚的春光与妻儿作伴，正好返回剑外"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q11",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "即刻从巴峡穿过巫峡。",
+                "options": [
+                  "即从巴峡穿巫峡",
+                  "便下襄阳向洛阳",
+                  "剑外忽传收蓟北",
+                  "初闻涕泪满衣裳"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q12",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“即从巴峡穿巫峡”的意思是？",
+                "options": [
+                  "即刻从巴峡穿过巫峡",
+                  "即刻从巫峡穿过巴峡",
+                  "即刻从巴峡绕过巫峡",
+                  "即刻从巴峡到达巫峡"
+                ]
+              }
+            },
+            {
+              "id": "s2l2q13",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "然后顺流而下，经过襄阳，直奔洛阳。",
+                "options": [
+                  "便下襄阳向洛阳",
+                  "剑外忽传收蓟北",
+                  "初闻涕泪满衣裳",
                   "却看妻子愁何在"
                 ]
               }
             },
             {
-              "id": "s2l3q3",
-              "type": "order",
+              "id": "s2l2q14",
+              "type": "option",
               "covered": [],
-              "prompt": "排序",
+              "highlighted": [],
+              "prompt": "选意思",
               "otherInfo": {
-                "lines": [
-                  "青春作伴好还乡",
-                  "白日放歌须纵酒"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "便下襄阳向洛阳",
-                  "即从巴峡穿巫峡"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q5",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "却看妻子愁何在",
-                  "初闻涕泪满衣裳",
-                  "剑外忽传收蓟北",
-                  "漫卷诗书喜欲狂"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q6",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "白日放歌须纵酒",
-                  "漫卷诗书喜欲狂",
-                  "青春作伴好还乡",
-                  "却看妻子愁何在"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q7",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "即从巴峡穿巫峡",
-                  "青春作伴好还乡",
-                  "便下襄阳向洛阳",
-                  "白日放歌须纵酒"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q8",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "便下襄阳向洛阳",
-                  "初闻涕泪满衣裳",
-                  "白日放歌须纵酒",
-                  "剑外忽传收蓟北",
-                  "即从巴峡穿巫峡",
-                  "却看妻子愁何在",
-                  "青春作伴好还乡",
-                  "漫卷诗书喜欲狂"
+                "content": "“便下襄阳向洛阳”的意思是？",
+                "options": [
+                  "然后顺流而下，经过襄阳，直奔洛阳",
+                  "然后逆流而上，经过襄阳，直奔洛阳",
+                  "然后顺流而下，经过洛阳，直奔襄阳",
+                  "然后顺流而下，经过襄阳，直奔长安"
                 ]
               }
             }
@@ -591,10 +552,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "jì"
+                "show": false
               },
               "otherInfo": {
                 "content": "剑外忽传收__北",
@@ -610,14 +576,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "tì"
+                "show": false
               },
               "otherInfo": {
-                "content": "初闻__泪满衣裳",
-                "answer": "涕"
+                "content": "初闻涕泪满衣__",
+                "answer": "裳"
               }
             },
             {
@@ -629,10 +600,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "chóu"
+                "show": false
               },
               "otherInfo": {
                 "content": "却看妻子__何在",
@@ -648,14 +624,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "juǎn"
+                "show": false
               },
               "otherInfo": {
-                "content": "漫__诗书喜欲狂",
-                "answer": "卷"
+                "content": "漫卷诗书喜欲__",
+                "answer": "狂"
               }
             },
             {
@@ -667,10 +648,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "zòng"
+                "show": false
               },
               "otherInfo": {
                 "content": "白日放歌须__酒",
@@ -686,14 +672,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "bàn"
+                "show": false
               },
               "otherInfo": {
-                "content": "青春作__好还乡",
-                "answer": "伴"
+                "content": "青春作伴好还__",
+                "answer": "乡"
               }
             },
             {
@@ -705,14 +696,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "xiá"
+                "show": false
               },
               "otherInfo": {
-                "content": "即从巴峡穿巫__",
-                "answer": "峡"
+                "content": "即从巴峡穿__峡",
+                "answer": "巫"
               }
             },
             {
@@ -724,14 +720,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "xiāng"
+                "show": false
               },
               "otherInfo": {
-                "content": "便下__阳向洛阳",
-                "answer": "襄"
+                "content": "便下襄阳向__阳",
+                "answer": "洛"
               }
             },
             {
@@ -740,17 +741,22 @@
               "covered": [
                 [
                   1,
-                  2
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "shang"
+                "show": false
               },
               "otherInfo": {
-                "content": "初闻涕泪满衣__",
-                "answer": "裳"
+                "content": "剑外__传收蓟北",
+                "answer": "忽"
               }
             },
             {
@@ -758,18 +764,23 @@
               "type": "spell",
               "covered": [
                 [
-                  4,
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
                   2
                 ]
               ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "luò"
+                "show": false
               },
               "otherInfo": {
-                "content": "便下襄阳向__阳",
-                "answer": "洛"
+                "content": "__卷诗书喜欲狂",
+                "answer": "漫"
               }
             }
           ]
@@ -793,6 +804,16 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -811,6 +832,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -824,6 +855,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -847,6 +888,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -860,6 +911,16 @@
               "id": "s4l1q5",
               "type": "spell",
               "covered": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
                 [
                   3,
                   2
@@ -883,6 +944,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -896,6 +967,16 @@
               "id": "s4l1q7",
               "type": "spell",
               "covered": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
                 [
                   4,
                   2
@@ -919,6 +1000,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -933,77 +1024,77 @@
         {
           "name": "默写",
           "id": "s4l2",
-          "shuffle": true,
+          "shuffle": false,
           "questions": [
             {
               "id": "s4l2q1",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "剑外忽传收蓟北，初闻涕泪满衣裳。______，______",
-                "answer": "却看妻子愁何在，漫卷诗书喜欲狂"
+                "lines": [
+                  "剑外忽传收蓟北",
+                  "初闻涕泪满衣裳"
+                ]
               }
             },
             {
               "id": "s4l2q2",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  3,
+                  2,
                   1
                 ],
                 [
-                  3,
+                  2,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "却看妻子愁何在，漫卷诗书喜欲狂。______，______",
-                "answer": "白日放歌须纵酒，青春作伴好还乡"
+                "lines": [
+                  "却看妻子愁何在",
+                  "漫卷诗书喜欲狂"
+                ]
               }
             },
             {
               "id": "s4l2q3",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
-                  4,
+                  3,
                   1
                 ],
                 [
-                  4,
+                  3,
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "白日放歌须纵酒，青春作伴好还乡。______，______",
-                "answer": "即从巴峡穿巫峡，便下襄阳向洛阳"
+                "lines": [
+                  "白日放歌须纵酒",
+                  "青春作伴好还乡"
+                ]
               }
             },
             {
               "id": "s4l2q4",
-              "type": "spell",
+              "type": "order",
               "covered": [
                 [
                   4,
@@ -1014,13 +1105,161 @@
                   2
                 ]
               ],
-              "prompt": "填写句子",
-              "pinyinInfo": {
-                "show": false
-              },
+              "highlighted": [],
+              "prompt": "排序",
               "otherInfo": {
-                "content": "却看妻子愁何在，漫卷诗书喜欲狂。白日放歌须纵酒，青春作伴好还乡。______，______",
-                "answer": "即从巴峡穿巫峡，便下襄阳向洛阳"
+                "lines": [
+                  "即从巴峡穿巫峡",
+                  "便下襄阳向洛阳"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "剑外忽传收蓟北",
+                  "初闻涕泪满衣裳",
+                  "却看妻子愁何在",
+                  "漫卷诗书喜欲狂"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q6",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "却看妻子愁何在",
+                  "漫卷诗书喜欲狂",
+                  "白日放歌须纵酒",
+                  "青春作伴好还乡"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q7",
+              "type": "order",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "白日放歌须纵酒",
+                  "青春作伴好还乡",
+                  "即从巴峡穿巫峡",
+                  "便下襄阳向洛阳"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q8",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "剑外忽传收蓟北",
+                  "初闻涕泪满衣裳",
+                  "却看妻子愁何在",
+                  "漫卷诗书喜欲狂",
+                  "白日放歌须纵酒",
+                  "青春作伴好还乡",
+                  "即从巴峡穿巫峡",
+                  "便下襄阳向洛阳"
+                ]
               }
             }
           ]
@@ -1028,138 +1267,76 @@
         {
           "name": "默写",
           "id": "s4l3",
-          "shuffle": false,
+          "shuffle": true,
           "questions": [
             {
               "id": "s4l3q1",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
                   2,
                   1
                 ],
                 [
                   2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "漫卷诗书喜欲狂",
-                  "即从巴峡穿巫峡",
-                  "初闻涕泪满衣裳",
-                  "青春作伴好还乡",
-                  "却看妻子愁何在",
-                  "剑外忽传收蓟北",
-                  "便下襄阳向洛阳",
-                  "白日放歌须纵酒"
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第1联。______",
+                "answer": "却看妻子愁何在，漫卷诗书喜欲狂"
               }
             },
             {
               "id": "s4l3q2",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
                   3,
                   1
                 ],
                 [
                   3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "白日放歌须纵酒",
-                  "却看妻子愁何在",
-                  "便下襄阳向洛阳",
-                  "剑外忽传收蓟北",
-                  "青春作伴好还乡",
-                  "漫卷诗书喜欲狂",
-                  "即从巴峡穿巫峡",
-                  "初闻涕泪满衣裳"
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第2联。______",
+                "answer": "白日放歌须纵酒，青春作伴好还乡"
               }
             },
             {
               "id": "s4l3q3",
-              "type": "order",
+              "type": "spell",
               "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
                 [
                   4,
                   1
@@ -1169,22 +1346,66 @@
                   2
                 ]
               ],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "初闻涕泪满衣裳",
-                  "青春作伴好还乡",
-                  "却看妻子愁何在",
-                  "便下襄阳向洛阳",
-                  "剑外忽传收蓟北",
-                  "白日放歌须纵酒",
-                  "漫卷诗书喜欲狂",
-                  "即从巴峡穿巫峡"
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第3联。______",
+                "answer": "即从巴峡穿巫峡，便下襄阳向洛阳"
               }
             },
             {
               "id": "s4l3q4",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第3联。______",
+                "answer": "即从巴峡穿巫峡，便下襄阳向洛阳"
+              }
+            }
+          ]
+        },
+        {
+          "name": "默写",
+          "id": "s4l4",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -1220,22 +1441,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "即从巴峡穿巫峡",
-                  "漫卷诗书喜欲狂",
                   "剑外忽传收蓟北",
-                  "白日放歌须纵酒",
                   "初闻涕泪满衣裳",
-                  "便下襄阳向洛阳",
                   "却看妻子愁何在",
-                  "青春作伴好还乡"
+                  "漫卷诗书喜欲狂",
+                  "白日放歌须纵酒",
+                  "青春作伴好还乡",
+                  "即从巴峡穿巫峡",
+                  "便下襄阳向洛阳"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -1271,17 +1493,174 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "青春作伴好还乡",
                   "剑外忽传收蓟北",
-                  "便下襄阳向洛阳",
-                  "却看妻子愁何在",
-                  "白日放歌须纵酒",
                   "初闻涕泪满衣裳",
+                  "却看妻子愁何在",
+                  "漫卷诗书喜欲狂",
+                  "白日放歌须纵酒",
+                  "青春作伴好还乡",
                   "即从巴峡穿巫峡",
-                  "漫卷诗书喜欲狂"
+                  "便下襄阳向洛阳"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "剑外忽传收蓟北",
+                  "初闻涕泪满衣裳",
+                  "却看妻子愁何在",
+                  "漫卷诗书喜欲狂",
+                  "白日放歌须纵酒",
+                  "青春作伴好还乡",
+                  "即从巴峡穿巫峡",
+                  "便下襄阳向洛阳"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "剑外忽传收蓟北",
+                  "初闻涕泪满衣裳",
+                  "却看妻子愁何在",
+                  "漫卷诗书喜欲狂",
+                  "白日放歌须纵酒",
+                  "青春作伴好还乡",
+                  "即从巴峡穿巫峡",
+                  "便下襄阳向洛阳"
+                ]
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "剑外忽传收蓟北",
+                  "初闻涕泪满衣裳",
+                  "却看妻子愁何在",
+                  "漫卷诗书喜欲狂",
+                  "白日放歌须纵酒",
+                  "青春作伴好还乡",
+                  "即从巴峡穿巫峡",
+                  "便下襄阳向洛阳"
                 ]
               }
             }

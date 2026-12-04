@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "朗读",
+          "name": "朗读感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -12,6 +12,12 @@
               "id": "s1l1q1",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -25,6 +31,12 @@
               "id": "s1l1q2",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -38,6 +50,12 @@
               "id": "s1l1q3",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -51,6 +69,12 @@
               "id": "s1l1q4",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -64,6 +88,12 @@
               "id": "s1l1q5",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -77,6 +107,12 @@
               "id": "s1l1q6",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -90,6 +126,12 @@
               "id": "s1l1q7",
               "type": "read",
               "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "朗读",
               "pinyinInfo": {
                 "show": true,
@@ -107,7 +149,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "选词义",
+          "name": "选词义（一）",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -115,17 +157,15 @@
               "id": "s2l1q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“可”的意思是？",
+                "content": "“江南可采莲”中“可”的意思是？",
                 "options": [
-                  "可以",
+                  "可以、能够",
                   "可爱",
-                  "可是",
-                  "可能"
-                ],
-                "answer": [
-                  0
+                  "大约",
+                  "值得同情"
                 ]
               }
             },
@@ -133,17 +173,15 @@
               "id": "s2l1q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“采”的意思是？",
+                "content": "“莲叶何田田”中“何”的意思是？",
                 "options": [
-                  "采摘",
-                  "采集",
-                  "采纳",
-                  "采光"
-                ],
-                "answer": [
-                  0
+                  "多么",
+                  "什么",
+                  "为什么",
+                  "哪里"
                 ]
               }
             },
@@ -151,17 +189,15 @@
               "id": "s2l1q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“何”的意思是？",
+                "content": "“莲叶何田田”中“田田”的意思是？",
                 "options": [
-                  "多么",
-                  "什么",
-                  "为什么",
-                  "哪里"
-                ],
-                "answer": [
-                  0
+                  "莲叶茂密相连的样子",
+                  "田地平坦的样子",
+                  "田野广阔的样子",
+                  "田埂交错的样子"
                 ]
               }
             },
@@ -169,17 +205,15 @@
               "id": "s2l1q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“田田”的意思是？",
+                "content": "“鱼戏莲叶间”中“戏”的意思是？",
                 "options": [
-                  "莲叶茂盛相连的样子",
-                  "田地整齐的样子",
-                  "田野广阔的样子",
-                  "田埂弯曲的样子"
-                ],
-                "answer": [
-                  0
+                  "嬉戏、游玩",
+                  "戏剧",
+                  "戏弄、嘲弄",
+                  "戏曲"
                 ]
               }
             },
@@ -187,17 +221,15 @@
               "id": "s2l1q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“戏”的意思是？",
+                "content": "“鱼戏莲叶间”中“间”的意思是？",
                 "options": [
-                  "嬉戏",
-                  "戏剧",
-                  "戏弄",
-                  "戏说"
-                ],
-                "answer": [
-                  0
+                  "中间、之间",
+                  "间隔",
+                  "离间",
+                  "偶尔"
                 ]
               }
             },
@@ -205,17 +237,15 @@
               "id": "s2l1q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“间”的意思是？",
+                "content": "“鱼戏莲叶东”中“东”的意思是？",
                 "options": [
-                  "中间",
-                  "间隔",
-                  "时间",
-                  "房间"
-                ],
-                "answer": [
-                  0
+                  "东面、东方",
+                  "向东游去",
+                  "主人",
+                  "东道主"
                 ]
               }
             },
@@ -223,17 +253,15 @@
               "id": "s2l1q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“东”的意思是？",
+                "content": "“鱼戏莲叶西”中“西”的意思是？",
                 "options": [
-                  "东面",
-                  "东方",
-                  "东边",
-                  "东家"
-                ],
-                "answer": [
-                  2
+                  "西面、西方",
+                  "向西游去",
+                  "西风",
+                  "夕阳"
                 ]
               }
             }
@@ -248,17 +276,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "江南可以采摘莲蓬。",
+                "content": "江南又到了可以采莲的季节，莲叶茂密相连，长得多么繁盛。",
                 "options": [
-                  "江南可采莲",
-                  "莲叶何田田",
-                  "鱼戏莲叶间",
-                  "鱼戏莲叶东"
-                ],
-                "answer": [
-                  0
+                  "江南可采莲，莲叶何田田",
+                  "鱼戏莲叶间，鱼戏莲叶东",
+                  "采莲南塘秋，莲花过人头",
+                  "接天莲叶无穷碧，映日荷花别样红"
                 ]
               }
             },
@@ -266,17 +292,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“江南可采莲”的意思是？",
                 "options": [
-                  "江南一带可以采摘莲蓬",
-                  "江南一带可以种植莲藕",
-                  "江南一带可以观赏莲花",
-                  "江南一带可以捕捞鱼虾"
-                ],
-                "answer": [
-                  0
+                  "江南又到了可以采莲的季节",
+                  "江南的莲蓬可以采摘了",
+                  "江南的人家可以采莲",
+                  "江南的莲花可以采来观赏"
                 ]
               }
             },
@@ -284,17 +308,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "莲叶多么茂盛相连。",
+                "content": "鱼儿在莲叶之间嬉戏游动。",
                 "options": [
-                  "莲叶何田田",
-                  "江南可采莲",
+                  "鱼戏莲叶间",
+                  "鱼戏莲叶东",
                   "鱼戏莲叶西",
-                  "鱼戏莲叶南"
-                ],
-                "answer": [
-                  0
+                  "鱼戏莲叶北"
                 ]
               }
             },
@@ -302,17 +324,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“莲叶何田田”的意思是？",
                 "options": [
-                  "莲叶多么茂盛相连",
-                  "莲叶多么宽阔平坦",
-                  "莲叶多么稀疏零落",
-                  "莲叶多么枯黄卷曲"
-                ],
-                "answer": [
-                  0
+                  "莲叶茂密相连，多么繁盛",
+                  "莲叶多么像一块块田地",
+                  "莲叶为何长得像田一样",
+                  "莲叶铺满了整片水田"
                 ]
               }
             },
@@ -320,17 +340,15 @@
               "id": "s2l2q5",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "鱼儿在莲叶间嬉戏。",
+                "content": "鱼儿在莲叶东面嬉戏游动。",
                 "options": [
-                  "鱼戏莲叶间",
                   "鱼戏莲叶东",
                   "鱼戏莲叶西",
+                  "鱼戏莲叶南",
                   "鱼戏莲叶北"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -338,17 +356,15 @@
               "id": "s2l2q6",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“鱼戏莲叶间”的意思是？",
                 "options": [
-                  "鱼儿在莲叶中间嬉戏",
-                  "鱼儿在莲叶上面跳跃",
-                  "鱼儿在莲叶下面躲藏",
-                  "鱼儿在莲叶旁边游过"
-                ],
-                "answer": [
-                  0
+                  "鱼儿在莲叶之间嬉戏游动",
+                  "鱼儿在莲叶中间静止不动",
+                  "鱼儿在莲叶之间来回穿梭",
+                  "鱼儿在莲叶之间寻找食物"
                 ]
               }
             },
@@ -356,17 +372,15 @@
               "id": "s2l2q7",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "鱼儿在莲叶东边嬉戏。",
+                "content": "鱼儿在莲叶西面嬉戏游动。",
                 "options": [
-                  "鱼戏莲叶东",
                   "鱼戏莲叶西",
+                  "鱼戏莲叶东",
                   "鱼戏莲叶南",
                   "鱼戏莲叶北"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -374,17 +388,15 @@
               "id": "s2l2q8",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“鱼戏莲叶东”的意思是？",
                 "options": [
-                  "鱼儿在莲叶东边嬉戏",
-                  "鱼儿从东边游向莲叶",
-                  "鱼儿在莲叶东边觅食",
-                  "鱼儿在莲叶东边栖息"
-                ],
-                "answer": [
-                  0
+                  "鱼儿在莲叶东面嬉戏游动",
+                  "鱼儿在莲叶东面静止不动",
+                  "鱼儿在莲叶东面来回穿梭",
+                  "鱼儿在莲叶东面寻找食物"
                 ]
               }
             },
@@ -392,17 +404,15 @@
               "id": "s2l2q9",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "鱼儿在莲叶西边嬉戏。",
+                "content": "鱼儿在莲叶南面嬉戏游动。",
                 "options": [
-                  "鱼戏莲叶西",
-                  "鱼戏莲叶东",
                   "鱼戏莲叶南",
-                  "鱼戏莲叶北"
-                ],
-                "answer": [
-                  0
+                  "鱼戏莲叶北",
+                  "鱼戏莲叶东",
+                  "鱼戏莲叶西"
                 ]
               }
             },
@@ -410,17 +420,15 @@
               "id": "s2l2q10",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“鱼戏莲叶西”的意思是？",
                 "options": [
-                  "鱼儿在莲叶西边嬉戏",
-                  "鱼儿从西边游向莲叶",
-                  "鱼儿在莲叶西边觅食",
-                  "鱼儿在莲叶西边栖息"
-                ],
-                "answer": [
-                  0
+                  "鱼儿在莲叶西面嬉戏游动",
+                  "鱼儿在莲叶西面静止不动",
+                  "鱼儿在莲叶西面来回穿梭",
+                  "鱼儿在莲叶西面寻找食物"
                 ]
               }
             },
@@ -428,17 +436,15 @@
               "id": "s2l2q11",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "鱼儿在莲叶南边嬉戏。",
+                "content": "鱼儿在莲叶北面嬉戏游动。",
                 "options": [
-                  "鱼戏莲叶南",
                   "鱼戏莲叶北",
+                  "鱼戏莲叶南",
                   "鱼戏莲叶东",
                   "鱼戏莲叶西"
-                ],
-                "answer": [
-                  0
                 ]
               }
             },
@@ -446,17 +452,15 @@
               "id": "s2l2q12",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“鱼戏莲叶南”的意思是？",
                 "options": [
-                  "鱼儿在莲叶南边嬉戏",
-                  "鱼儿从南边游向莲叶",
-                  "鱼儿在莲叶南边觅食",
-                  "鱼儿在莲叶南边栖息"
-                ],
-                "answer": [
-                  0
+                  "鱼儿在莲叶南面嬉戏游动",
+                  "鱼儿在莲叶南面静止不动",
+                  "鱼儿在莲叶南面来回穿梭",
+                  "鱼儿在莲叶南面寻找食物"
                 ]
               }
             },
@@ -464,17 +468,15 @@
               "id": "s2l2q13",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "鱼儿在莲叶北边嬉戏。",
+                "content": "鱼儿在莲叶北面嬉戏游动。",
                 "options": [
                   "鱼戏莲叶北",
                   "鱼戏莲叶南",
-                  "鱼戏莲叶东",
-                  "鱼戏莲叶西"
-                ],
-                "answer": [
-                  0
+                  "鱼戏莲叶西",
+                  "鱼戏莲叶东"
                 ]
               }
             },
@@ -482,178 +484,15 @@
               "id": "s2l2q14",
               "type": "option",
               "covered": [],
+              "highlighted": [],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“鱼戏莲叶北”的意思是？",
                 "options": [
-                  "鱼儿在莲叶北边嬉戏",
-                  "鱼儿从北边游向莲叶",
-                  "鱼儿在莲叶北边觅食",
-                  "鱼儿在莲叶北边栖息"
-                ],
-                "answer": [
-                  0
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "排序",
-          "id": "s2l3",
-          "shuffle": false,
-          "questions": [
-            {
-              "id": "s2l3q1",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "莲叶何田田",
-                  "江南可采莲"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q2",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶间",
-                  "莲叶何田田"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶东",
-                  "鱼戏莲叶间"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶西",
-                  "鱼戏莲叶东"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q5",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶南",
-                  "鱼戏莲叶西"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q6",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶北",
-                  "鱼戏莲叶南"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q7",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶间",
-                  "江南可采莲",
-                  "莲叶何田田"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q8",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶东",
-                  "莲叶何田田",
-                  "鱼戏莲叶间"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q9",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶西",
-                  "鱼戏莲叶东",
-                  "鱼戏莲叶间"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q10",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶南",
-                  "鱼戏莲叶西",
-                  "鱼戏莲叶东"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q11",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶北",
-                  "鱼戏莲叶南",
-                  "鱼戏莲叶西"
-                ]
-              }
-            },
-            {
-              "id": "s2l3q12",
-              "type": "order",
-              "covered": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鱼戏莲叶北",
-                  "鱼戏莲叶南",
-                  "鱼戏莲叶西",
-                  "鱼戏莲叶东",
-                  "鱼戏莲叶间",
-                  "莲叶何田田",
-                  "江南可采莲"
+                  "鱼儿在莲叶北面嬉戏游动",
+                  "鱼儿在莲叶北面静止不动",
+                  "鱼儿在莲叶北面来回穿梭",
+                  "鱼儿在莲叶北面寻找食物"
                 ]
               }
             }
@@ -665,7 +504,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "填写句子",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -678,14 +517,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "jiāng"
+                "show": false
               },
               "otherInfo": {
-                "content": "__南可采莲",
-                "answer": "江"
+                "content": "江南可采__",
+                "answer": "莲"
               }
             },
             {
@@ -697,14 +541,19 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "lián"
+                "show": false
               },
               "otherInfo": {
-                "content": "莲叶何田田",
-                "answer": "莲"
+                "content": "莲叶何__田",
+                "answer": "田"
               }
             },
             {
@@ -716,14 +565,19 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "yú"
+                "show": false
               },
               "otherInfo": {
-                "content": "__戏莲叶间",
-                "answer": "鱼"
+                "content": "鱼__莲叶间",
+                "answer": "戏"
               }
             },
             {
@@ -735,10 +589,15 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "dōng"
+                "show": false
               },
               "otherInfo": {
                 "content": "鱼戏莲叶__",
@@ -754,10 +613,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "xī"
+                "show": false
               },
               "otherInfo": {
                 "content": "鱼戏莲叶__",
@@ -773,10 +637,15 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "nán"
+                "show": false
               },
               "otherInfo": {
                 "content": "鱼戏莲叶__",
@@ -792,10 +661,15 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
-                "show": true,
-                "pinyin": "běi"
+                "show": false
               },
               "otherInfo": {
                 "content": "鱼戏莲叶__",
@@ -823,6 +697,16 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -841,6 +725,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -854,6 +748,16 @@
               "id": "s4l1q3",
               "type": "spell",
               "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
                 [
                   2,
                   2
@@ -877,6 +781,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -890,6 +804,16 @@
               "id": "s4l1q5",
               "type": "spell",
               "covered": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
                 [
                   3,
                   2
@@ -913,6 +837,16 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
@@ -926,6 +860,16 @@
               "id": "s4l1q7",
               "type": "spell",
               "covered": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
                 [
                   4,
                   2
@@ -949,24 +893,277 @@
                   1
                 ]
               ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
                 "content": "______，鱼戏莲叶北",
-                "answer": "鱼戏莲叶南"
+                "answer": "鱼戏莲叶北"
+              }
+            }
+          ]
+        },
+        {
+          "name": "排序（单联与合并）",
+          "id": "s4l2",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l2q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "江南可采莲",
+                  "莲叶何田田"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q2",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "鱼戏莲叶间",
+                  "鱼戏莲叶东"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "鱼戏莲叶西",
+                  "鱼戏莲叶南"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "鱼戏莲叶北",
+                  "鱼戏莲叶北"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "江南可采莲",
+                  "莲叶何田田",
+                  "鱼戏莲叶间",
+                  "鱼戏莲叶东"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q6",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "鱼戏莲叶间",
+                  "鱼戏莲叶东",
+                  "鱼戏莲叶西",
+                  "鱼戏莲叶南"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q7",
+              "type": "order",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "鱼戏莲叶西",
+                  "鱼戏莲叶南",
+                  "鱼戏莲叶北",
+                  "鱼戏莲叶北"
+                ]
+              }
+            },
+            {
+              "id": "s4l2q8",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "江南可采莲",
+                  "莲叶何田田",
+                  "鱼戏莲叶间",
+                  "鱼戏莲叶东",
+                  "鱼戏莲叶西",
+                  "鱼戏莲叶南",
+                  "鱼戏莲叶北",
+                  "鱼戏莲叶北"
+                ]
               }
             }
           ]
         },
         {
           "name": "联句填空",
-          "id": "s4l2",
+          "id": "s4l3",
           "shuffle": true,
           "questions": [
             {
-              "id": "s4l2q1",
+              "id": "s4l3q1",
               "type": "spell",
               "covered": [
                 [
@@ -978,17 +1175,27 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "江南可采莲，莲叶何田田。______，______",
+                "content": "第1联。______",
                 "answer": "鱼戏莲叶间，鱼戏莲叶东"
               }
             },
             {
-              "id": "s4l2q2",
+              "id": "s4l3q2",
               "type": "spell",
               "covered": [
                 [
@@ -1000,17 +1207,27 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "鱼戏莲叶间，鱼戏莲叶东。______，______",
+                "content": "第2联。______",
                 "answer": "鱼戏莲叶西，鱼戏莲叶南"
               }
             },
             {
-              "id": "s4l2q3",
+              "id": "s4l3q3",
               "type": "spell",
               "covered": [
                 [
@@ -1022,12 +1239,54 @@
                   2
                 ]
               ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
               "prompt": "填写句子",
               "pinyinInfo": {
                 "show": false
               },
               "otherInfo": {
-                "content": "鱼戏莲叶西，鱼戏莲叶南。______，______",
+                "content": "第3联。______",
+                "answer": "鱼戏莲叶北，鱼戏莲叶北"
+              }
+            },
+            {
+              "id": "s4l3q4",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "pinyinInfo": {
+                "show": false
+              },
+              "otherInfo": {
+                "content": "第3联。______",
                 "answer": "鱼戏莲叶北，鱼戏莲叶北"
               }
             }
@@ -1035,11 +1294,11 @@
         },
         {
           "name": "全诗排序",
-          "id": "s4l3",
+          "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
-              "id": "s4l3q1",
+              "id": "s4l4q1",
               "type": "order",
               "covered": [
                 [
@@ -1075,22 +1334,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "鱼戏莲叶南",
                   "江南可采莲",
-                  "鱼戏莲叶东",
                   "莲叶何田田",
-                  "鱼戏莲叶北",
                   "鱼戏莲叶间",
+                  "鱼戏莲叶东",
                   "鱼戏莲叶西",
+                  "鱼戏莲叶南",
+                  "鱼戏莲叶北",
                   "鱼戏莲叶北"
                 ]
               }
             },
             {
-              "id": "s4l3q2",
+              "id": "s4l4q2",
               "type": "order",
               "covered": [
                 [
@@ -1126,22 +1386,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "莲叶何田田",
-                  "鱼戏莲叶西",
-                  "鱼戏莲叶北",
                   "江南可采莲",
+                  "莲叶何田田",
                   "鱼戏莲叶间",
-                  "鱼戏莲叶南",
                   "鱼戏莲叶东",
+                  "鱼戏莲叶西",
+                  "鱼戏莲叶南",
+                  "鱼戏莲叶北",
                   "鱼戏莲叶北"
                 ]
               }
             },
             {
-              "id": "s4l3q3",
+              "id": "s4l4q3",
               "type": "order",
               "covered": [
                 [
@@ -1177,22 +1438,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "鱼戏莲叶东",
-                  "鱼戏莲叶北",
                   "江南可采莲",
-                  "鱼戏莲叶南",
                   "莲叶何田田",
-                  "鱼戏莲叶西",
                   "鱼戏莲叶间",
+                  "鱼戏莲叶东",
+                  "鱼戏莲叶西",
+                  "鱼戏莲叶南",
+                  "鱼戏莲叶北",
                   "鱼戏莲叶北"
                 ]
               }
             },
             {
-              "id": "s4l3q4",
+              "id": "s4l4q4",
               "type": "order",
               "covered": [
                 [
@@ -1228,22 +1490,23 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "鱼戏莲叶间",
-                  "鱼戏莲叶北",
-                  "鱼戏莲叶东",
-                  "莲叶何田田",
-                  "鱼戏莲叶南",
                   "江南可采莲",
+                  "莲叶何田田",
+                  "鱼戏莲叶间",
+                  "鱼戏莲叶东",
                   "鱼戏莲叶西",
+                  "鱼戏莲叶南",
+                  "鱼戏莲叶北",
                   "鱼戏莲叶北"
                 ]
               }
             },
             {
-              "id": "s4l3q5",
+              "id": "s4l4q5",
               "type": "order",
               "covered": [
                 [
@@ -1279,16 +1542,17 @@
                   2
                 ]
               ],
+              "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "鱼戏莲叶西",
                   "江南可采莲",
-                  "鱼戏莲叶北",
-                  "鱼戏莲叶间",
                   "莲叶何田田",
+                  "鱼戏莲叶间",
                   "鱼戏莲叶东",
+                  "鱼戏莲叶西",
                   "鱼戏莲叶南",
+                  "鱼戏莲叶北",
                   "鱼戏莲叶北"
                 ]
               }

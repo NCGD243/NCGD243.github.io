@@ -1,10 +1,11 @@
 export class LessonSelectView {
-  constructor(root, userState, sectionId, onOpenLesson, onHome) {
+  constructor(root, userState, sectionId, onOpenLesson, onHome, onNextSection) {
     this.root = root;
     this.user = userState;
     this.sectionId = sectionId;
     this.onOpenLesson = onOpenLesson;
     this.onHome = onHome;
+    this.onNextSection = onNextSection;
   }
 
   render() {
@@ -13,6 +14,7 @@ export class LessonSelectView {
     const section = sections[sectionIndex];
     const progress = this.user.sections[this.sectionId];
     const lessonCount = sectionLessons[this.sectionId].length;
+    const nextSection = sections[sectionIndex + 1];
     this.root.innerHTML = `
       <button class="text-button back-button" type="button">← 返回阶段</button>
       <header class="page-heading">
@@ -31,10 +33,16 @@ export class LessonSelectView {
           </button>`;
         }).join("")}
       </section>
+      ${progress.allCompleted && nextSection
+        ? `<button class="primary-button next-stage-button" type="button">下一阶段</button>`
+        : ""}
     `;
     this.root.querySelector(".back-button").addEventListener("click", this.onHome);
     this.root.querySelectorAll(".lesson-card:not(:disabled)").forEach(button => {
       button.addEventListener("click", () => this.onOpenLesson(Number(button.dataset.lesson)));
+    });
+    this.root.querySelector(".next-stage-button")?.addEventListener("click", () => {
+      this.onNextSection(nextSection.id);
     });
   }
 }
