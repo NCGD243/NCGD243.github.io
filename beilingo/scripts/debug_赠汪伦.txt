@@ -1,0 +1,13 @@
+存在指令矛盾，停止生成：
+
+1. **option / order 是否包含 pinyinInfo 矛盾**  
+   - 题型规则中：`option`、`order` 的字段为 `id、type、covered、highlighted、prompt、otherInfo`，并明确“不出现 pinyinInfo”。  
+   - 但后文又规定“每道题字段及顺序固定：`id、type、covered、highlighted、prompt、pinyinInfo、otherInfo`”。  
+   两处对字段结构要求冲突。
+
+2. **spell 的 answer 含义矛盾**  
+   - 题型规则中规定：`spell` 的 `otherInfo={"content": "句子提示，以及要填的空格", "answer": "答案句子原文"}`。  
+   - 但 `s3` 规则中又规定：`answer` 为被挖的字。  
+   同一字段 `answer` 一处要求为“答案句子原文”，一处要求为“被挖的字”，存在冲突。
+
+因此无法按当前规则生成完全合规的 JSON。
