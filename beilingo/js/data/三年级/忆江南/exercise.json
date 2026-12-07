@@ -1,0 +1,1018 @@
+{
+  "sections": {
+    "s1": {
+      "name": "感知",
+      "lessons": [
+        {
+          "name": "感知",
+          "id": "s1l1",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s1l1q1",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "江南好"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "jiāng nán hǎo"
+              }
+            },
+            {
+              "id": "s1l1q2",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "风景旧曾谙"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "fēng jǐng jiù céng ān"
+              }
+            },
+            {
+              "id": "s1l1q3",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "日出江花红胜火"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "rì chū jiāng huā hóng shèng huǒ"
+              }
+            },
+            {
+              "id": "s1l1q4",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "春来江水绿如蓝"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "chūn lái jiāng shuǐ lǜ rú lán"
+              }
+            },
+            {
+              "id": "s1l1q5",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "能不忆江南"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "néng bù yì jiāng nán"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s2": {
+      "name": "理解",
+      "lessons": [
+        {
+          "name": "理解",
+          "id": "s2l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l1q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“江南好”中“好”的意思是？",
+                "options": [
+                  "美好",
+                  "喜好",
+                  "友好",
+                  "容易"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“风景旧曾谙”中“谙”的意思是？",
+                "options": [
+                  "熟悉",
+                  "暗淡",
+                  "背诵",
+                  "了解"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“日出江花红胜火”中“胜”的意思是？",
+                "options": [
+                  "超过",
+                  "胜利",
+                  "承受",
+                  "优美"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“春来江水绿如蓝”中“蓝”的意思是？",
+                "options": [
+                  "蓝草",
+                  "蓝色",
+                  "蓝天",
+                  "蓝色染料"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q5",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“能不忆江南”中“忆”的意思是？",
+                "options": [
+                  "回忆",
+                  "记忆",
+                  "想起",
+                  "怀念"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "理解",
+          "id": "s2l2",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l2q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪一句是《忆江南》的第一句？",
+                "options": [
+                  "江南好",
+                  "风景旧曾谙",
+                  "日出江花红胜火",
+                  "春来江水绿如蓝"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“风景旧曾谙”的意思是？",
+                "options": [
+                  "江南的风景我从前就很熟悉",
+                  "江南的风景我从前就很陌生",
+                  "江南的风景我如今才熟悉",
+                  "江南的风景我如今才陌生"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪一句描写了日出时江边花朵的颜色？",
+                "options": [
+                  "日出江花红胜火",
+                  "春来江水绿如蓝",
+                  "风景旧曾谙",
+                  "能不忆江南"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“春来江水绿如蓝”的意思是？",
+                "options": [
+                  "春天到来，江水绿得像蓝草一样",
+                  "春天到来，江水蓝得像绿草一样",
+                  "春天到来，江水绿得像蓝天一样",
+                  "春天到来，江水蓝得像天空一样"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q5",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪一句以反问作结，表达对江南的怀念？",
+                "options": [
+                  "能不忆江南",
+                  "日出江花红胜火",
+                  "春来江水绿如蓝",
+                  "风景旧曾谙"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s3": {
+      "name": "字形",
+      "lessons": [
+        {
+          "name": "字形",
+          "id": "s3l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s3l1q1",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "江__好",
+                "answer": "江南好"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "nán"
+              }
+            },
+            {
+              "id": "s3l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "风景旧曾__",
+                "answer": "风景旧曾谙"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "ān"
+              }
+            },
+            {
+              "id": "s3l1q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "日出江花红__火",
+                "answer": "日出江花红胜火"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "shèng"
+              }
+            },
+            {
+              "id": "s3l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "春来江水绿如__",
+                "answer": "春来江水绿如蓝"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "lán"
+              }
+            },
+            {
+              "id": "s3l1q5",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "能不__江南",
+                "answer": "能不忆江南"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "yì"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s4": {
+      "name": "默写",
+      "lessons": [
+        {
+          "name": "默写",
+          "id": "s4l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l1q1",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，风景旧曾谙",
+                "answer": "江南好"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "江南好，______",
+                "answer": "风景旧曾谙"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，春来江水绿如蓝",
+                "answer": "日出江花红胜火"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "日出江花红胜火，______",
+                "answer": "春来江水绿如蓝"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q5",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "春来江水绿如蓝，______",
+                "answer": "能不忆江南"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "默写",
+          "id": "s4l2",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l2q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "江南好",
+                  "风景旧曾谙"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q2",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "风景旧曾谙",
+                  "日出江花红胜火"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "日出江花红胜火",
+                  "春来江水绿如蓝"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q4",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "春来江水绿如蓝",
+                  "能不忆江南"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "默写",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "江南好，风景旧曾谙。______，______",
+                "answer": "日出江花红胜火，春来江水绿如蓝"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "日出江花红胜火，春来江水绿如蓝。______",
+                "answer": "能不忆江南"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l3q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "能不忆江南。______，______",
+                "answer": "日出江花红胜火，春来江水绿如蓝"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "默写",
+          "id": "s4l4",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l4q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "江南好",
+                  "风景旧曾谙",
+                  "日出江花红胜火",
+                  "春来江水绿如蓝",
+                  "能不忆江南"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q2",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "江南好",
+                  "风景旧曾谙",
+                  "日出江花红胜火",
+                  "春来江水绿如蓝"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "江南好",
+                  "风景旧曾谙",
+                  "日出江花红胜火"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "江南好",
+                  "风景旧曾谙"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "江南好"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,809 @@
+{
+  "sections": {
+    "s1": {
+      "name": "感知",
+      "lessons": [
+        {
+          "name": "朗读感知",
+          "id": "s1l1",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s1l1q1",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "空山不见人"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "kōng shān bù jiàn rén"
+              }
+            },
+            {
+              "id": "s1l1q2",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "但闻人语响"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "dàn wén rén yǔ xiǎng"
+              }
+            },
+            {
+              "id": "s1l1q3",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "返景入深林"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "fǎn jǐng rù shēn lín"
+              }
+            },
+            {
+              "id": "s1l1q4",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "复照青苔上"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "fù zhào qīng tái shàng"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s2": {
+      "name": "理解",
+      "lessons": [
+        {
+          "name": "选词义",
+          "id": "s2l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l1q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“空山”的意思是？",
+                "options": [
+                  "空旷的山林",
+                  "空无一物的山",
+                  "天空中的山",
+                  "空洞的山谷"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“但闻”的意思是？",
+                "options": [
+                  "只听见",
+                  "但是闻到",
+                  "只闻到",
+                  "却听见"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“返景”的意思是？",
+                "options": [
+                  "夕阳返照的光",
+                  "返回的景色",
+                  "反射的影子",
+                  "返回的风景"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“复照”的意思是？",
+                "options": [
+                  "又照",
+                  "反复照射",
+                  "恢复光照",
+                  "再次照耀"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "选诗句与选意思",
+          "id": "s2l2",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l2q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "“空山不见人”的下一句是？",
+                "options": [
+                  "但闻人语响",
+                  "返景入深林",
+                  "复照青苔上",
+                  "空山不见人"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“但闻人语响”的意思是？",
+                "options": [
+                  "只听见有人说话的声音",
+                  "但是听见人语声响",
+                  "只闻到人说话的气味",
+                  "却听见人语声回荡"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "“返景入深林”的下一句是？",
+                "options": [
+                  "复照青苔上",
+                  "空山不见人",
+                  "但闻人语响",
+                  "返景入深林"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“复照青苔上”的意思是？",
+                "options": [
+                  "又照在青苔上",
+                  "反复照射青苔上面",
+                  "恢复光照在青苔上",
+                  "再次照耀青苔之上"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s3": {
+      "name": "字形",
+      "lessons": [
+        {
+          "name": "字形拼写",
+          "id": "s3l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s3l1q1",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "空山不见__",
+                "answer": "人"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "rén"
+              }
+            },
+            {
+              "id": "s3l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "但闻人语__",
+                "answer": "响"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "xiǎng"
+              }
+            },
+            {
+              "id": "s3l1q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "返景入深__",
+                "answer": "林"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "lín"
+              }
+            },
+            {
+              "id": "s3l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "复照青苔__",
+                "answer": "上"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "shàng"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s4": {
+      "name": "默写",
+      "lessons": [
+        {
+          "name": "上下句填空",
+          "id": "s4l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l1q1",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，但闻人语响",
+                "answer": "空山不见人"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "空山不见人，______",
+                "answer": "但闻人语响"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，复照青苔上",
+                "answer": "返景入深林"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "返景入深林，______",
+                "answer": "复照青苔上"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "滑动窗口排序",
+          "id": "s4l2",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l2q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "空山不见人",
+                  "但闻人语响"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q2",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "但闻人语响",
+                  "返景入深林"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "返景入深林",
+                  "复照青苔上"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "联间填空",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "空山不见人，但闻人语响。______，______",
+                "answer": "返景入深林，复照青苔上"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，______。返景入深林，复照青苔上",
+                "answer": "空山不见人，但闻人语响"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "递减排序",
+          "id": "s4l4",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l4q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "空山不见人",
+                  "但闻人语响",
+                  "返景入深林",
+                  "复照青苔上"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q2",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "空山不见人",
+                  "但闻人语响",
+                  "返景入深林"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "空山不见人",
+                  "但闻人语响"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "空山不见人"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
