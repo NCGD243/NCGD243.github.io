@@ -1,4 +1,4 @@
-const libraryUrl = new URL("./common_characters.txt", import.meta.url);
+const libraryUrl = new URL("./src/characterinfo/common_characters.txt", import.meta.url);
 let characterLibrary;
 
 export async function getCharacterSea(answer) {

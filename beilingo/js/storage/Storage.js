@@ -4,7 +4,11 @@ import { UserState } from "../models/UserState.js";
 export class Storage {
   static load(poem, curriculum, poemEntry) {
     const storageKey = this.keyFor(poem.id);
-    const raw = localStorage.getItem(storageKey);
+    let raw = localStorage.getItem(storageKey);
+    if (!raw && poem.legacyId) {
+      raw = localStorage.getItem(this.keyFor(poem.legacyId));
+      if (raw) localStorage.setItem(storageKey, raw);
+    }
     if (!raw) {
       this.clearPoemComplete(poemEntry);
       const state = new UserState(poem, curriculum);

@@ -1,15 +1,75 @@
 import { poemDataUrl } from "./poem.js";
 
-export async function loadExercises(poemEntry) {
+export async function loadExercises(poemEntry, couplets) {
+  if (!Array.isArray(couplets) || couplets.some(couplet =>
+    !Array.isArray(couplet) || couplet.some(line => typeof line !== "string"))) {
+    throw new TypeError(`Invalid poem lines for "${poemEntry.name}"`);
+  }
+
   const url = poemDataUrl(poemEntry, "exercise.json");
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`Failed to load exercises for "${poemEntry.name}": ${response.status}`);
   }
   const exerciseData = await response.json();
-  if (!exerciseData.sections || typeof exerciseData.sections !== "object") {
+  if (!exerciseData.sections || typeof exerciseData.sections !== "object" ||
+      Array.isArray(exerciseData.sections)) {
     throw new TypeError(`Invalid exercise data for "${poemEntry.name}"`);
   }
+
+  const lineOffsets = [];
+  let totalLines = 0;
+  for (const couplet of couplets) {
+    lineOffsets.push(totalLines);
+    totalLines += couplet.length;
+  }
+  const questions = Object.values(exerciseData.sections).flatMap(section => {
+    if (!Array.isArray(section.lessons)) {
+      throw new TypeError(`Invalid lessons for "${poemEntry.name}"`);
+    }
+    return section.lessons.flatMap(lesson => {
+      if (!Array.isArray(lesson.questions)) {
+        throw new TypeError(`Invalid questions for "${poemEntry.name}"`);
+      }
+      return lesson.questions;
+    });
+  });
+  const coordinates = questions.flatMap(question => {
+    const covered = question.covered ?? [];
+    const highlighted = question.highlight ?? question.highlighted ?? [];
+    if (!Array.isArray(covered) || !Array.isArray(highlighted)) {
+      throw new TypeError(`Invalid line coordinates for ${question.id}`);
+    }
+    return [...covered, ...highlighted];
+  });
+  if (coordinates.some(coordinate => !Array.isArray(coordinate) || coordinate.length !== 2 ||
+      !coordinate.every(Number.isInteger))) {
+    throw new TypeError(`Invalid line coordinates for "${poemEntry.name}"`);
+  }
+  const zeroBasedCoordinates = coordinates.some(([couplet, line]) => couplet === 0 || line === 0);
+  const legacyPairCoordinates = !zeroBasedCoordinates && coordinates.some(([couplet, line]) =>
+    couplet < 1 || couplet > couplets.length ||
+    line < 1 || line > (couplets[couplet - 1]?.length ?? 0)
+  );
+  const resolveLineIndex = ([couplet, line], questionId) => {
+    if (!Number.isInteger(couplet) || !Number.isInteger(line)) {
+      throw new TypeError(`Invalid line coordinate for ${questionId}`);
+    }
+
+    let lineIndex;
+    if (zeroBasedCoordinates) {
+      lineIndex = lineOffsets[couplet] + line;
+    } else if (legacyPairCoordinates) {
+      // Older exercise banks encode coordinates against two-line pairs.
+      lineIndex = (couplet - 1) * 2 + line - 1;
+    } else {
+      lineIndex = lineOffsets[couplet - 1] + line - 1;
+    }
+    if (!Number.isInteger(lineIndex) || lineIndex < 0 || lineIndex >= totalLines) {
+      throw new RangeError(`Line coordinate is out of range for ${questionId}`);
+    }
+    return lineIndex;
+  };
 
   const sections = Object.entries(exerciseData.sections).map(([id, section]) => ({
     id,
@@ -25,6 +85,10 @@ export async function loadExercises(poemEntry) {
       section.lessons.flatMap((lesson, lessonIndex) => lesson.questions.map(question => ({
         ...question,
         highlight: question.highlight ?? question.highlighted,
+        highlightLineIndices: (question.highlight ?? question.highlighted ?? [])
+          .map(coordinate => resolveLineIndex(coordinate, question.id)),
+        coveredLineIndices: (question.covered ?? [])
+          .map(coordinate => resolveLineIndex(coordinate, question.id)),
         sectionId: section.id,
         lessonId: lesson.id,
         lessonIndex,

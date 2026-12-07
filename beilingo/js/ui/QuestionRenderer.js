@@ -9,8 +9,8 @@ export class QuestionRenderer {
 
   render(container, exercise, onAnswer, isLast = false, userState = null) {
     this.restorePoemPanel();
-    this.highlightPoemLines(exercise.highlight);
-    this.coverPoemLines(exercise.covered);
+    this.highlightPoemLines(exercise.highlightLineIndices);
+    this.coverPoemLines(exercise.coveredLineIndices);
     console.log("Rendering exercise:", exercise.id, "Type:", exercise.type, "Covered:", exercise.covered, "Highlighted:", exercise.highlight);
     const content = document.createElement("section");
     content.className = "question";
@@ -60,17 +60,14 @@ export class QuestionRenderer {
 
   coverPoemLines(covered = []) {
     if (!Array.isArray(covered)) {
-      throw new TypeError("Exercise covered coordinates must be an array");
+      throw new TypeError("Exercise covered line indexes must be an array");
     }
     const poemLines = document.querySelectorAll(".poem-panel-line");
-    covered.forEach(([couplet, lineInCouplet]) => {
-      if (!Number.isInteger(couplet) || couplet < 1 ||
-          !Number.isInteger(lineInCouplet) || lineInCouplet < 1 || lineInCouplet > 2) {
-        throw new RangeError(`Invalid covered coordinate: ${couplet},${lineInCouplet}`);
-      }
-      const poemLineIndex = (couplet - 1) * 2 + lineInCouplet - 1;
+    covered.forEach(poemLineIndex => {
       const poemLine = poemLines[poemLineIndex];
-      if (!poemLine) throw new RangeError(`Covered poem line does not exist: ${couplet},${lineInCouplet}`);
+      if (!Number.isInteger(poemLineIndex) || !poemLine) {
+        throw new RangeError(`Covered poem line does not exist: ${poemLineIndex}`);
+      }
 
       const blank = document.createElement("span");
       blank.className = "poem-covered-blank";
@@ -83,18 +80,13 @@ export class QuestionRenderer {
 
   highlightPoemLines(highlight = []) {
     if (!Array.isArray(highlight)) {
-      throw new TypeError("Exercise highlight coordinates must be an array");
+      throw new TypeError("Exercise highlight line indexes must be an array");
     }
     const poemLines = document.querySelectorAll(".poem-panel-line");
-    highlight.forEach(([couplet, lineInCouplet]) => {
-      if (!Number.isInteger(couplet) || couplet < 1 ||
-          !Number.isInteger(lineInCouplet) || lineInCouplet < 1 || lineInCouplet > 2) {
-        throw new RangeError(`Invalid highlight coordinate: ${couplet},${lineInCouplet}`);
-      }
-      const poemLineIndex = (couplet - 1) * 2 + lineInCouplet - 1;
+    highlight.forEach(poemLineIndex => {
       const poemLine = poemLines[poemLineIndex];
-      if (!poemLine) {
-        throw new RangeError(`Highlighted poem line does not exist: ${couplet},${lineInCouplet}`);
+      if (!Number.isInteger(poemLineIndex) || !poemLine) {
+        throw new RangeError(`Highlighted poem line does not exist: ${poemLineIndex}`);
       }
       poemLine.classList.add("is-highlighted");
     });
@@ -146,84 +138,22 @@ export class QuestionRenderer {
   }
 
   renderOrder(container, exercise, onAnswer) {
-    const poemLineCount = document.querySelectorAll(".poem-panel-line").length;
-    if (exercise.lines.length === poemLineCount &&
-        exercise.covered?.length === poemLineCount) {
-      this.renderWholePoemOrder(container, exercise, onAnswer);
-      return;
+    if (!Array.isArray(exercise.lines) || !Array.isArray(exercise.coveredLineIndices) ||
+        exercise.lines.length !== exercise.coveredLineIndices.length) {
+      throw new TypeError(`Invalid poem ordering targets for ${exercise.id}`);
     }
-
-    const lines = shuffleItems(exercise.lines.map((line, index) => ({ line, index })));
-    let submitted = false;
-    container.innerHTML = `
-      <p class="question-prompt">${escapeHtml(exercise.prompt)}</p>
-      <ul class="order-source" aria-label="待排序诗句">
-        ${lines.map(({ line, index }) => this.orderItemMarkup(line, index)).join("")}
-      </ul>
-      <ul class="order-answer" aria-label="已选诗句顺序">
-        ${Array.from({ length: exercise.lines.length }, (_, index) =>
-        `<li class="poem-order-slot" data-slot="${index}"></li>`
-    ).join("")}
-      </ul>
-      <button class="primary-button order-submit" type="button">提交排序</button>
-    `;
-
-    const source = container.querySelector(".order-source");
-    const target = container.querySelector(".order-answer");
-    const slots = [...target.querySelectorAll(".poem-order-slot")];
-    const sourceSlots = new WeakMap();
-
-    const updateLists = () => {
-      container.querySelector(".order-submit").disabled = slots.some(slot => !slot.querySelector(".order-item"));
-    };
-
-    source.addEventListener("click", event => {
-      if (submitted) return;
-      const item = event.target.closest(".order-item");
-      const firstEmptySlot = slots.find(slot => !slot.querySelector(".order-item"));
-      if (!item || !firstEmptySlot) return;
-      const startRect = item.getBoundingClientRect();
-      const sourceSlot = item.parentElement;
-      sourceSlots.set(item, sourceSlot);
-      sourceSlot.classList.add("is-empty");
-      firstEmptySlot.append(item);
-      animateMove(item, startRect);
-      updateLists();
-    });
-    target.addEventListener("click", event => {
-      if (submitted) return;
-      const item = event.target.closest(".order-item");
-      if (!item) return;
-      const startRect = item.getBoundingClientRect();
-      const sourceSlot = sourceSlots.get(item);
-      if (!sourceSlot) return;
-      sourceSlot.classList.remove("is-empty");
-      sourceSlot.append(item);
-      animateMove(item, startRect);
-      updateLists();
-    });
-    container.querySelector(".order-submit").addEventListener("click", event => {
-      const correct = slots.every((slot, index) => Number(slot.querySelector(".order-item")?.dataset.line) === index);
-      submitted = true;
-      [source, target].forEach(list => list.querySelectorAll(".order-item").forEach(item => {
-        item.disabled = true;
-      }));
-      event.currentTarget.disabled = true;
-      this.showAnswerFeedback(container, correct, `正确顺序：${exercise.lines.join("，")}`, onAnswer);
-    });
-    updateLists();
+    this.renderPoemPanelOrder(container, exercise, onAnswer);
   }
 
-  renderWholePoemOrder(container, exercise, onAnswer) {
+  renderPoemPanelOrder(container, exercise, onAnswer) {
     const layout = container.closest(".learning-layout");
     if (!layout) throw new Error("Missing .learning-layout");
     layout.classList.add("is-poem-open");
 
     const poemLines = document.querySelectorAll(".poem-panel-line");
-    const targets = exercise.covered.map(([couplet, lineInCouplet]) => {
-      const lineIndex = (couplet - 1) * 2 + lineInCouplet - 1;
+    const targets = exercise.coveredLineIndices.map(lineIndex => {
       if (!Number.isInteger(lineIndex) || !poemLines[lineIndex]) {
-        throw new RangeError(`Covered poem line does not exist: ${couplet},${lineInCouplet}`);
+        throw new RangeError(`Covered poem line does not exist: ${lineIndex}`);
       }
       const target = document.querySelector(`.poem-covered-blank[data-line-index="${lineIndex}"]`);
       if (!target) throw new Error(`Missing covered poem target for ${exercise.id}`);

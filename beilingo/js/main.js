@@ -30,10 +30,8 @@ function renderHome() {
 }
 
 async function renderPoemSections(poemEntry) {
-  const [poem, curriculum] = await Promise.all([
-    loadPoem(poemEntry),
-    loadExercises(poemEntry)
-  ]);
+  const poem = await loadPoem(poemEntry);
+  const curriculum = await loadExercises(poemEntry, poem.couplets);
   userState = Storage.load(poem, curriculum, poemEntry);
   currentSectionId = "s1";
   document.body.classList.add("is-fixed-view");
@@ -65,6 +63,7 @@ function renderLessons() {
 function renderPoemPanel(poem) {
   const poemPanel = document.querySelector(".poem-panel");
   if (!poemPanel) throw new Error("Missing .poem-panel");
+  let poemLineIndex = 0;
   poemPanel.innerHTML = `
     <button class="text-button poem-home-button" type="button">← 返回选诗</button>
     <button class="poem-panel-close" type="button" aria-label="关闭诗歌面板">×</button>
@@ -73,10 +72,11 @@ function renderPoemPanel(poem) {
       <h2 id="poem-panel-title">${escapeHtml(poem.title)}</h2>
       <p class="poem-panel-author">${poem.author.map(escapeHtml).join(" · ")}</p>
       <ol class="poem-lines">
-        ${poem.couplets.map(([firstLine, secondLine], coupletIndex) => `
+        ${poem.couplets.map(couplet => `
           <li>
-            <span class="poem-panel-line" data-line-index="${coupletIndex * 2}">${escapeHtml(firstLine)}</span>，
-            <span class="poem-panel-line" data-line-index="${coupletIndex * 2 + 1}">${escapeHtml(secondLine)}</span>。
+            ${couplet.map((line, lineIndex) =>
+              `<span class="poem-panel-line" data-line-index="${poemLineIndex++}">${escapeHtml(line)}</span>${lineIndex < couplet.length - 1 ? "，" : "。"}`
+            ).join("")}
           </li>
         `).join("")}
       </ol>
