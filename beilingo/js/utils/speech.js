@@ -1,4 +1,8 @@
 // ../utils/speech.js
+//
+// 浏览器原生朗读（speechSynthesis）。现在只作为 QuestionRenderer.playLine()
+// 的降级方案：优先播放 js/data/audio 下预生成的 mp3，mp3 缺失或播放失败时才调用这里的 speak()。
+// 这样平板 / 手机上受手势栈和 TTS 引擎限制的问题就被绕开了。
 
 let voicesReady = false;
 let zhVoice = null;
@@ -36,15 +40,24 @@ function loadVoices(callback) {
 
   // 轮询兜底：每 300ms 一次，最多 10 次（3 秒）
   let tries = 0;
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    if (callback) callback();
+  };
   const timer = setInterval(() => {
     tries++;
-    if (check() || tries >= 10) {
+    if (check()) {
       clearInterval(timer);
-      if (tries >= 10 && !voicesReady) {
-        // 3 秒后仍无语音，用默认方式兜底
-        voicesReady = true;
-        if (callback) callback();
-      }
+      finish();
+      return;
+    }
+    if (tries >= 10) {
+      clearInterval(timer);
+      // 3 秒后仍无语音，用默认方式兜底
+      voicesReady = true;
+      finish();
     }
   }, 300);
 }
@@ -72,7 +85,8 @@ function doSpeak(text, rate) {
 }
 
 /**
- * 对外接口：必须由用户点击同步触发
+ * 对外接口：必须由用户点击同步触发（作为 mp3 播放失败时的降级）
+ * 若上面暂存了尚未播放的文本（语音还没加载完），直接覆盖，避免重复朗读。
  */
 export function speak(text, { rate = 0.85 } = {}) {
   if (!("speechSynthesis" in window)) {
@@ -81,6 +95,7 @@ export function speak(text, { rate = 0.85 } = {}) {
 
   // 如果语音已就绪，直接读
   if (voicesReady) {
+    pendingText = null;
     doSpeak(text, rate);
     return;
   }
@@ -99,6 +114,7 @@ export function speak(text, { rate = 0.85 } = {}) {
 }
 
 export function stopSpeaking() {
+  pendingText = null;
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }

@@ -64,7 +64,7 @@ export class LessonView {
       this.session.answer(correct);
       Storage.save(this.user);
       this.renderNext();
-    }, this.session.queue.length === 0, this.user);
+    }, this.session.queue.length === 0, this.user, this.user.poemEntry);
   }
 
   showQuitDialog(onAbandon = this.onExit) {

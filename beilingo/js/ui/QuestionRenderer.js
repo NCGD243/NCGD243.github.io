@@ -1,13 +1,70 @@
-import { speak } from "../utils/speech.js";
+import { speak, stopSpeaking } from "../utils/speech.js";
 import { AUTO_PLAY_DELAY_MS, POEM_BLOCK_MOVE_DURATION_MS } from "../config.js";
 import { getCharacterSea } from "../data/characterLibrary.js";
+import { poemAudioUrl } from "../data/poem.js";
 
 const correctAnswerAudio = new Audio(new URL("../data/src/soundeffects/correct.wav", import.meta.url));
 const incorrectAnswerAudio = new Audio(new URL("../data/src/soundeffects/incorrect.wav", import.meta.url));
 
+// 当前正在播放的朗读音频，切换题目时停掉，避免两句叠在一起
+let activeLineAudio = null;
+// 音频地址预热缓存，避免每题都 new URL
+const audioUrlCache = new Map();
+
+/**
+ * 播放一句诗的朗读。
+ * 优先播放预生成 mp3（js/data/audio/{诗名}/{序号}.mp3），
+ * 文件不存在（404）、解码失败或浏览器拒绝播放时静默回退到 speechSynthesis。
+ *
+ * @param {{level?: string, name?: string} | null} poemEntry 当前诗篇
+ * @param {number | undefined} lineIndex 该句在 s1 中的序号（exercise.audioIndex）
+ * @param {string} text 诗句原文，用于降级朗读
+ */
+export async function playLine(poemEntry, lineIndex, text) {
+  stopActiveLineAudio();
+  if (!text) return;
+
+  if (!poemEntry?.name || !Number.isInteger(lineIndex)) {
+    speak(text);
+    return;
+  }
+
+  let audio = null;
+  try {
+    const key = `${poemEntry.name}:${lineIndex}`;
+    let src = audioUrlCache.get(key);
+    if (!src) {
+      src = poemAudioUrl(poemEntry, lineIndex);
+      audioUrlCache.set(key, src);
+    }
+    // 每次新建 Audio 实例：出错时可以干净地丢弃，不影响下次播放
+    audio = new Audio(src);
+    audio.preload = "auto";
+    activeLineAudio = audio;
+    await audio.play();
+  } catch (error) {
+    if (activeLineAudio === audio) activeLineAudio = null;
+    console.warn(`朗读音频不可用，改用浏览器朗读：${poemEntry.name}/${lineIndex}`, error);
+    speak(text);
+  }
+}
+
+function stopActiveLineAudio() {
+  // 停掉上一句的 mp3，并取消仍在排队的 speechSynthesis 降级朗读
+  stopSpeaking();
+  if (!activeLineAudio) return;
+  activeLineAudio.pause();
+  activeLineAudio = null;
+}
+
+function isCoarsePointer() {
+  return window.matchMedia?.("(pointer: coarse)").matches ?? false;
+}
+
 export class QuestionRenderer {
 
-  render(container, exercise, onAnswer, isLast = false, userState = null) {
+  render(container, exercise, onAnswer, isLast = false, userState = null, poemEntry = null) {
+    stopActiveLineAudio();
     this.restorePoemPanel();
     this.highlightPoemLines(exercise.highlightLineIndices);
     this.coverPoemLines(exercise.coveredLineIndices);
@@ -18,7 +75,7 @@ export class QuestionRenderer {
     const stat = userState?.exerciseStats?.[exercise.id];
     switch (exercise.type) {
       case "read":
-        this.renderRead(content, exercise, onAnswer, isLast);
+        this.renderRead(content, exercise, onAnswer, isLast, poemEntry);
         break;
       case "option":
         this.renderOption(content, exercise, onAnswer);
@@ -102,12 +159,15 @@ export class QuestionRenderer {
     poemLines.innerHTML = poemLines.dataset.originalMarkup;
   }
 
-  renderRead(container, exercise, onAnswer, isLast) {
+  renderRead(container, exercise, onAnswer, isLast, poemEntry = null) {
     const characters = Array.from(exercise.line);
     const syllables = exercise.showPinyin ? exercise.pinyin.trim().split(/\s+/) : [];
     if (exercise.showPinyin && characters.length !== syllables.length) {
       throw new Error(`Pinyin count does not match line length for ${exercise.id}`);
     }
+    // s1 的 read 题在加载题库时被指派了 audioIndex（与音频文件名一致）
+    const lineIndex = exercise.audioIndex;
+    const playCurrentLine = () => playLine(poemEntry, lineIndex, exercise.line);
     container.innerHTML = `
       <p class="question-instruction">${escapeHtml(exercise.prompt)}</p>
       <div class="listen-character-grid" aria-label="诗句及拼音">
@@ -121,9 +181,16 @@ export class QuestionRenderer {
       <button class="play-button" type="button">🔊 朗读</button>
       <button class="primary-button answer-button" type="button">${isLast ? "完成跟读" : "下一句"}</button>
     `;
-    container.querySelector(".play-button").addEventListener("click", () => speak(exercise.line));
+    container.querySelector(".play-button").addEventListener("click", playCurrentLine);
     container.querySelector(".answer-button").addEventListener("click", () => onAnswer(true));
-    window.setTimeout(() => speak(exercise.line), AUTO_PLAY_DELAY_MS);
+    // 触摸设备（平板/手机）自动播放经常被浏览器拦截，直接跳过自动朗读
+    if (!isCoarsePointer()) {
+      window.setTimeout(() => {
+        // container 是 .question 元素本身，被替换掉就说明已经换题了
+        if (container.isConnected === false) return;
+        playCurrentLine();
+      }, AUTO_PLAY_DELAY_MS);
+    }
   }
 
   renderOption(container, exercise, onAnswer) {

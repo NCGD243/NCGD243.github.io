@@ -1,0 +1,4 @@
+# 数据流水线（scripts/main.py）依赖
+edge-tts>=6.1.9      # 阶段四：逐句朗读音频合成
+pypinyin>=0.51.0     # 阶段四：题库缺少拼音时按诗句补注音
+requests>=2.31.0     # 阶段一/二：调用 DeepSeek 接口
