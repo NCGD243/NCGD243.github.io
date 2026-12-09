@@ -26,7 +26,7 @@ type 只能取 read / option / order / spell。
 
 - option（选择题）
   covered=[]，highlighted=题目考查的词/句所在的 1 个位置 [[k, line]]。
-  prompt 为 "选词义" / "选诗句" / "选意思"。
+  prompt 为 "选词义" / "选诗句" / "选意思"，请合理选择。
   otherInfo={"content": "...", "options": [四个选项]}。
   pinyinInfo={"show": false}。
   options 长度必须为 4，第一个选项默认是正确答案。
@@ -60,14 +60,15 @@ s1 感知：
 1 课 (s1l1)，shuffle=false，题型 read，共 M 题。按诗句列表顺序，每句一题。
 
 s2 理解：
-首先判断“选词义”要分几课 (n_s2)。规则：若 M <= 10，n_s2 = 1；若 10 < M <= 14，n_s2 = 1；若 M > 14，n_s2 = ceil(M / 10)。
+首先判断“字选词义”要分几课 (n_s2)。规则：若 M <= 14，n_s2 = 1；若 M > 14，则每一课10题，最后一课题量如果小于5，则与倒数第二课合并。
 · s2l1 ~ s2l{n_s2}：shuffle=true，option，"选词义"，content 为“某词”的意思是？。
-· s2l{n_s2 + 1}：shuffle=true，option，共 M 题。按原诗句顺序交替出题：1 题 "选诗句"，1 题 "选意思"，交替进行直到凑满 M 题。
-· 所有 s2 题：covered=[]，highlighted=该题考查的词/句所在的 1 个位置，pinyinInfo.show=false。
+· s2l{n_s2 + 1}：shuffle=true，option，共 M 题 "给意思选诗句"，highlighted=[]。
+· s2l{n_s2 + 2}：shuffle=true，option,共 M 题 "给诗句选意思"。
+· 所有 s2 题：covered=[]，highlighted=该题考查的（词所在）的句子的位置，参照诗联，pinyinInfo.show=false。
 
 s3 字形：
-1 课 (s3l1)，shuffle=true，spell，共 min(10, M) 题。尽量分散在不同联，同一句最多挖 1 个字。
-covered=highlighted=该字所在句的位置；pinyinInfo={"show": true, "pinyin": "仅被挖字的拼音，带声调"}。
+1 课 (s3l1)，shuffle=true，spell，共M题。尽量分散在不同联，**同一句最多挖 1 个字**。如：“床前__月光”，正确答案=“明”。
+covered=highlighted=该字所在句的位置（参照诗联）；pinyinInfo={"show": true, "pinyin": "仅被挖字的拼音，带声调"}。
 
 s4 默写：
 - s4l1：shuffle=true，spell，共 M 题。给上句填下句、给下句填上句。
@@ -90,10 +91,9 @@ s4 默写：
   第 N 题：检查第 N 联坐标与第 N-1 联是否完全相同。如果相同，则改为“全诗抽查”（从诗句列表随机抽 1 句挖空拼写）；如果不相同，正常给第 N-1 联填第 N 联。
   content/answer 文本从诗句提取，covered=目标位置；highlighted=提示位置。禁止 covered 包含提示。
 
-- s4l4：shuffle=false，order，共 5 题。切片递减算法：
-  如果 M >= 5，则：
-  q1 覆盖全诗 (100%)；q2 覆盖前 80% (ceil)；q3 覆盖前 60% (ceil)；q4 覆盖前 40% (ceil)；q5 覆盖前 20% (ceil)。
-  如果 M < 5，则只生成 M-1 题：q1 覆盖全诗 (100%)；q2 覆盖前 M-1 句；...；直到覆盖前 1 句。
+- s4l4：shuffle=false，order，共 5 题。
+  第一题是整首诗排序题。
+  后面按阅读顺序出填空题（比如先挖床前明月光，在挖疑似地上霜……），highlighted=现在要默写的句子的位置（参照诗联），content="",covered开始是全部的诗句，然后不盖住第一句，然后在接着不盖住第二句……最后只剩下最后一句。
 
 现在只输出 JSON 本身。若指令有矛盾，请指明矛盾处并停止生成。
 注意，生成出来的 JSON 文件应当文件完整，语法正确。

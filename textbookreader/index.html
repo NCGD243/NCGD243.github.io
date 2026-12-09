@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课文朗读器</title>
+  <style>
+    :root { font-family: "Microsoft YaHei", sans-serif; color: #202124; }
+    body { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    label { display: grid; gap: 6px; }
+    select, input, button { font: inherit; padding: 8px; }
+    button { cursor: pointer; }
+    #status { margin: 16px 0 8px; color: #555; }
+    #sentence { min-height: 120px; padding: 20px; border: 1px solid #ccc; border-radius: 8px; font-size: 1.35rem; line-height: 1.7; }
+    .actions { display: flex; gap: 10px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>课文朗读器</h1>
+
+  <div class="controls">
+    <label>课本
+      <select id="fileSelect"></select>
+    </label>
+    <label>朗读速度（WPM）
+      <input id="wpm" type="number" min="1" value="120">
+    </label>
+    <label>句间停顿（秒）
+      <input id="pause" type="number" min="0" step="0.1" value="2">
+    </label>
+    <label>长度重复系数
+      <input id="factor" type="number" min="0" step="0.01" value="0.15">
+    </label>
+    <label>最少朗读次数
+      <input id="minCount" type="number" min="1" step="1" value="1">
+    </label>
+  </div>
+
+  <p id="status">正在加载课本列表……</p>
+  <div id="sentence">请选择课本并开始朗读。</div>
+
+  <div class="actions">
+    <button id="startButton">开始 / 继续</button>
+    <button id="nextButton" disabled>朗读下一句</button>
+    <button id="repeatButton" disabled>重复本句</button>
+    <button id="stopButton" disabled>停止朗读</button>
+  </div>
+
+  <script>
+    const DEFAULT_WPM = 120;
+    const DEFAULT_PAUSE_SECONDS = 2;
+    const SENTENCE_READ_LENGTH_FACTOR = 0.15;
+    const MINREADCOUNT = 1;
+
+    const fileSelect = document.getElementById("fileSelect");
+    const wpmInput = document.getElementById("wpm");
+    const pauseInput = document.getElementById("pause");
+    const factorInput = document.getElementById("factor");
+    const minCountInput = document.getElementById("minCount");
+    const statusElement = document.getElementById("status");
+    const sentenceElement = document.getElementById("sentence");
+
+    const startButton = document.getElementById("startButton");
+    const nextButton = document.getElementById("nextButton");
+    const repeatButton = document.getElementById("repeatButton");
+    const stopButton = document.getElementById("stopButton");
+
+    let sentences = [];
+    let currentSentence = 0;
+    let repeatTimer = null;
+
+    wpmInput.value = DEFAULT_WPM;
+    pauseInput.value = DEFAULT_PAUSE_SECONDS;
+    factorInput.value = SENTENCE_READ_LENGTH_FACTOR;
+    minCountInput.value = MINREADCOUNT;
+
+    function splitSentences(text) {
+      const normalized = text.replace(/\s+/gu, " ").trim();
+      return normalized.split(/(?<=[.!?。！？])\s*/u).filter(sentence => sentence.trim());
+    }
+
+    function getProgressKey(fileName) {
+      return `reading_progress:${fileName}`;
+    }
+
+    function saveProgress() {
+      if (!fileSelect.value) return;
+      localStorage.setItem(getProgressKey(fileSelect.value), String(currentSentence));
+      localStorage.setItem("reading_current_file", fileSelect.value);
+    }
+
+    function loadProgress(fileName) {
+      const value = localStorage.getItem(getProgressKey(fileName));
+      const index = Number(value);
+      return Number.isInteger(index) && index >= 0 ? index : 0;
+    }
+
+    function chooseVoice() {
+      const voices = speechSynthesis.getVoices();
+      return voices.find(voice => /zh|chinese|huihui|yaoyao/i.test(`${voice.name} ${voice.lang}`));
+    }
+
+    function speakText(text, callback) {
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voice = chooseVoice();
+      if (voice) utterance.voice = voice;
+      utterance.lang = voice?.lang || "zh-CN";
+      utterance.rate = Math.max(0.1, Number(wpmInput.value) / 120);
+      utterance.volume = 1;
+      utterance.onend = callback || null;
+      utterance.onerror = callback || null;
+      speechSynthesis.speak(utterance);
+    }
+
+    function readCurrentSentence(waitForNext = true) {
+      if (currentSentence >= sentences.length) {
+        saveProgress();
+        statusElement.textContent = "朗读已完成。";
+        nextButton.disabled = true;
+        repeatButton.disabled = true;
+        stopButton.disabled = true;
+        return;
+      }
+
+      const sentence = sentences[currentSentence];
+      sentenceElement.textContent = sentence;
+      statusElement.textContent = `第 ${currentSentence + 1}/${sentences.length} 句`;
+      saveProgress();
+
+      const factor = Number(factorInput.value);
+      const minimum = Number(minCountInput.value);
+      const repeatCount = Math.max(minimum, Math.round(factor * sentence.length));
+      stopButton.disabled = false;
+      repeatButton.disabled = false;
+
+      let completed = 0;
+      const pauseMs = Math.max(0, Number(pauseInput.value) * 1000);
+
+      const repeatNext = () => {
+        completed += 1;
+        if (completed >= repeatCount) {
+          if (waitForNext) {
+            nextButton.disabled = false;
+            statusElement.textContent = `第 ${currentSentence + 1}/${sentences.length} 句（已朗读，按下一句继续）`;
+          }
+          return;
+        }
+        repeatTimer = setTimeout(() => speakText(sentence, repeatNext), pauseMs);
+      };
+
+      speakText(sentence, repeatNext);
+    }
+
+    async function loadFileList() {
+      try {
+        const response = await fetch("index.json");
+        if (!response.ok) throw new Error("无法读取 index.json");
+        const files = await response.json();
+
+        fileSelect.replaceChildren();
+        files.forEach(fileName => {
+          const option = document.createElement("option");
+          option.value = fileName;
+          option.textContent = fileName;
+          fileSelect.append(option);
+        });
+
+        const savedFile = localStorage.getItem("reading_current_file");
+        if (savedFile && files.includes(savedFile)) fileSelect.value = savedFile;
+        statusElement.textContent = "请选择课本并开始朗读。";
+      } catch (error) {
+        statusElement.textContent = `加载失败：${error.message}`;
+      }
+    }
+
+    async function startReading() {
+      stopButton.disabled = false;
+      nextButton.disabled = true;
+      repeatButton.disabled = true;
+
+      try {
+        const response = await fetch(fileSelect.value);
+        if (!response.ok) throw new Error("无法读取 TXT 文件");
+        const text = await response.text();
+        sentences = splitSentences(text);
+        if (!sentences.length) {
+          statusElement.textContent = "该文件没有可朗读的句子。";
+          return;
+        }
+
+        currentSentence = loadProgress(fileSelect.value);
+        if (currentSentence >= sentences.length) currentSentence = 0;
+        localStorage.setItem("reading_current_file", fileSelect.value);
+        readCurrentSentence(true);
+      } catch (error) {
+        statusElement.textContent = `加载失败：${error.message}`;
+      }
+    }
+
+    startButton.addEventListener("click", startReading);
+
+    nextButton.addEventListener("click", () => {
+      if (currentSentence + 1 < sentences.length) {
+        currentSentence += 1;
+        saveProgress();
+        nextButton.disabled = true;
+        readCurrentSentence(true);
+      } else {
+        currentSentence = sentences.length;
+        saveProgress();
+        readCurrentSentence(true);
+      }
+    });
+
+    repeatButton.addEventListener("click", () => {
+      if (sentences[currentSentence]) {
+        speakText(sentences[currentSentence]);
+      }
+    });
+
+    stopButton.addEventListener("click", () => {
+      speechSynthesis.cancel();
+      clearTimeout(repeatTimer);
+      saveProgress();
+      nextButton.disabled = true;
+      stopButton.disabled = true;
+      statusElement.textContent = "朗读已停止，进度已保存。";
+    });
+
+    fileSelect.addEventListener("change", () => {
+      const saved = loadProgress(fileSelect.value);
+      localStorage.setItem("reading_current_file", fileSelect.value);
+      statusElement.textContent = saved > 0
+        ? `该课本已保存进度：第 ${saved + 1} 句。`
+        : "请选择开始或继续朗读。";
+    });
+
+    window.speechSynthesis?.addEventListener?.("voiceschanged", () => {});
+    loadFileList();
+  </script>
+</body>
+</html>

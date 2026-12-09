@@ -110,10 +110,10 @@
               "otherInfo": {
                 "content": "“粟”的意思是？",
                 "options": [
-                  "谷子，泛指粮食作物",
-                  "沙子",
-                  "粟米，一种药材",
-                  "粟特，古代民族"
+                  "谷子，泛指粮食",
+                  "粟米，一种小米",
+                  "栗子，一种坚果",
+                  "稻谷，一种粮食"
                 ]
               },
               "pinyinInfo": {
@@ -134,10 +134,10 @@
               "otherInfo": {
                 "content": "“子”的意思是？",
                 "options": [
-                  "种子，这里指粮食颗粒",
-                  "儿子",
-                  "你",
-                  "古代对人的尊称"
+                  "种子，果实",
+                  "儿子，孩子",
+                  "子孙，后代",
+                  "子时，半夜"
                 ]
               },
               "pinyinInfo": {
@@ -159,9 +159,9 @@
                 "content": "“闲”的意思是？",
                 "options": [
                   "空闲，闲置",
-                  "悠闲",
-                  "闲话",
-                  "闲人"
+                  "悠闲，闲适",
+                  "闲话，闲谈",
+                  "闲人，无关者"
                 ]
               },
               "pinyinInfo": {
@@ -183,9 +183,9 @@
                 "content": "“犹”的意思是？",
                 "options": [
                   "仍然，还",
-                  "犹豫",
-                  "如同",
-                  "尚且"
+                  "犹豫，迟疑",
+                  "犹如，好像",
+                  "尚且，还"
                 ]
               },
               "pinyinInfo": {
@@ -203,20 +203,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  1
-                ]
-              ],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“春种一粒粟”的下一句是？",
+                "content": "“春天种下一粒谷子”对应的诗句是？",
                 "options": [
+                  "春种一粒粟",
                   "秋收万颗子",
                   "四海无闲田",
-                  "农夫犹饿死",
-                  "春种万颗子"
+                  "农夫犹饿死"
                 ]
               },
               "pinyinInfo": {
@@ -225,6 +220,94 @@
             },
             {
               "id": "s2l2q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "“秋天收获万颗粮食”对应的诗句是？",
+                "options": [
+                  "秋收万颗子",
+                  "春种一粒粟",
+                  "四海无闲田",
+                  "农夫犹饿死"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "“天下没有一块荒废的田地”对应的诗句是？",
+                "options": [
+                  "四海无闲田",
+                  "春种一粒粟",
+                  "秋收万颗子",
+                  "农夫犹饿死"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "“农民仍然被饿死”对应的诗句是？",
+                "options": [
+                  "农夫犹饿死",
+                  "春种一粒粟",
+                  "秋收万颗子",
+                  "四海无闲田"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "理解",
+          "id": "s2l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l3q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“春种一粒粟”的意思是？",
+                "options": [
+                  "春天种下一粒谷子",
+                  "春天收获一粒谷子",
+                  "春天种下一粒种子",
+                  "春天播下一粒米"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q2",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -237,10 +320,10 @@
               "otherInfo": {
                 "content": "“秋收万颗子”的意思是？",
                 "options": [
-                  "秋天收获很多粮食",
-                  "秋天收集一万颗种子",
-                  "秋天收了一万颗果子",
-                  "秋天种下万颗种子"
+                  "秋天收获万颗粮食",
+                  "秋天种下万颗种子",
+                  "秋天收下万颗果子",
+                  "秋天捡到万颗谷粒"
                 ]
               },
               "pinyinInfo": {
@@ -248,7 +331,7 @@
               }
             },
             {
-              "id": "s2l2q3",
+              "id": "s2l3q3",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -257,14 +340,14 @@
                   1
                 ]
               ],
-              "prompt": "选诗句",
+              "prompt": "选意思",
               "otherInfo": {
-                "content": "“四海无闲田”的下一句是？",
+                "content": "“四海无闲田”的意思是？",
                 "options": [
-                  "农夫犹饿死",
-                  "春种一粒粟",
-                  "秋收万颗子",
-                  "四海有闲田"
+                  "天下没有一块荒废的田地",
+                  "四海之内没有空闲的田地",
+                  "天下没有一块闲置的田地",
+                  "四海之外没有荒芜的田地"
                 ]
               },
               "pinyinInfo": {
@@ -272,7 +355,7 @@
               }
             },
             {
-              "id": "s2l2q4",
+              "id": "s2l3q4",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -285,10 +368,10 @@
               "otherInfo": {
                 "content": "“农夫犹饿死”的意思是？",
                 "options": [
-                  "农民仍然饿死",
-                  "农民犹豫饿死",
-                  "农民犹如饿死",
-                  "农民已经饿死"
+                  "农民仍然被饿死",
+                  "农民犹豫会饿死",
+                  "农民犹如被饿死",
+                  "农民尚且被饿死"
                 ]
               },
               "pinyinInfo": {
@@ -324,8 +407,8 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "春种一______粟",
-                "answer": "春种一粒粟"
+                "content": "春种一__粟",
+                "answer": "粒"
               },
               "pinyinInfo": {
                 "show": true,
@@ -349,8 +432,8 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "秋收万______子",
-                "answer": "秋收万颗子"
+                "content": "秋收万__子",
+                "answer": "颗"
               },
               "pinyinInfo": {
                 "show": true,
@@ -374,8 +457,8 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "四海无______田",
-                "answer": "四海无闲田"
+                "content": "四海无__田",
+                "answer": "闲"
               },
               "pinyinInfo": {
                 "show": true,
@@ -399,12 +482,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "农夫______饿死",
-                "answer": "农夫犹饿死"
+                "content": "农夫犹饿__",
+                "answer": "死"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "yóu"
+                "pinyin": "sǐ"
               }
             }
           ]
@@ -728,7 +811,7 @@
             },
             {
               "id": "s4l4q2",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
                   1,
@@ -741,16 +824,22 @@
                 [
                   2,
                   1
+                ],
+                [
+                  2,
+                  2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "春种一粒粟",
-                  "秋收万颗子",
-                  "四海无闲田"
+              "highlighted": [
+                [
+                  1,
+                  1
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "春种一粒粟"
               },
               "pinyinInfo": {
                 "show": false
@@ -758,24 +847,31 @@
             },
             {
               "id": "s4l4q3",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
                   1,
+                  2
+                ],
+                [
+                  2,
                   1
                 ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
                 [
                   1,
                   2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
+              "prompt": "填写句子",
               "otherInfo": {
-                "lines": [
-                  "春种一粒粟",
-                  "秋收万颗子"
-                ]
+                "content": "",
+                "answer": "秋收万颗子"
               },
               "pinyinInfo": {
                 "show": false
@@ -783,19 +879,27 @@
             },
             {
               "id": "s4l4q4",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
                   1
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
+              "prompt": "填写句子",
               "otherInfo": {
-                "lines": [
-                  "春种一粒粟"
-                ]
+                "content": "",
+                "answer": "四海无闲田"
               },
               "pinyinInfo": {
                 "show": false
@@ -803,19 +907,23 @@
             },
             {
               "id": "s4l4q5",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
-                  1
+                  2,
+                  2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "春种一粒粟"
+              "highlighted": [
+                [
+                  2,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "农夫犹饿死"
               },
               "pinyinInfo": {
                 "show": false
