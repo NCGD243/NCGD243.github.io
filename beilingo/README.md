@@ -77,11 +77,20 @@ python scripts/main.py
 
 调用点：
 
-- **「🔊 朗读」按钮** → `playLine(...)`。
-- **自动朗读**（`AUTO_PLAY_DELAY_MS` 后）→ 同样走 `playLine(...)`。
-  用 `matchMedia("(pointer: coarse)")` 判断，触摸设备（平板/手机）直接跳过自动朗读，
-  避免被浏览器的自动播放策略拦截；桌面端正常自动播放。
+- **「🔊 朗读」按钮** → `playLine(..., { auto: false })`。
+- **自动朗读**（`AUTO_PLAY_DELAY_MS` 后）→ `playLine(..., { auto: true })`。
+  **桌面和平板走同一条路径**，不按设备类型区别对待：进入课程前用户已经点过
+  「选诗 → 选阶段 → 选课」，页面手势已存在，自动播放通常成立。
   换题时若旧题的定时器还没触发，会通过 `container.isConnected` 跳过，不会朗读旧句。
+
+自动播放被浏览器策略拦截时（`NotAllowedError`）：
+
+- **不降级成 `speechSynthesis`**——它同样会被策略拦，还会和 mp3 抢播放；
+- 该句挂起到 `pendingAutoPlay`，等页面上任意一次 `pointerdown / touchend / click / keydown`
+  再补播；换题会清掉挂起项，不会补播旧句；
+- 全程不 `throw`、不弹窗。
+
+只有**文件真的有问题**（404、解码失败）才降级到 `speak()`，并在控制台留一条 `console.warn`。
 
 序号来源：`js/data/exercises.js` 在加载题库时，按 s1 中 read 题的出现顺序给 exercise
 附加内存字段 `audioIndex`（0 开始），**不修改 exercise.json**。诗名来自 `userState.poemEntry`，

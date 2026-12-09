@@ -10,6 +10,27 @@ const incorrectAnswerAudio = new Audio(new URL("../data/src/soundeffects/incorre
 let activeLineAudio = null;
 // 音频地址预热缓存，避免每题都 new URL
 const audioUrlCache = new Map();
+// 被自动播放策略拦住、等待下一次用户手势补播的句子
+let pendingAutoPlay = null;
+
+function noteUserGesture() {
+  const queued = pendingAutoPlay;
+  if (!queued) return;
+  pendingAutoPlay = null;
+  queued();
+}
+
+if (typeof document !== "undefined") {
+  ["pointerdown", "touchend", "click", "keydown"].forEach(type => {
+    document.addEventListener(type, noteUserGesture, { capture: true, passive: true });
+  });
+}
+
+/** 是否为浏览器自动播放策略拦截（不是文件坏了）。 */
+function isAutoplayBlocked(error) {
+  // Chrome / Safari 拦截未获得手势的自动播放时抛 NotAllowedError
+  return error?.name === "NotAllowedError";
+}
 
 /**
  * 播放一句诗的朗读。
@@ -19,8 +40,10 @@ const audioUrlCache = new Map();
  * @param {{level?: string, name?: string} | null} poemEntry 当前诗篇
  * @param {number | undefined} lineIndex 该句在 s1 中的序号（exercise.audioIndex）
  * @param {string} text 诗句原文，用于降级朗读
+ * @param {{auto?: boolean}} options auto=true 表示由自动朗读触发，被策略拦截时可以挂起补播
  */
-export async function playLine(poemEntry, lineIndex, text) {
+export async function playLine(poemEntry, lineIndex, text, options = {}) {
+  const { auto = false } = options;
   stopActiveLineAudio();
   if (!text) return;
 
@@ -42,8 +65,17 @@ export async function playLine(poemEntry, lineIndex, text) {
     audio.preload = "auto";
     activeLineAudio = audio;
     await audio.play();
+    pendingAutoPlay = null;
   } catch (error) {
     if (activeLineAudio === audio) activeLineAudio = null;
+
+    // 自动朗读被浏览器策略拦截：这次没出声不是文件问题，等下一次用户手势再补播，
+    // 不要降级成 speechSynthesis（它同样会被策略拦，还会和 mp3 抢播放）。
+    if (auto && isAutoplayBlocked(error)) {
+      pendingAutoPlay = () => playLine(poemEntry, lineIndex, text, { auto: false });
+      return;
+    }
+
     console.warn(`朗读音频不可用，改用浏览器朗读：${poemEntry.name}/${lineIndex}`, error);
     speak(text);
   }
@@ -52,13 +84,10 @@ export async function playLine(poemEntry, lineIndex, text) {
 function stopActiveLineAudio() {
   // 停掉上一句的 mp3，并取消仍在排队的 speechSynthesis 降级朗读
   stopSpeaking();
+  pendingAutoPlay = null;
   if (!activeLineAudio) return;
   activeLineAudio.pause();
   activeLineAudio = null;
-}
-
-function isCoarsePointer() {
-  return window.matchMedia?.("(pointer: coarse)").matches ?? false;
 }
 
 export class QuestionRenderer {
@@ -167,7 +196,7 @@ export class QuestionRenderer {
     }
     // s1 的 read 题在加载题库时被指派了 audioIndex（与音频文件名一致）
     const lineIndex = exercise.audioIndex;
-    const playCurrentLine = () => playLine(poemEntry, lineIndex, exercise.line);
+    const playCurrentLine = options => playLine(poemEntry, lineIndex, exercise.line, options);
     container.innerHTML = `
       <p class="question-instruction">${escapeHtml(exercise.prompt)}</p>
       <div class="listen-character-grid" aria-label="诗句及拼音">
@@ -181,16 +210,16 @@ export class QuestionRenderer {
       <button class="play-button" type="button">🔊 朗读</button>
       <button class="primary-button answer-button" type="button">${isLast ? "完成跟读" : "下一句"}</button>
     `;
-    container.querySelector(".play-button").addEventListener("click", playCurrentLine);
+    // 显式传 auto:false —— 直接把 playCurrentLine 当监听器会把事件对象当成 options
+    container.querySelector(".play-button").addEventListener("click", () => playCurrentLine({ auto: false }));
     container.querySelector(".answer-button").addEventListener("click", () => onAnswer(true));
-    // 触摸设备（平板/手机）自动播放经常被浏览器拦截，直接跳过自动朗读
-    if (!isCoarsePointer()) {
-      window.setTimeout(() => {
-        // container 是 .question 元素本身，被替换掉就说明已经换题了
-        if (container.isConnected === false) return;
-        playCurrentLine();
-      }, AUTO_PLAY_DELAY_MS);
-    }
+    // 桌面和平板都自动朗读：进入课程前用户已经点过选诗/选课，页面手势已存在。
+    // 万一仍被自动播放策略拦住，playLine 会挂起，等下一次点击再补播，不报错。
+    window.setTimeout(() => {
+      // container 是 .question 元素本身，被替换掉就说明已经换题了
+      if (container.isConnected === false) return;
+      playCurrentLine({ auto: true });
+    }, AUTO_PLAY_DELAY_MS);
   }
 
   renderOption(container, exercise, onAnswer) {
