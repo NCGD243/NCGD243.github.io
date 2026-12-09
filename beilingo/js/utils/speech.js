@@ -1,114 +1,101 @@
 // ../utils/speech.js
 
-let cachedVoice = null;
-let voiceLoadingPromise = null;
-let trustedSessionEstablished = false;
+let voicesReady = false;
+let zhVoice = null;
+let pendingText = null;   // 暂存点击时想读的内容
+let pendingRate = 0.85;
 
-/* ---------- Logic 1: silent pre-activation on first user gesture ---------- */
-function establishTrustedSession() {
-  if (trustedSessionEstablished || !("speechSynthesis" in window)) return;
-  try {
-    const dummy = new SpeechSynthesisUtterance(" ");
-    dummy.volume = 0;
-    dummy.rate = 10;
-    window.speechSynthesis.speak(dummy);
-    trustedSessionEstablished = true;
-  } catch (e) {
-    // ignore
-  }
-}
-
-if (typeof document !== "undefined") {
-  document.addEventListener("touchstart", establishTrustedSession, { once: true, capture: true });
-  document.addEventListener("click", establishTrustedSession, { once: true, capture: true });
-  document.addEventListener("keydown", establishTrustedSession, { once: true, capture: true });
-}
-
-/* ---------- Logic 2: load voices with event + polling fallback ---------- */
-function loadVoices() {
-  if (voiceLoadingPromise) return voiceLoadingPromise;
-  if (!("speechSynthesis" in window)) return Promise.resolve(null);
+/**
+ * 加载语音列表，带轮询兜底（移动端 getVoices() 初始常为空）
+ */
+function loadVoices(callback) {
+  if (!("speechSynthesis" in window)) return;
 
   const synth = window.speechSynthesis;
 
-  voiceLoadingPromise = new Promise(resolve => {
-    const tryGet = () => {
-      const voices = synth.getVoices();
-      if (voices.length === 0) return false;
-      cachedVoice =
+  const check = () => {
+    const voices = synth.getVoices();
+    if (voices.length > 0) {
+      zhVoice =
           voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh-cn")) ||
           voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh")) ||
           null;
+      voicesReady = true;
+      if (callback) callback();
       return true;
-    };
-
-    if (tryGet()) {
-      resolve(cachedVoice);
-      return;
     }
+    return false;
+  };
 
-    const onChange = () => {
-      if (tryGet()) {
-        synth.removeEventListener("voiceschanged", onChange);
-        resolve(cachedVoice);
+  if (check()) return;
+
+  // 监听 voiceschanged
+  synth.onvoiceschanged = () => {
+    if (check()) synth.onvoiceschanged = null;
+  };
+
+  // 轮询兜底：每 300ms 一次，最多 10 次（3 秒）
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries++;
+    if (check() || tries >= 10) {
+      clearInterval(timer);
+      if (tries >= 10 && !voicesReady) {
+        // 3 秒后仍无语音，用默认方式兜底
+        voicesReady = true;
+        if (callback) callback();
       }
-    };
-    synth.addEventListener("voiceschanged", onChange);
-
-    let tries = 0;
-    const timer = window.setInterval(() => {
-      tries++;
-      if (tryGet() || tries >= 8) {
-        window.clearInterval(timer);
-        synth.removeEventListener("voiceschanged", onChange);
-        resolve(cachedVoice);
-      }
-    }, 500);
-  });
-
-  return voiceLoadingPromise;
+    }
+  }, 300);
 }
 
-/* ---------- Logic 3 + 4: safe speak with lang fallback ---------- */
-function doActualSpeak(text, rate) {
+/**
+ * 实际执行朗读
+ */
+function doSpeak(text, rate) {
   const synth = window.speechSynthesis;
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "zh-CN";       // Android fallback
-  utterance.rate = rate;
-  if (cachedVoice) {
-    utterance.voice = cachedVoice; // may be ignored on Android Chrome
+
+  // 只在确实有朗读时才 cancel，避免 iOS 上 cancel+speak 连用被吞
+  if (synth.speaking || synth.pending) {
+    synth.cancel();
   }
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "zh-CN";
+  utterance.rate = rate;
+  if (zhVoice) {
+    utterance.voice = zhVoice;
+  }
+
   if (synth.paused) synth.resume();
   synth.speak(utterance);
 }
 
-function safeSpeak(text, rate) {
-  const synth = window.speechSynthesis;
-
-  const start = () => {
-    if (synth.speaking || synth.pending) {
-      synth.cancel();
-      // move speak out of cancel's synchronous stack
-      window.setTimeout(() => doActualSpeak(text, rate), 0);
-    } else {
-      doActualSpeak(text, rate);
-    }
-  };
-
-  if (synth.getVoices().length === 0) {
-    loadVoices().then(start);
-  } else {
-    start();
-  }
-}
-
-/* ---------- Public API ---------- */
+/**
+ * 对外接口：必须由用户点击同步触发
+ */
 export function speak(text, { rate = 0.85 } = {}) {
   if (!("speechSynthesis" in window)) {
-    window.alert("当前浏览器不支持语音朗读。");
     return;
   }
-  safeSpeak(text, rate);
+
+  // 如果语音已就绪，直接读
+  if (voicesReady) {
+    doSpeak(text, rate);
+    return;
+  }
+
+  // 语音未就绪：暂存文本，等加载完成后立即读
+  pendingText = text;
+  pendingRate = rate;
+  loadVoices(() => {
+    if (pendingText) {
+      const t = pendingText;
+      const r = pendingRate;
+      pendingText = null;
+      doSpeak(t, r);
+    }
+  });
 }
 
 export function stopSpeaking() {
