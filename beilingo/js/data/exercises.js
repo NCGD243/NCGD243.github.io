@@ -105,7 +105,7 @@ export async function loadExercises(poemEntry, couplets) {
   );
 
   // s1 的 read 题按出现顺序编号，与 scripts/main.py 阶段四生成的
-  // js/data/audio/{诗名}/{序号}.mp3 一一对应。只在内存里附加，不改 exercise.json。
+  // js/data/src/audio/{诗名}/{序号}.mp3 一一对应。只在内存里附加，不改 exercise.json。
   let audioIndex = 0;
   for (const exercise of sectionExercises.s1 ?? []) {
     if (exercise.type === "read") exercise.audioIndex = audioIndex++;

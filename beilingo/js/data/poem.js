@@ -17,7 +17,7 @@ export function poemDataUrl({ level, name }, fileName) {
 }
 
 /**
- * 预生成朗读音频的地址：js/data/audio/{诗名}/{行序号}.mp3
+ * 预生成朗读音频的地址：js/data/src/audio/{诗名}/{行序号}.mp3
  * 行序号与 exercise.json 中 s1 的 read 题顺序一致，从 0 开始。
  * 由 scripts/main.py 阶段四生成（朗读文本为该句拼音，避免多音字读错）。
  */
@@ -26,7 +26,7 @@ export function poemAudioUrl(poemEntry, lineIndex) {
     throw new TypeError("Poem name is required to resolve audio url");
   }
   return new URL(
-    `audio/${encodeURIComponent(poemEntry.name)}/${lineIndex}.mp3`,
+    `src/audio/${encodeURIComponent(poemEntry.name)}/${lineIndex}.mp3`,
     import.meta.url
   ).href;
 }

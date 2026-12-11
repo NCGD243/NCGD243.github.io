@@ -19,7 +19,7 @@
 ### 目录结构
 
 ```
-js/data/audio/
+js/data/src/audio/
 └── 咏鹅/
     ├── 0.mp3     # s1 第 1 个 read 题（"鹅"）
     ├── 1.mp3     # s1 第 2 个 read 题（"鹅"）
@@ -56,10 +56,9 @@ python scripts/main.py
 | `python scripts/main.py` | 完整流水线：poem.json → exercise.json → poems.json → 朗读音频 |
 | `python scripts/main.py --skip-audio` | 跳过阶段四，只更新数据 |
 | `python scripts/main.py --audio-only` | 只生成音频，不调用 AI 接口、不需要 API Key |
-| `python scripts/main.py --audio-only --force-audio` | 已存在的 mp3 也全部重做（改过拼音后用这个） |
 
 - 音色 `zh-CN-XiaoxiaoNeural`，语速 `+0%`，输出**单句**音频。
-- 已存在的 mp3（且非 0 字节）跳过，可随时中断、反复运行；单句失败重试 3 次，
+- 每次运行都会重新生成并覆盖已有 mp3；单句失败重试 3 次，
   失败的诗名会汇总在最后的日志里，重跑一次即可补上。
 - 音频阶段只在真正执行时才 `import edge_tts`，没装依赖会记一条警告并跳过，
   不影响前面三个阶段。
@@ -70,7 +69,7 @@ python scripts/main.py
 
 朗读入口统一是 `QuestionRenderer.playLine(poemEntry, lineIndex, text)`（`js/ui/QuestionRenderer.js`）：
 
-1. 先 `new Audio(js/data/audio/{诗名}/{序号}.mp3)` 并 `play()`；
+1. 先 `new Audio(js/data/src/audio/{诗名}/{序号}.mp3)` 并 `play()`；
 2. `play()` 返回的 Promise 被 reject（文件缺失 404、解码失败、浏览器拒绝播放）时，
    `console.warn` 一条日志并调用 `speak(text)` 用 `speechSynthesis` 朗读；
 3. 不弹窗、不 throw，答题流程照常进行。
@@ -98,4 +97,3 @@ python scripts/main.py
 
 播放前会停掉上一句的音频并 `cancel()` 排队中的 `speechSynthesis`，连续点「朗读」不会叠音。
 `js/utils/speech.js` 的 `speak` / `stopSpeaking` 保持原有导出，仅作为降级方案。
-

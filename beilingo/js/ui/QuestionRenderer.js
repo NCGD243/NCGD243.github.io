@@ -34,11 +34,11 @@ function isAutoplayBlocked(error) {
 
 /**
  * 播放一句诗的朗读。
- * 优先播放预生成 mp3（js/data/audio/{诗名}/{序号}.mp3），
+ * 优先播放预生成 mp3（js/data/src/audio/{诗名}/{序号}.mp3），
  * 文件不存在（404）、解码失败或浏览器拒绝播放时静默回退到 speechSynthesis。
  *
  * @param {{level?: string, name?: string} | null} poemEntry 当前诗篇
- * @param {number | undefined} lineIndex 该句在 s1 中的序号（exercise.audioIndex）
+ * @param {number | undefined} lineIndex 该句在 s1 中的序号（exercise.json.audioIndex）
  * @param {string} text 诗句原文，用于降级朗读
  * @param {{auto?: boolean}} options auto=true 表示由自动朗读触发，被策略拦截时可以挂起补播
  */
@@ -97,7 +97,7 @@ export class QuestionRenderer {
     this.restorePoemPanel();
     this.highlightPoemLines(exercise.highlightLineIndices);
     this.coverPoemLines(exercise.coveredLineIndices);
-    console.log("Rendering exercise:", exercise.id, "Type:", exercise.type, "Covered:", exercise.covered, "Highlighted:", exercise.highlight);
+    console.log("Rendering exercise.json:", exercise.id, "Type:", exercise.type, "Covered:", exercise.covered, "Highlighted:", exercise.highlight);
     const content = document.createElement("section");
     content.className = "question";
     container.replaceChildren(content);

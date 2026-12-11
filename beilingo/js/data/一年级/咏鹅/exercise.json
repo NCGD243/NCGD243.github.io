@@ -20,11 +20,11 @@
               ],
               "prompt": "朗读",
               "otherInfo": {
-                "line": "鹅"
+                "line": "鹅鹅鹅"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "é"
+                "pinyin": "é é é"
               }
             },
             {
@@ -39,44 +39,6 @@
               ],
               "prompt": "朗读",
               "otherInfo": {
-                "line": "鹅"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "é"
-              }
-            },
-            {
-              "id": "s1l1q3",
-              "type": "read",
-              "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  3
-                ]
-              ],
-              "prompt": "朗读",
-              "otherInfo": {
-                "line": "鹅"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "é"
-              }
-            },
-            {
-              "id": "s1l1q4",
-              "type": "read",
-              "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  4
-                ]
-              ],
-              "prompt": "朗读",
-              "otherInfo": {
                 "line": "曲项向天歌"
               },
               "pinyinInfo": {
@@ -85,7 +47,7 @@
               }
             },
             {
-              "id": "s1l1q5",
+              "id": "s1l1q3",
               "type": "read",
               "covered": [],
               "highlighted": [
@@ -104,7 +66,7 @@
               }
             },
             {
-              "id": "s1l1q6",
+              "id": "s1l1q4",
               "type": "read",
               "covered": [],
               "highlighted": [
@@ -130,7 +92,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "字词理解",
+          "name": "选词义",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -141,7 +103,7 @@
               "highlighted": [
                 [
                   1,
-                  4
+                  2
                 ]
               ],
               "prompt": "选词义",
@@ -149,9 +111,9 @@
                 "content": "“曲项”的意思是？",
                 "options": [
                   "弯着脖子",
-                  "伸直脖子",
-                  "转动脖子",
-                  "缩着脖子"
+                  "弯曲的项圈",
+                  "歌唱的曲调",
+                  "曲折的小路"
                 ]
               },
               "pinyinInfo": {
@@ -164,18 +126,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  4
+                  2,
+                  1
                 ]
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“向天歌”的意思是？",
+                "content": "“浮”的意思是？",
                 "options": [
-                  "对着天空唱歌",
-                  "向着天空飞翔",
-                  "对着天空鸣叫",
-                  "朝着天空张望"
+                  "漂浮在水面上",
+                  "沉入水底",
+                  "在水面飞翔",
+                  "被水冲走"
                 ]
               },
               "pinyinInfo": {
@@ -189,17 +151,17 @@
               "highlighted": [
                 [
                   2,
-                  1
+                  2
                 ]
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“浮”的意思是？",
+                "content": "“拨”的意思是？",
                 "options": [
-                  "漂浮",
-                  "沉入",
-                  "游动",
-                  "拍打"
+                  "划动、拨开",
+                  "拨弄琴弦",
+                  "拨打电话",
+                  "挑拨离间"
                 ]
               },
               "pinyinInfo": {
@@ -218,60 +180,12 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“拨”的意思是？",
-                "options": [
-                  "划动",
-                  "拨开",
-                  "拍打",
-                  "推动"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q5",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
                 "content": "“清波”的意思是？",
                 "options": [
                   "清澈的水波",
-                  "清凉的水波",
-                  "清静的水波",
-                  "清亮的水波"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q6",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“绿水”的意思是？",
-                "options": [
-                  "绿色的水",
-                  "清澈的水",
-                  "碧绿的水",
-                  "青绿的水"
+                  "清凉的波浪",
+                  "清风吹起的波纹",
+                  "清晨的水面"
                 ]
               },
               "pinyinInfo": {
@@ -292,9 +206,9 @@
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“鹅，鹅，鹅”对应的诗句是？",
+                "content": "哪句诗写鹅的叫声？",
                 "options": [
-                  "鹅",
+                  "鹅鹅鹅",
                   "曲项向天歌",
                   "白毛浮绿水",
                   "红掌拨清波"
@@ -311,10 +225,10 @@
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“鹅，鹅，鹅”对应的诗句是？",
+                "content": "哪句诗写鹅弯着脖子朝天鸣叫？",
                 "options": [
-                  "鹅",
                   "曲项向天歌",
+                  "鹅鹅鹅",
                   "白毛浮绿水",
                   "红掌拨清波"
                 ]
@@ -330,11 +244,11 @@
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“鹅，鹅，鹅”对应的诗句是？",
+                "content": "哪句诗写鹅的白毛浮在绿水上？",
                 "options": [
-                  "鹅",
-                  "曲项向天歌",
                   "白毛浮绿水",
+                  "鹅鹅鹅",
+                  "曲项向天歌",
                   "红掌拨清波"
                 ]
               },
@@ -349,48 +263,10 @@
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“弯着脖子对着天空唱歌”对应的诗句是？",
-                "options": [
-                  "曲项向天歌",
-                  "鹅",
-                  "白毛浮绿水",
-                  "红掌拨清波"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q5",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“白色的羽毛漂浮在绿色的水面上”对应的诗句是？",
-                "options": [
-                  "白毛浮绿水",
-                  "鹅",
-                  "曲项向天歌",
-                  "红掌拨清波"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q6",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“红色的脚掌划动着清澈的水波”对应的诗句是？",
+                "content": "哪句诗写鹅的红掌划动清波？",
                 "options": [
                   "红掌拨清波",
-                  "鹅",
+                  "鹅鹅鹅",
                   "曲项向天歌",
                   "白毛浮绿水"
                 ]
@@ -418,12 +294,12 @@
               ],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“鹅”的意思是？",
+                "content": "“鹅鹅鹅”的意思是？",
                 "options": [
-                  "鹅，鹅，鹅",
-                  "弯着脖子唱歌",
-                  "白毛浮在绿水",
-                  "红掌拨动清波"
+                  "鹅在叫，发出鹅鹅鹅的声音",
+                  "三只鹅站在一起",
+                  "鹅的脖子很长",
+                  "鹅在水中游动"
                 ]
               },
               "pinyinInfo": {
@@ -442,12 +318,12 @@
               ],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“鹅”的意思是？",
+                "content": "“曲项向天歌”的意思是？",
                 "options": [
-                  "鹅，鹅，鹅",
-                  "弯着脖子唱歌",
-                  "白毛浮在绿水",
-                  "红掌拨动清波"
+                  "弯着脖子朝天鸣叫",
+                  "弯着脖子向天唱歌",
+                  "伸着脖子对着天空",
+                  "低着头向天歌唱"
                 ]
               },
               "pinyinInfo": {
@@ -460,54 +336,6 @@
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  3
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“鹅”的意思是？",
-                "options": [
-                  "鹅，鹅，鹅",
-                  "弯着脖子唱歌",
-                  "白毛浮在绿水",
-                  "红掌拨动清波"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  4
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“曲项向天歌”的意思是？",
-                "options": [
-                  "弯着脖子对着天空唱歌",
-                  "鹅，鹅，鹅",
-                  "白毛浮在绿水",
-                  "红掌拨动清波"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q5",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
                   2,
                   1
                 ]
@@ -516,10 +344,10 @@
               "otherInfo": {
                 "content": "“白毛浮绿水”的意思是？",
                 "options": [
-                  "白色的羽毛漂浮在绿色的水面上",
-                  "鹅，鹅，鹅",
-                  "弯着脖子唱歌",
-                  "红掌拨动清波"
+                  "白色的羽毛漂浮在碧绿的水面上",
+                  "白色的毛浮在绿色的水草上",
+                  "白色的羽毛沉在绿水下面",
+                  "白色的毛在绿水中游动"
                 ]
               },
               "pinyinInfo": {
@@ -527,7 +355,7 @@
               }
             },
             {
-              "id": "s2l3q6",
+              "id": "s2l3q4",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -541,9 +369,9 @@
                 "content": "“红掌拨清波”的意思是？",
                 "options": [
                   "红色的脚掌划动着清澈的水波",
-                  "鹅，鹅，鹅",
-                  "弯着脖子唱歌",
-                  "白毛浮在绿水"
+                  "红色的手掌拨开清波",
+                  "红色的脚掌踩在清波上",
+                  "红色的脚掌在清波中静止"
                 ]
               },
               "pinyinInfo": {
@@ -558,7 +386,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形拼写",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -579,8 +407,8 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "__",
-                "answer": "鹅"
+                "content": "__鹅鹅",
+                "answer": "鹅鹅鹅"
               },
               "pinyinInfo": {
                 "show": true,
@@ -604,58 +432,8 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "__",
-                "answer": "鹅"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "é"
-              }
-            },
-            {
-              "id": "s3l1q3",
-              "type": "spell",
-              "covered": [
-                [
-                  1,
-                  3
-                ]
-              ],
-              "highlighted": [
-                [
-                  1,
-                  3
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "__",
-                "answer": "鹅"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "é"
-              }
-            },
-            {
-              "id": "s3l1q4",
-              "type": "spell",
-              "covered": [
-                [
-                  1,
-                  4
-                ]
-              ],
-              "highlighted": [
-                [
-                  1,
-                  4
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
                 "content": "曲项向天__",
-                "answer": "歌"
+                "answer": "曲项向天歌"
               },
               "pinyinInfo": {
                 "show": true,
@@ -663,7 +441,7 @@
               }
             },
             {
-              "id": "s3l1q5",
+              "id": "s3l1q3",
               "type": "spell",
               "covered": [
                 [
@@ -680,7 +458,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "白毛浮__水",
-                "answer": "绿"
+                "answer": "白毛浮绿水"
               },
               "pinyinInfo": {
                 "show": true,
@@ -688,7 +466,7 @@
               }
             },
             {
-              "id": "s3l1q6",
+              "id": "s3l1q4",
               "type": "spell",
               "covered": [
                 [
@@ -705,7 +483,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "红掌拨清__",
-                "answer": "波"
+                "answer": "红掌拨清波"
               },
               "pinyinInfo": {
                 "show": true,
@@ -720,7 +498,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "上下句默写",
+          "name": "上下句填空",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -736,17 +514,17 @@
               "highlighted": [
                 [
                   1,
-                  2
+                  1
                 ],
                 [
                   1,
-                  1
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，鹅",
-                "answer": "鹅"
+                "content": "______，曲项向天歌",
+                "answer": "鹅鹅鹅"
               },
               "pinyinInfo": {
                 "show": false
@@ -773,8 +551,8 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "鹅，______",
-                "answer": "鹅"
+                "content": "鹅鹅鹅，______",
+                "answer": "曲项向天歌"
               },
               "pinyinInfo": {
                 "show": false
@@ -785,62 +563,6 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
-                  3
-                ]
-              ],
-              "highlighted": [
-                [
-                  1,
-                  2
-                ],
-                [
-                  1,
-                  3
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "鹅，______",
-                "answer": "鹅"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l1q4",
-              "type": "spell",
-              "covered": [
-                [
-                  1,
-                  4
-                ]
-              ],
-              "highlighted": [
-                [
-                  1,
-                  3
-                ],
-                [
-                  1,
-                  4
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "鹅，______",
-                "answer": "曲项向天歌"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l1q5",
-              "type": "spell",
-              "covered": [
-                [
                   2,
                   1
                 ]
@@ -848,11 +570,11 @@
               "highlighted": [
                 [
                   2,
-                  2
+                  1
                 ],
                 [
                   2,
-                  1
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -865,7 +587,7 @@
               }
             },
             {
-              "id": "s4l1q6",
+              "id": "s4l1q4",
               "type": "spell",
               "covered": [
                 [
@@ -895,7 +617,7 @@
           ]
         },
         {
-          "name": "相邻句排序",
+          "name": "滑动窗口排序",
           "id": "s4l2",
           "shuffle": false,
           "questions": [
@@ -916,8 +638,8 @@
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "鹅",
-                  "鹅"
+                  "鹅鹅鹅",
+                  "曲项向天歌"
                 ]
               },
               "pinyinInfo": {
@@ -931,56 +653,6 @@
                 [
                   1,
                   2
-                ],
-                [
-                  1,
-                  3
-                ]
-              ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鹅",
-                  "鹅"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l2q3",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  3
-                ],
-                [
-                  1,
-                  4
-                ]
-              ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "鹅",
-                  "曲项向天歌"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l2q4",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  4
                 ],
                 [
                   2,
@@ -1000,7 +672,7 @@
               }
             },
             {
-              "id": "s4l2q5",
+              "id": "s4l2q3",
               "type": "order",
               "covered": [
                 [
@@ -1027,7 +699,7 @@
           ]
         },
         {
-          "name": "联间默写",
+          "name": "整联填空与查缺补漏",
           "id": "s4l3",
           "shuffle": true,
           "questions": [
@@ -1052,19 +724,11 @@
                 [
                   1,
                   2
-                ],
-                [
-                  1,
-                  3
-                ],
-                [
-                  1,
-                  4
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，______",
+                "content": "鹅鹅鹅，曲项向天歌。______，______",
                 "answer": "白毛浮绿水，红掌拨清波"
               },
               "pinyinInfo": {
@@ -1082,14 +746,6 @@
                 [
                   1,
                   2
-                ],
-                [
-                  1,
-                  3
-                ],
-                [
-                  1,
-                  4
                 ]
               ],
               "highlighted": [
@@ -1104,8 +760,8 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，______，______，______",
-                "answer": "鹅，鹅，鹅，曲项向天歌"
+                "content": "______，______。白毛浮绿水，红掌拨清波",
+                "answer": "鹅鹅鹅，曲项向天歌"
               },
               "pinyinInfo": {
                 "show": false
@@ -1114,7 +770,7 @@
           ]
         },
         {
-          "name": "全诗排序与默写",
+          "name": "综合排序与渐进挖空",
           "id": "s4l4",
           "shuffle": false,
           "questions": [
@@ -1131,14 +787,6 @@
                   2
                 ],
                 [
-                  1,
-                  3
-                ],
-                [
-                  1,
-                  4
-                ],
-                [
                   2,
                   1
                 ],
@@ -1151,9 +799,7 @@
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "鹅",
-                  "鹅",
-                  "鹅",
+                  "鹅鹅鹅",
                   "曲项向天歌",
                   "白毛浮绿水",
                   "红掌拨清波"
@@ -1176,14 +822,6 @@
                   2
                 ],
                 [
-                  1,
-                  3
-                ],
-                [
-                  1,
-                  4
-                ],
-                [
                   2,
                   1
                 ],
@@ -1201,7 +839,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "",
-                "answer": "鹅"
+                "answer": "鹅鹅鹅"
               },
               "pinyinInfo": {
                 "show": false
@@ -1216,14 +854,6 @@
                   2
                 ],
                 [
-                  1,
-                  3
-                ],
-                [
-                  1,
-                  4
-                ],
-                [
                   2,
                   1
                 ],
@@ -1241,7 +871,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "",
-                "answer": "鹅"
+                "answer": "曲项向天歌"
               },
               "pinyinInfo": {
                 "show": false
@@ -1252,14 +882,6 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
-                  3
-                ],
-                [
-                  1,
-                  4
-                ],
-                [
                   2,
                   1
                 ],
@@ -1270,14 +892,14 @@
               ],
               "highlighted": [
                 [
-                  1,
-                  3
+                  2,
+                  1
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "",
-                "answer": "鹅"
+                "answer": "白毛浮绿水"
               },
               "pinyinInfo": {
                 "show": false
@@ -1288,28 +910,20 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
-                  4
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
                   2,
                   2
                 ]
               ],
               "highlighted": [
                 [
-                  1,
-                  4
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "",
-                "answer": "曲项向天歌"
+                "answer": "红掌拨清波"
               },
               "pinyinInfo": {
                 "show": false

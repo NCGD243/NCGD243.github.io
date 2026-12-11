@@ -22,7 +22,7 @@ POEMS_TXT = SCRIPTS_DIR / "poems.txt"
 PROMPT_POEM_PATH = SCRIPTS_DIR / "generate_poem_command.txt"
 PROMPT_EXERCISE_PATH = SCRIPTS_DIR / "generate_exercises_command.txt"
 INDEX_FILE = DATA_DIR / "poems.json"
-AUDIO_DIR = DATA_DIR / "audio"  # 逐句朗读音频：audio/{诗名}/{序号}.mp3
+AUDIO_DIR = DATA_DIR / "src" / "audio"  # 逐句朗读音频：src/audio/{诗名}/{序号}.mp3
 LOG_FILE = ROOT / "log.txt" # 新增日志路径
 
 # ============ 朗读音频配置 ============
@@ -76,21 +76,26 @@ def print_ai_response(poem: str, raw: str):
 def to_couplets(text: str) -> list[list[str]]:
     """
     核心分联逻辑：
-    1. 按非逗号标点（。！？；）切大段，每个大段即为一联。
-    2. 大段内部按逗号切短句，有几句就保留几句，不再强行两两拆分。
+    1. 用标点区分「联」：按 。！？； 切大段，每个大段即为一联（整首只有一句的也单独成联）。
+    2. 用 # 区分「句」：大段内部按 # 切句；没有 # 时退回按逗号切句。
     """
     text = re.sub(r"\s+", "", text)
-    tokens = re.split(r"([。！？；!?;]+)", text)
-    couplets = []
 
-    for i in range(0, len(tokens), 2):
-        content = tokens[i]
-        if not content:
+    couplets = []
+    for block in re.split(r"[。！？；!?;]+", text):
+        if not block:
             continue
-        lines = [l.strip() for l in re.split(r"[，,、]", content) if l.strip()]
-        if not lines:
-            continue
-        couplets.append(lines)
+        if "#" in block:
+            lines = [l for l in re.split(r"#+", block)]
+        else:
+            lines = [l for l in re.split(r"[，,、]", block)]
+        lines = [
+            re.sub(r"[，,、。！？；：!?;:…—\"'“”‘’#]", "", l)
+            for l in lines
+        ]
+        lines = [l for l in lines if l]
+        if lines:
+            couplets.append(lines)
 
     return couplets
 
@@ -350,9 +355,9 @@ def generate_index():
 
 
 # ============ 阶段四：生成逐句朗读音频 ============
-# 每首诗 s1 阶段的所有 read 题，按出现顺序编号 0..n-1，生成 audio/{诗名}/{序号}.mp3。
+# 每首诗 s1 阶段的所有 read 题，按出现顺序编号 0..n-1，生成 src/audio/{诗名}/{序号}.mp3。
 # 朗读文本取 pinyinInfo.pinyin（带声调），避免汉字多音字读错。
-# 已存在的 mp3 跳过，可反复运行；失败重试 AUDIO_RETRIES 次。
+# 每次运行都重新生成并覆盖已有 mp3；失败重试 AUDIO_RETRIES 次。
 
 def _clean_pinyin(pinyin: str) -> str:
     """把题库里的拼音整理成 TTS 可读的字符串，保留声调符号。"""
@@ -426,14 +431,6 @@ def collect_audio_lines(exercise_path: Path, poem_path: Path | None = None) -> l
     return items
 
 
-def _audio_is_valid(path: Path) -> bool:
-    """空文件视为未生成，避免中断后残留的 0 字节脏文件被当成已完成。"""
-    try:
-        return path.is_file() and path.stat().st_size > 0
-    except OSError:
-        return False
-
-
 async def _synthesize_line(text: str, path: Path) -> None:
     import edge_tts  # 延迟导入：只在真正生成音频时才需要这个依赖
 
@@ -464,7 +461,7 @@ async def _synthesize_with_retry(text: str, path: Path, label: str) -> bool:
     return False
 
 
-def generate_audio(force: bool = False) -> tuple[int, list[str]]:
+def generate_audio() -> tuple[int, list[str]]:
     """阶段四：为每首诗的 s1 read 题生成 mp3。返回 (成功句数, 失败诗名列表)。"""
     log("信息", "=" * 30 + " 阶段四：生成朗读音频 " + "=" * 30)
 
@@ -502,14 +499,9 @@ def generate_audio(force: bool = False) -> tuple[int, list[str]]:
         log("警告", "没有可生成的朗读句子。")
         return 0, failed_poems
 
-    todo = [job for job in jobs if force or not _audio_is_valid(job[2])]
-    skipped = len(jobs) - len(todo)
-    log("信息", f"共 {len(jobs)} 句，已存在 {skipped} 个，待生成 {len(todo)} 个。"
+    todo = jobs
+    log("信息", f"共 {len(todo)} 句，将全部重新生成并覆盖已有文件。"
                f"音色 {VOICE}，语速 {AUDIO_RATE}，朗读文本：拼音")
-
-    if not todo:
-        log("成功", "全部朗读音频都已生成，无需操作。")
-        return 0, failed_poems
 
     async def run() -> tuple[int, list[str]]:
         ok = 0
@@ -549,14 +541,12 @@ def main(argv: list[str]) -> int:
                         help="跳过阶段四（不生成朗读音频）")
     parser.add_argument("--audio-only", action="store_true",
                         help="只生成朗读音频，不调用 AI 接口")
-    parser.add_argument("--force-audio", action="store_true",
-                        help="已存在的 mp3 也重新生成（配合 --audio-only 可单独重做）")
     args = parser.parse_args(argv)
 
     start_time = time.time()
 
     if args.audio_only:
-        a_ok, a_fail = generate_audio(force=args.force_audio)
+        a_ok, a_fail = generate_audio()
         elapsed = time.time() - start_time
         log("总完成", f"耗时 {elapsed:.1f} 秒。Audio: 成功 {a_ok} 句 失败 {len(a_fail)} 首")
         if a_fail:
@@ -576,7 +566,7 @@ def main(argv: list[str]) -> int:
     if args.skip_audio:
         log("信息", "已跳过阶段四：朗读音频生成（--skip-audio）")
     else:
-        a_ok, a_fail = generate_audio(force=args.force_audio)
+        a_ok, a_fail = generate_audio()
         print("\n")
 
     elapsed = time.time() - start_time

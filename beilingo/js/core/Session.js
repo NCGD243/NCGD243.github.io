@@ -24,7 +24,7 @@ export class Session {
   }
 
   answer(correct) {
-    if (!this.current) throw new Error("There is no current exercise to answer");
+    if (!this.current) throw new Error("There is no current exercise.json to answer");
     const exercise = this.current;
     this.scheduler.onAnswer(exercise, correct);
     if (!correct) {
