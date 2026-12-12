@@ -81,7 +81,7 @@
     const seq = ++loadSeq;
     if (!book) { grid.innerHTML = '<p class="note">该册暂无内容。</p>'; return; }
     volumeTitle.textContent = `${State.grade} 年级${State.volume === '上' ? '上册' : '下册'}`;
-    volumeInfo.textContent = `共 ${book.count} 课 · ${book.chars.toLocaleString('zh-CN')} 字`;
+    volumeInfo.textContent = `共 ${book.count} 课`;
     grid.replaceChildren();
     for (let i = 0; i < 4; i++) {
       const sk = document.createElement('div');

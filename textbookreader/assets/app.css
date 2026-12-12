@@ -191,7 +191,7 @@ button { font-family: inherit; }
 }
 .volumes button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); background: var(--paper-2); }
 
-.search { margin-left: auto; position: relative; }
+.search { margin-left: 3px; position: relative; }
 .search input {
   height: 38px;
   width: 210px;
@@ -204,13 +204,14 @@ button { font-family: inherit; }
   font-size: 13px;
   outline: none;
   transition: border-color 150ms, box-shadow 150ms;
+
 }
 .search input:focus { border-color: var(--line-strong); box-shadow: 0 0 0 3px rgba(164, 54, 42, 0.08); }
 .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
 
 .volume-meta { display: flex; align-items: baseline; gap: 12px; margin: 6px 0 14px; }
 .volume-meta h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; }
-.volume-meta span { color: var(--ink-3); font-size: 12px; }
+.volume-meta span { color: var(--ink-3); font-size: 14px; }
 
 .grid {
   display: grid;

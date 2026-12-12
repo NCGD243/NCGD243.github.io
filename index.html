@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f3">
+  <meta name="description" content="选择并访问一个子网站。">
+  <title>选择项目</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20342e;
+      --muted: #78867f;
+      --line: #e2e8e1;
+      --green: #2e6954;
+      --green-soft: #e9f2ea;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 48px 24px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 8%, #e8f1e8 0, transparent 34rem),
+        #f5f7f3;
+    }
+
+    main { width: min(940px, 100%); }
+
+    h1 {
+      margin: 0 0 30px;
+      font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-align: center;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project {
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      color: inherit;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 8px 26px rgba(37, 61, 48, .04);
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .project:hover, .project:focus-visible {
+      transform: translateY(-4px);
+      border-color: #b9d1c0;
+      box-shadow: 0 18px 40px rgba(37, 61, 48, .1);
+      outline: none;
+    }
+
+    .project-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 15px;
+      font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 23px;
+    }
+
+    .project-name {
+      margin: 0 0 11px;
+      font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .project-url {
+      margin-top: auto;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 700px) {
+      .projects { grid-template-columns: 1fr; }
+      .project { min-height: 150px; }
+      .project-icon { margin-bottom: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>选择一个项目</h1>
+    <nav class="projects" aria-label="项目选择">
+      <a class="project" href="./beilingo/">
+        <span class="project-icon" aria-hidden="true">诗</span>
+        <h2 class="project-name">古诗背诵练习</h2>
+        <span class="project-url">https://NCGD243.github.io/beilingo/</span>
+      </a>
+      <a class="project" href="./ChineseCharacters/">
+        <span class="project-icon" aria-hidden="true">字</span>
+        <h2 class="project-name">部件目录</h2>
+        <span class="project-url">https://NCGD243.github.io/ChineseCharacters/</span>
+      </a>
+      <a class="project" href="./textbookreader/">
+        <span class="project-icon" aria-hidden="true">书</span>
+        <h2 class="project-name">教材听写器</h2>
+        <span class="project-url">https://NCGD243.github.io/textbookreader/</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

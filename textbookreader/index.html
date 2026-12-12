@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>无字书 · 汉字听写练习</title>
+<title>无字书 · 课文听写练习</title>
 <meta name="description" content="四至八年级语文课文听写练习：选取课文，逐句听写，听不清可以重听。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f6f2e9'/%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='none' stroke='%23a4362a' stroke-width='4'/%3E%3Cpath d='M20 22h24M20 32h24M20 42h24' stroke='%23a4362a' stroke-width='3' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
     <div class="seal" aria-hidden="true">默</div>
     <div>
       <h1>无字书</h1>
-      <p>HANZI DICTATION</p>
+      <p>听写课文</p>
     </div>
   </div>
   <div class="top-actions">
@@ -27,8 +27,7 @@
       练习记录
     </button>
     <button class="ghost-btn" id="btnHelp" type="button">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6"/><path d="M12 17h.01"/></svg>
-      使用说明
+      ? 使用说明
     </button>
     <button class="ghost-btn hidden" id="btnBack" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
@@ -43,18 +42,14 @@
     <div class="hero">
       <p class="eyebrow">四至八年级 · 统编版语文</p>
       <h2>听一句，写一句，<br><em>一笔一画</em>都是功夫。</h2>
-      <p class="lede">
-        选择一篇课文，系统会按句朗读——句子越长，读的次数越多。屏幕上不会出现任何原文，
-        你只需在田字格里把听到的句子写下来，读完最后一句即结束。
-      </p>
     </div>
 
     <div class="toolbar">
       <div class="grades" id="gradeTabs" role="group" aria-label="选择年级"></div>
       <div class="volumes" id="volumeTabs" role="group" aria-label="选择册次"></div>
       <label class="search">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="searchInput" type="search" placeholder="搜索课文名或作者" autocomplete="off" aria-label="搜索课文">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </label>
     </div>
 
