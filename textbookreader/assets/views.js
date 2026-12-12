@@ -24,13 +24,23 @@
   }
 
   function show(view) {
-    [viewLibrary, viewSetup, viewSummary, viewProgress, viewAnswer].forEach((v) => v.classList.add('hidden'));
+    // viewSessionEl must be in this list: without it the dictation screen stayed
+    // on the page and the summary simply stacked 800-odd px below it, so 结束
+    // looked like a no-op until you scrolled down.
+    [viewLibrary, viewSetup, viewSummary, viewProgress, viewAnswer, viewSessionEl]
+      .forEach((v) => { if (v) v.classList.add('hidden'); });
     view.classList.remove('hidden');
     if (view === viewProgress || view === viewAnswer) btnBack.classList.add('hidden');
     else btnBack.classList.toggle('hidden', view !== viewSetup);
     document.body.classList.toggle('in-session', view === viewSessionEl);
     document.body.classList.toggle('in-answer', view === viewAnswer);
-    if (view !== viewSessionEl) window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Jump, don't glide: the body's overflow flips back on in this same frame,
+    // and a smooth scroll started here is frequently dropped entirely.
+    if (view !== viewSessionEl) {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
   }
 
   function fmtTime(sec) {
@@ -99,7 +109,9 @@
   }
 
   /** "已练 12 / 33 课" under the volume title. Appended in one place so repeated
-      renders (tab switch, reload after a session) never stack duplicates. */
+      renders (tab switch, reload after a session) never stack duplicates.
+      The ratio is drawn as a bar followed by the same numbers, in a fixed shape:
+      ——— 5/33 课 */
   function fillVolumeDone(book) {
     const prev = volumeInfo.querySelector('.vol-done');
     if (prev) prev.remove();
@@ -108,8 +120,19 @@
     if (!done) return;
     const span = document.createElement('span');
     span.className = 'vol-done';
-    span.textContent = ` · 已练 ${done} / ${arts.length} 课`;
+    span.innerHTML = ` · 已练 ${progressBar(done, arts.length, '课')}`;
     volumeInfo.append(span);
+  }
+
+  /** A thin inline bar followed by its own figures: "——— 5/33 课".
+      One shape everywhere: bar, the numbers, then the unit. The unit is optional
+      only because some places have no natural one. */
+  function progressBar(done, total, unit) {
+    const pct = total ? Math.max(0, Math.min(100, Math.round((done / total) * 100))) : 0;
+    const text = `${done}/${total}${unit ? ' ' + unit : ''}`;
+    return `<span class="ratio" role="img" aria-label="${text}" title="${text}">`
+      + `<span class="ratio-bar"><i style="width:${pct}%"></i></span>`
+      + `<span class="ratio-num">${text}</span></span>`;
   }
 
   function renderGrid(arts) {
@@ -253,7 +276,7 @@
       sec.innerHTML = `
         <div class="pg-book-head">
           <h3>${book ? `${book.grade} 年级${book.volume === '上' ? '上册' : '下册'}` : '其他记录'}</h3>
-          <span class="pg-book-meta">${doneN} / ${total} 课</span>
+          <span class="pg-book-meta">${progressBar(doneN, total, '课')}</span>
           <div class="pg-bar"><i style="width:${pct}%"></i></div>
         </div>`;
 
@@ -428,7 +451,72 @@
     hint.textContent = s.mode === 'silent'
       ? '静音模式：按节奏停顿，供你默写'
       : (window.Synth && window.Synth.supported ? (window.Synth.voice ? `语音：${window.Synth.voice.name}` : '使用系统中文语音') : '此浏览器不支持语音，将按节奏静音计时');
+    syncStartField();
   }
+
+  /* ---- 起始句 ---- */
+  const startEl = () => document.getElementById('nStart');
+
+  /** Last recorded position for the lesson on screen, as a 1-based sentence. */
+  function resumePoint() {
+    if (!State.article) return 0;
+    const entry = getEntry(State.article.id, State.book ? State.book.file : '');
+    const total = estimate(State.article).sentences;
+    const pos = entry && entry.lastPos ? Number(entry.lastPos) : 0;
+    // lastPos is the sentence the reader was on; anything past the end means done.
+    return pos && pos < total ? pos : 0;
+  }
+
+  /** Clamp and reflect the start-sentence input, and enable/disable 续读. */
+  function syncStartField() {
+    const input = startEl();
+    if (!input || !State.article) return;
+    const total = estimate(State.article).sentences;
+    input.max = String(total);
+    const raw = Number(input.value) || 1;
+    const value = Math.max(1, Math.min(total || 1, Math.round(raw)));
+    input.value = String(value);
+    document.getElementById('startTotal').textContent = `共 ${total} 句`;
+    const resume = resumePoint();
+    const hint = document.getElementById('startHint');
+    hint.innerHTML = resume ? `上次写到第 <b>${resume}</b> 句` : '从头开始';
+    const btnR = document.getElementById('btnStartResume');
+    btnR.disabled = !resume;
+    btnR.textContent = resume ? `续读第 ${resume} 句` : '续读';
+    return value;
+  }
+
+  /** Sentence number the next dictation should begin at. */
+  function startSentence() {
+    const input = startEl();
+    if (!input || !State.article) return 1;
+    const total = estimate(State.article).sentences;
+    return Math.max(1, Math.min(total || 1, Math.round(Number(input.value) || 1)));
+  }
+
+  (function wireStartField() {
+    const input = startEl();
+    if (!input) return;
+    input.addEventListener('blur', syncStartField);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        input.value = String((Number(input.value) || 1) + (e.key === 'ArrowUp' ? 1 : -1));
+        syncStartField();
+      }
+    });
+    document.getElementById('btnStartResume').addEventListener('click', () => {
+      const p = resumePoint();
+      if (!p) return;
+      input.value = String(p);
+      syncStartField();
+    });
+    document.getElementById('btnStartFirst').addEventListener('click', () => {
+      input.value = '1';
+      syncStartField();
+    });
+  })();
 
   function openSetup(article, n) {
     State.article = article;
@@ -437,6 +525,9 @@
     els.title.textContent = article.title;
     sliders.forEach(([key]) => syncSlider(key, s[key]));
     document.querySelectorAll('#modeSeg button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === s.mode)));
+    // Default the start sentence to the recorded position, so "继续" is one click.
+    const input = startEl();
+    if (input) input.value = String(resumePoint() || 1);
     updateSetupInfo();
     show(viewSetup);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -672,7 +763,7 @@
 
   window.Views = {
     show, viewSession: viewSessionEl, renderTabs, loadCurrent, backToLibrary, showSummary,
-    openSetup, updateSetupInfo, openProgress, renderProgress, renderGrid, clearProgress,
+    openSetup, updateSetupInfo, startSentence, openProgress, renderProgress, renderGrid, clearProgress,
     openAnswer, closeAnswer, toggleAnswerChar, toggleAnswerLine, setAllAnswerLines, answerState: ans,
     viewLibrary, viewSetup, viewSummary, viewProgress, viewAnswer,
   };

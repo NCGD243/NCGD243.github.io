@@ -18,6 +18,14 @@
     waiting: false,
     awaitingStart: false,
     startedAt: 0,
+    finishing: false,   // last sentence read in manual mode, auto-finish pending
+    finishTimer: 0,
+    /* Bumped by every playCurrent(). A reading that wakes up after the reader has
+       already navigated away (上一句 / 下一句 / 暂停) must exit quietly; otherwise
+       the interrupted speak() resolves ok:false, the old loop reads that as "this
+       sentence did not play", and starts the whole line over -- on top of the new
+       reading. See the `mine` check in playCurrent(). */
+    playId: 0,
     stats: { sentences: 0, plays: 0 },
   };
 
@@ -86,7 +94,7 @@
     };
 
     if (S.awaitingStart) {
-      mk('▶ 开始第一句', 'seal', () => playCurrent(), 'Space');
+      mk(isLast() ? '▶ 开始最后一句' : '▶ 开始第一句', 'seal', () => playCurrent(), 'Space');
       mk('调整参数', '', () => document.getElementById('btnTune').click());
       spacer();
       mk('结束', '', () => finish(false), 'Esc');
@@ -94,26 +102,46 @@
     }
     if (!S.running) {
       mk('▶ 继续', 'seal', () => resume(), 'Space');
-      mk('重听这句', '', () => replay(), 'R');
-      mk('下一句', '', () => skip(), 'N');
+      mk('上一句', '', () => prev(), '←', !canPrev());
+      mk(isLast() ? '完成' : '下一句', isLast() ? 'seal' : '', () => skip(), '→');
       spacer();
       mk('结束听写', '', () => finish(false), 'Esc');
       return;
     }
     mk('❙❙ 暂停', 'primary', () => pause(), 'Space');
-    mk('重听这句', '', () => replay(), 'R');
-    mk('下一句', '', () => skip(), 'N');
+    mk('上一句', '', () => prev(), '←', !canPrev());
+    mk(isLast() ? '完成' : '下一句', isLast() ? 'seal' : '', () => skip(), '→');
     spacer();
     mk('结束', '', () => finish(false), 'Esc');
+  }
+
+  /** True when there is an earlier sentence to step back to. */
+  function canPrev() {
+    return !!S.queue.length && S.index > 0;
+  }
+
+  /** True when the sentence on screen is the last one in the queue. */
+  function isLast() {
+    return !!S.queue.length && S.index >= S.queue.length - 1;
   }
 
   /* ---------------- play ---------------- */
   function currentItem() { return S.queue[S.index] || null; }
 
+  /** A thin bar followed by its own figures: "——— 3/20 句".
+      One shape everywhere: bar, the numbers, then the unit. */
+  function ratioBar(done, total, unit) {
+    const pct = total ? Math.max(0, Math.min(100, Math.round((done / total) * 100))) : 0;
+    const text = `${done}/${total}${unit ? ' ' + unit : ''}`;
+    return `<span class="ratio" role="img" aria-label="${text}" title="${text}">`
+      + `<span class="ratio-bar"><i style="width:${pct}%"></i></span>`
+      + `<span class="ratio-num">${text}</span></span>`;
+  }
+
   function buildStage(item) {
     stage.replaceChildren(sentencePanel());
-    document.getElementById('sentLabel').textContent =
-      `第 ${Math.min(S.index + 1, S.sentenceCount)} 句 / 共 ${S.sentenceCount} 句`;
+    const no = Math.min(S.index + 1, S.sentenceCount);
+    document.getElementById('sentLabel').innerHTML = ratioBar(no, S.sentenceCount, '句');
     document.getElementById('sentMeta').textContent =
       `读 ${item.repeat} 遍 · ${item.text.replace(/\s/g, '').length} 字`;
     const cells = stage.querySelectorAll('.cell');
@@ -122,12 +150,21 @@
     return cells[Math.max(0, need - 1)];
   }
 
+  /** Play the sentence at S.index.
+      No longer touches S.awaitingStart: that flag exists only for the intro
+      gesture gate, which start() arms once. Leaving it here made every manual
+      sentence re-arm the gate, so the button read "开始第一句" forever and never
+      actually played anything. */
   async function playCurrent() {
     const item = currentItem();
     if (!item) return finish(true);
+    /* Claim this reading. Everything below re-checks `mine` after each await: a
+       prev()/skip()/pause() that happened while we were awaiting has bumped it,
+       and the stale reading must not touch the stats, the stage or the flow. */
+    const mine = ++S.playId;
     S.waiting = false;
-    S.awaitingStart = State.settings.mode === 'manual';
-    S.running = !S.awaitingStart;
+    S.awaitingStart = false;
+    S.running = true;
     renderControls();
     buildStage(item);
     updateProgress();
@@ -135,29 +172,32 @@
     // First play after a tap: make sure a Chinese voice is resolved first.
     if (!Synth.voice && Synth.supported) {
       try { await Synth.init(); } catch (e) { /* fall back to default */ }
+      if (mine !== S.playId) return;
       document.documentElement.dataset.wpm = State.settings.wpm;
     }
 
     if (State.settings.mode === 'silent') {
       S.running = true;
-      await runItem(item, true);
-      if (S.paused) return;
+      await runItem(item, true, mine);
+      if (mine !== S.playId || S.paused) return;
       S.waiting = true;
       markWaiting();
       renderControls();
-      setTimeout(() => { if (S.waiting && !S.paused) next(); }, Math.max(1200, Number(State.settings.gap) * 1000 * 2));
+      setTimeout(() => {
+        if (mine === S.playId && S.waiting && !S.paused) next();
+      }, Math.max(1200, Number(State.settings.gap) * 1000 * 2));
       return;
     }
 
     S.running = true;
-    await runItem(item, false);
-    if (S.paused || !S.running) return;
+    await runItem(item, false, mine);
+    if (mine !== S.playId || S.paused) return;
 
     if (State.settings.mode === 'auto') {
       S.waiting = true;
       markWaiting();
       const r = await Synth.silence(Math.max(0.6, Number(State.settings.gap) || 0));
-      if (!r.ok || S.paused) return;
+      if (!r.ok || S.paused || mine !== S.playId) return;
       next();
       return;
     }
@@ -167,6 +207,27 @@
     S.waiting = true;
     markWaiting();
     renderControls();
+
+    // Last sentence in manual mode: don't strand the reader on a dead "下一句"
+    // button. Give them the gap to finish writing, then go to the summary by
+    // themselves. Skipped if they hit 上一句 / 下一句 / 暂停 in the meantime.
+    if (S.index === S.queue.length - 1) {
+      S.finishing = true;
+      renderControls();   // flip 下一句 -> 完成 now that the last line is read
+      const linger = Math.max(1500, Number(State.settings.gap) * 1000 * 2);
+      S.finishTimer = setTimeout(() => {
+        if (S.finishing && S.waiting && !S.paused && State.article) {
+          S.finishing = false;
+          finish(true);
+        }
+      }, linger);
+    }
+  }
+
+  /** Cancel a pending auto-finish (any user action should win over it). */
+  function cancelAutoFinish() {
+    S.finishing = false;
+    if (S.finishTimer) { clearTimeout(S.finishTimer); S.finishTimer = 0; }
   }
 
   async function resumePlay() {
@@ -178,16 +239,27 @@
 
   function markWaiting() {
     const meta = document.getElementById('sentMeta');
-    if (meta) meta.textContent = '已读完 · 写好后按 N 进入下一句';
+    if (!meta) return;
+    meta.textContent = isLast()
+      ? '最后一句 · 写好后稍等就会进入完成页'
+      : '已读完 · 写好后按 → 进入下一句';
   }
 
-  async function runItem(item, silent) {
+  /** Play one sentence `item.repeat` times, back to back.
+
+      speak() resolves ok:false for two very different reasons: the engine could
+      not speak (stop -- the sentence is unreadable), or the reading was
+      interrupted (stop -- but it was interrupted by the reader, so of course we
+      don't restart). Either way this loop's caller has to tell whether the
+      interruption means "somebody else is playing now". That is what `mine` is
+      for: it is the playId of the playCurrent() that started this run. */
+  async function runItem(item, silent, mine) {
     const gap = Math.max(0, Number(State.settings.gap) || 0);
     const meta = document.getElementById('sentMeta');
     S.stats.plays += item.repeat;
     for (let i = 0; i < item.repeat; i++) {
-      if (S.paused) return;
-      if (meta) meta.textContent = `第 ${i + 1} / ${item.repeat} 遍`;
+      if (S.paused || mine !== S.playId) return;
+      if (meta) meta.innerHTML = ratioBar(i + 1, item.repeat, '遍');
       const r = silent
         ? await Synth.silence(Math.max(1.4, item.text.length * 0.55))
         : await Synth.speak(item.text, { gap: i === item.repeat - 1 ? gap : Math.max(0.35, gap * 0.6) });
@@ -204,59 +276,84 @@
     playCurrent();
   }
 
-  /* Remember where the reader stopped, so the card can offer "上次写到第 N 句". */
+  /* Remember where the reader stopped, so the card can offer "上次写到第 N 句".
+     lastPos is 1-based (the sentence number on screen); S.index is 0-based, so
+     the conversion has to happen exactly here and nowhere else. Missing the +1
+     made resume-from-N land on N-1 every time the reader quit without advancing. */
   function remember() {
     const article = State.article;
     if (!article || !S.sentenceCount) return;
-    const pos = Math.min(S.index, S.sentenceCount);
+    const pos = Math.min(S.index + 1, S.sentenceCount);
     savePosition(article.id, pos, State.book ? State.book.file : '');
   }
 
   function skip() {
     if (!S.queue.length) return;
+    cancelAutoFinish();
+    /* Retire the reading in flight before anything else: Synth.cancel() makes its
+       speak() resolve ok:false, and playCurrent() must see a new playId by then so
+       the old loop stays dead instead of restarting the sentence. */
+    S.playId += 1;
     Synth.cancel();
     S.paused = false;
     next();
   }
 
-  function replay() {
+  /** Step back one sentence and read it again. On the first sentence there is
+      nowhere to go, so it just replays that one. */
+  function prev() {
     if (!S.queue.length) return;
+    cancelAutoFinish();
+    S.playId += 1;
     Synth.cancel();
     S.paused = false;
+    if (S.index > 0) {
+      S.index -= 1;
+      S.stats.sentences = Math.max(S.stats.sentences, S.sentenceCount - S.index);
+      updateProgress();
+      remember();      // stepping back is the new resume point
+    }
     playCurrent();
   }
 
   function pause() {
+    cancelAutoFinish();
+    S.playId += 1;
     Synth.cancel();
     S.paused = true;
     S.running = false;
     renderControls();
   }
 
+  /** Called by 继续. On the last sentence this re-arms the auto-finish, otherwise
+      a reader who paused to finish writing would be stuck forever. */
   async function resume() {
     if (!S.queue.length) return;
     resumePlay();
   }
 
   /* ---------------- lifecycle ---------------- */
-  function introCard(article) {
+  function introCard(article, from, total) {
     const wrap = document.createElement('div');
     wrap.className = 'grid-paper intro';
+    const startAt = Math.max(1, Number(from) || 1);
+    const end = total || window.AppState.estimate(article).sentences;
+    const remaining = Math.max(1, end - startAt + 1);
     const est = window.AppState.estimate(article);
     wrap.innerHTML = `
       <div class="mark">听</div>
       <h3></h3>
       <p>屏幕上不会出现原文。听清一句，再在田字格里写下来；句子越长，读的遍数越多。</p>
       <div class="meta">
-        <div><b>${est.sentences}</b>句子</div>
-        <div><b>${est.plays}</b>朗读</div>
+        <div><b>${remaining}</b>${startAt > 1 ? ' 句待写' : '句子'}</div>
+        <div><b>${startAt > 1 ? `第 ${startAt}` : '第 1'}</b>句开始</div>
         <div><b>${est.seconds < 90 ? '<2' : Math.round(est.seconds / 60)}</b>分钟</div>
       </div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <button class="btn btn-primary" id="introGo" type="button">开始第一句</button>
+        <button class="btn btn-primary" id="introGo" type="button">${startAt > 1 ? `从第 ${startAt} 句开始` : '开始第一句'}</button>
         <button class="btn btn-quiet" id="introTune" type="button">调整参数</button>
       </div>
-      <p class="touch-hint">点底部的「暂停 / 重听 / 下一句」即可操作，无需键盘。</p>`;
+      <p class="touch-hint">点底部的「暂停 / 上一句 / 下一句」即可操作，无需键盘。</p>`;
     wrap.querySelector('h3').textContent = article.title;
     return wrap;
   }
@@ -317,29 +414,35 @@
     }
   }
 
-  async function start(article) {
+  async function start(article, opts = {}) {
     State.running = true;
+    S.playId += 1;      // any reading left over from the previous lesson is stale now
     // finish()/remember() read the lesson back off State, so it has to be the
     // source of truth here too -- otherwise progress is never recorded.
     State.article = article;
     const sentences = splitSentences(article.text);
     S.sentenceCount = sentences.length;
     S.queue = sentences.map((text) => ({ type: 'sentence', text, repeat: repeatCount(text) }));
-    S.index = 0;
+    // opts.from is a 1-based sentence number; clamp so a stale record from a
+    // shorter version of the text can never index past the end.
+    const from = Math.max(1, Math.min(sentences.length, Number(opts.from) || 1));
+    S.index = from - 1;
     S.paused = false;
     S.running = true;
-    S.stats = { sentences: S.sentenceCount, plays: 0 };
+    cancelAutoFinish();
+    S.stats = { sentences: S.sentenceCount - S.index, plays: 0 };
     S.startedAt = Date.now();
     document.documentElement.dataset.wpm = State.settings.wpm;
     sessLesson.textContent = article.title;
-    sessBook.textContent = `${State.book.grade} 年级${State.book.volume}册 · ${sentences.length} 句`;
+    sessBook.textContent = `${State.book.grade} 年级${State.book.volume}册 · 共 ${sentences.length} 句`
+      + (S.index > 0 ? ` · 从第 ${from} 句开始` : '');
     window.Views.show(window.Views.viewSession);
     updateProgress();
 
     // Render the gesture gate first: iOS only allows speech from a user gesture,
     // so the intro button must be tappable without waiting on voice discovery.
-    stage.replaceChildren(introCard(article));
-    document.getElementById('introGo').addEventListener('click', () => playCurrent());
+    stage.replaceChildren(introCard(article, from, sentences.length));
+    document.getElementById('introGo').addEventListener('click', () => playCurrent(false));
     document.getElementById('introTune').addEventListener('click', () => document.getElementById('btnTune').click());
     S.running = false;
     S.awaitingStart = true;
@@ -354,8 +457,14 @@
       if (State.article) window.Views.backToLibrary();
       return;
     }
+    cancelAutoFinish();
+    S.playId += 1;
     Synth.cancel();
     S.running = false;
+    /* State.running gates 练习记录 and the 课文列表 back button. backToLibrary()
+       clears it, but ending at the summary does not go through there, so
+       without this the two top-bar buttons stayed dead after every lesson. */
+    State.running = false;
     S.paused = false;
     S.awaitingStart = false;
     const article = State.article;
@@ -394,9 +503,11 @@
       if (S.awaitingStart || (!S.running && !S.waiting)) resume();
       else if (S.running) pause();
       else resume();
-    } else if (e.key === 'r' || e.key === 'R') {
-      replay();
-    } else if (e.key === 'n' || e.key === 'N') {
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prev();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
       skip();
     } else if (e.key === 'Escape') {
       finish(false);
@@ -406,5 +517,10 @@
   document.addEventListener('keydown', handleKey);
   wireTune();
 
-  window.Session = { start, finish, replay, skip, pause, resume, state: S };
+  window.Session = {
+    start, finish, prev, skip, pause, resume,
+    // Live state, read at call time. `state: S` handed out the object itself,
+    // and any future reassignment of S would silently desync every consumer.
+    get state() { return S; },
+  };
 })();

@@ -166,13 +166,27 @@
             <button type="button" data-mode="silent" aria-pressed="false">静音计时</button>
           </div>
         </div>
+        <div class="field wide" id="startField">
+          <div class="field-head">
+            <label for="nStart">从第几句开始</label>
+            <span class="hint" id="startHint">上次写到第 <b>0</b> 句</span>
+          </div>
+          <div class="start-row">
+            <input class="num" id="nStart" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" aria-label="起始句号">
+            <span class="start-total" id="startTotal">共 0 句</span>
+            <div class="start-quick">
+              <button class="ghost-btn" id="btnStartResume" type="button">续读</button>
+              <button class="ghost-btn" id="btnStartFirst" type="button">从头</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <p class="preview" id="setupPreview"></p>
     </div>
 
     <div class="setup-foot">
-      <p class="note">提示：按空格键暂停或继续，按 R 重听当前句。开始后屏幕上只出现田字格，不会显示任何原文。</p>
+      <p class="note">提示：按空格键暂停或继续，按 ← / → 切换上一句、下一句。开始后屏幕上只出现田字格，不会显示任何原文。</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn btn-quiet" id="btnPreviewVoice" type="button">试听一句</button>
         <button class="btn btn-primary" id="btnStart" type="button">开始听写</button>

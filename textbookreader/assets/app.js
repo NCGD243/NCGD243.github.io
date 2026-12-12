@@ -29,7 +29,7 @@
     });
     $('btnStart').addEventListener('click', () => {
       if (!State.article) return;
-      window.Session.start(State.article);
+      window.Session.start(State.article, { from: window.Views.startSentence() });
     });
     $('btnPreviewVoice').addEventListener('click', async () => {
       await window.Synth.init();
@@ -63,7 +63,7 @@
       window.Views.loadCurrent();
     });
     $('btnHelp').addEventListener('click', () => {
-      toast('选课文 → 设语速与遍数 → 开始；空格暂停/继续，R 重听，N 下一句', 6000);
+      toast('选课文 → 设语速与遍数 → 开始；空格暂停/继续，← 上一句，→ 下一句', 6000);
     });
     document.documentElement.dataset.wpm = State.settings.wpm;
 

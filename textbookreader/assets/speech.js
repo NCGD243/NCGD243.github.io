@@ -5,6 +5,7 @@
     supported: typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined',
     _token: 0,
     _current: null,
+    _settles: new Set(),   // resolvers of speak() calls still waiting to settle
 
     pickVoice() {
       if (!this.supported) return null;
@@ -59,6 +60,16 @@
         // (never in a loop — that fights a deliberate pause).
         try { if (s.paused) s.resume(); } catch (e) { /* not supported */ }
       }
+      /* A pending speak() must always settle. Clearing the gap timer used to
+         leave its promise pending forever, which stranded the caller's loop: the
+         reader pressed 上一句 while the previous reading was in its trailing gap,
+         the cancelled speak() never resolved, and the whole dictation quietly
+         stalled (only the repetitions spoken before the cancel were audible).
+         _settles is a set, not a slot: rapid 上一句 presses can leave more than
+         one reading waiting, and every one of them has to be released. */
+      const waiting = this._settles;
+      this._settles = new Set();
+      waiting.forEach((settle) => settle(false));
       if (this._timer) { clearTimeout(this._timer); this._timer = null; }
       if (this._guard) { clearTimeout(this._guard); this._guard = null; }
     },
@@ -77,15 +88,28 @@
       const token = ++this._token;
       return new Promise((resolve) => {
         let spoke = false;   // did the utterance play (true) or error (false)?
+        let settled = false;
+        /* Every path out of speak() goes through here, so the promise can never
+           be left pending. cancel() releases every waiter, and a late timer or
+           onend then becomes a no-op. */
+        const settle = (ok) => {
+          if (settled) return;
+          settled = true;
+          this._settles.delete(settle);
+          if (this._timer) { clearTimeout(this._timer); this._timer = null; }
+          if (this._guard) { clearTimeout(this._guard); this._guard = null; }
+          resolve({ ok, token });
+        };
+        this._settles.add(settle);
         const afterGap = () => {
           if (gap > 0 && token === this._token) {
-            this._timer = setTimeout(() => resolve({ ok: spoke, token }), gap * 1000);
+            this._timer = setTimeout(() => settle(spoke), gap * 1000);
           } else {
-            resolve({ ok: spoke, token });
+            settle(spoke);
           }
         };
         const done = (ok) => {
-          if (token !== this._token) return resolve({ ok: false, token }); // interrupted
+          if (token !== this._token) return settle(false); // interrupted
           spoke = ok;
           if (this._guard) { clearTimeout(this._guard); this._guard = null; }
           afterGap();
@@ -119,7 +143,10 @@
     silence(seconds) {
       const token = ++this._token;
       return new Promise((resolve) => {
-        this._timer = setTimeout(() => resolve({ ok: token === this._token, token }), seconds * 1000);
+        this._timer = setTimeout(() => {
+          this._timer = null;
+          resolve({ ok: token === this._token, token });
+        }, seconds * 1000);
       });
     },
 
