@@ -13,6 +13,7 @@ import {
 } from "../editor/editorData.js";
 import { escapeHtml } from "./LoginDialog.js";
 import { numbersToTone, convertInputInPlace } from "../editor/pinyin.js";
+import { bindShortcuts, SHORTCUTS, isEditingField } from "../editor/shortcuts.js";
 
 /**
  * 题库编辑器。
@@ -63,6 +64,52 @@ export class EditorView {
    * 编辑器每次增删题目、切题型都会重建 DOM，浏览器会把滚动位置归零，
    * 用户编辑靠后的题目时会被弹回顶部。这里统一兜住，所有重绘路径都受益。
    */
+  /** 快捷键说明面板：默认收起，点顶部「⌨ 快捷键」展开 */
+  renderShortcutPanel() {
+    const rows = SHORTCUTS
+      // 同一个动作可能有多个键位，合并显示
+      .reduce((list, item) => {
+        const hit = list.find(x => x.desc === item.desc);
+        if (hit) hit.keys.push(item.label);
+        else list.push({ desc: item.desc, keys: [item.label] });
+        return list;
+      }, [])
+      .map(({ desc, keys }) => `
+        <li>
+          <span>${escapeHtml(desc)}</span>
+          <span class="editor-shortcut-keys">
+            ${keys.map(k => `<kbd>${escapeHtml(k)}</kbd>`).join(" / ")}
+          </span>
+        </li>
+      `).join("");
+
+    return `
+      <div class="editor-shortcuts" hidden>
+        <div class="editor-shortcuts-card" role="dialog" aria-label="快捷键">
+          <div class="editor-shortcuts-head">
+            <h2>快捷键</h2>
+            <button class="text-button editor-shortcuts-close" type="button" aria-label="关闭">✕</button>
+          </div>
+          <ul class="editor-shortcuts-list">${rows}</ul>
+          <p class="editor-field-hint">
+            在输入框里时，<kbd>Alt</kbd> / <kbd>Delete</kbd> 类快捷键不生效，避免误删。
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
+  toggleShortcutPanel(force) {
+    const panel = this.root.querySelector(".editor-shortcuts");
+    const toggle = this.root.querySelector(".editor-shortcuts-toggle");
+    if (!panel) return;
+    const next = force ?? panel.hidden;
+    panel.hidden = !next;
+    toggle?.setAttribute("aria-expanded", String(next));
+    if (next) panel.querySelector(".editor-shortcuts-close")?.focus();
+    else toggle?.focus();
+  }
+
   captureScroll() {
     const pick = selector => {
       const el = this.root.querySelector(selector);
@@ -108,8 +155,11 @@ export class EditorView {
             ${this.session.local
               ? ""
               : `<button class="secondary-button editor-logout" type="button">退出登录</button>`}
+            <button class="text-button editor-shortcuts-toggle" type="button"
+              aria-expanded="false" title="查看快捷键">⌨ 快捷键</button>
             <button class="text-button editor-back" type="button">← 返回选诗</button>
           </div>
+          ${this.renderShortcutPanel()}
         </header>
         <div class="editor-body">
           <nav class="editor-sidebar" aria-label="选择要编辑的诗">
@@ -193,7 +243,7 @@ export class EditorView {
       ${this.renderToolbar()}
       <div class="editor-workspace">
         ${this.renderLessonList()}
-        <section class="editor-detail" aria-label="题目详情">
+        <section class="editor-detail" aria-label="题目详情" tabindex="-1">
           ${this.renderDetail()}
         </section>
       </div>
@@ -213,13 +263,15 @@ export class EditorView {
           </p>
         </div>
         <div class="editor-toolbar-actions">
-          <a class="editor-link" href="${escapeHtml(fileUrl(entry, 'exercise.json'))}"
-            target="_blank" rel="noopener">在 GitHub 查看</a>
+          ${REPO?.owner && REPO?.repo ? `
+            <a class="editor-link" href="${escapeHtml(fileUrl(entry, 'exercise.json'))}"
+              target="_blank" rel="noopener">${IS_LOCAL ? "在本机打开" : "在 GitHub 查看"}</a>
+          ` : ""}
           <button class="secondary-button editor-reload" type="button"
             ${dirty ? "disabled" : ""}>重新加载</button>
           <button class="primary-button editor-save" type="button"
             ${this.saving ? "disabled" : ""}>
-            ${this.saving ? "提交中…" : "保存并提交"}
+            ${this.saving ? "提交中…" : IS_LOCAL ? "保存到本地" : "保存并提交"}
           </button>
         </div>
       </div>
@@ -733,6 +785,8 @@ export class EditorView {
   destroy() {
     this.destroyed = true;
     clearTimeout(this.toastTimer);
+    this.unbindKeyboard?.();
+    this.unbindKeyboard = null;
   }
 
   renderToast() {
@@ -755,6 +809,16 @@ export class EditorView {
 
   bindShellEvents() {
     this.root.querySelector(".editor-back")?.addEventListener("click", () => this.exit());
+    // 快捷键说明面板
+    this.root.querySelector(".editor-shortcuts-toggle")
+      ?.addEventListener("click", () => this.toggleShortcutPanel());
+    this.root.querySelector(".editor-shortcuts-close")
+      ?.addEventListener("click", () => this.toggleShortcutPanel(false));
+    this.root.querySelector(".editor-shortcuts")
+      ?.addEventListener("click", event => {
+        // 点遮罩空白处关闭
+        if (event.target.classList.contains("editor-shortcuts")) this.toggleShortcutPanel(false);
+      });
     this.root.querySelector(".editor-logout")?.addEventListener("click", () => {
       if (this.draft?.dirty && !confirm("还有未提交的修改，确定退出登录？")) return;
       this.session = null;
@@ -786,6 +850,114 @@ export class EditorView {
     main.addEventListener("input", event => this.handleMainInput(event));
     // 粘贴整串拼音时也自动转声调（粘贴不一定先触发 input 的完整内容）
     main.addEventListener("paste", event => this.handleMainPaste(event));
+
+    this.bindKeyboard();
+  }
+
+  /** 挂快捷键。render() 会被反复调用，所以先解绑旧的，避免叠加。 */
+  bindKeyboard() {
+    this.unbindKeyboard?.();
+    this.unbindKeyboard = bindShortcuts({
+      save: () => this.save(),
+      nextQuestion: () => this.stepQuestion(1),
+      prevQuestion: () => this.stepQuestion(-1),
+      nextLesson: () => this.stepLesson(1),
+      prevLesson: () => this.stepLesson(-1),
+      duplicateQuestion: () => this.duplicateQuestion(),
+      addQuestion: () => this.addQuestion(),
+      deleteQuestion: () => this.deleteQuestion(),
+      moveOptionUp: () => this.nudgeSelectedOption(-1),
+      moveOptionDown: () => this.nudgeSelectedOption(1),
+      exitQuestion: () => this.exitQuestion()
+    });
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 快捷键动作                                                        */
+  /* ---------------------------------------------------------------- */
+
+  /** 在题目列表里前后移动一题，跨小节时自动跳转 */
+  stepQuestion(delta) {
+    const lesson = this.currentLesson();
+    if (!lesson?.questions?.length) return;
+    const next = (this.selectedQuestionIndex ?? 0) + delta;
+    if (next >= 0 && next < lesson.questions.length) {
+      this.selectedQuestionIndex = next;
+      this.render();
+      this.focusQuestionItem();
+      return;
+    }
+    // 越界了就去相邻小节
+    this.stepLesson(delta, delta > 0 ? 0 : -1);
+  }
+
+  /** 切换小节；atEnd 指定落到第几题 */
+  stepLesson(delta, atEnd) {
+    if (!this.draft) return;
+    const ids = Object.keys(this.draft.sections ?? {});
+    const index = ids.indexOf(this.selectedSectionId);
+    const target = ids[index + delta];
+    if (!target) return;
+    this.selectedSectionId = target;
+    const lessons = this.draft.sections[target]?.lessons ?? [];
+    this.selectedLessonIndex = 0;
+    const count = lessons[0]?.questions?.length ?? 0;
+    this.selectedQuestionIndex = count
+      ? (atEnd === -1 ? count - 1 : 0)
+      : null;
+    this.render();
+    this.focusQuestionItem();
+  }
+
+  /** 把键盘焦点放到当前题目上，方便连续操作 */
+  focusQuestionItem() {
+    const item = this.root.querySelector(".editor-question-item.is-active")
+      ?? this.root.querySelector(".editor-question-item");
+    item?.focus?.();
+  }
+
+  /** Delete：删除当前题目后把焦点挪到新选中的题 */
+  deleteQuestion() {
+    const lesson = this.currentLesson();
+    const question = this.currentQuestion();
+    if (!lesson || !question) return;
+    if (!confirm("确定删除这道题？")) return;
+    lesson.questions.splice(this.selectedQuestionIndex, 1);
+    renumberQuestions(this.draft.sections);
+    this.selectedQuestionIndex = lesson.questions.length
+      ? Math.min(this.selectedQuestionIndex, lesson.questions.length - 1)
+      : null;
+    this.markDirty();
+    this.focusQuestionItem();
+  }
+
+  /** Alt/Ctrl + 上下：移动当前选项 */
+  nudgeSelectedOption(delta) {
+    const options = this.currentQuestion()?.otherInfo?.options;
+    if (!Array.isArray(options) || options.length < 2) return;
+    // 用当前获得焦点的选项输入框定位；没焦点就动第一个
+    const active = document.activeElement;
+    const index = Number(active?.dataset?.option);
+    const from = Number.isInteger(index) ? index : 0;
+    const to = from + delta;
+    if (to < 0 || to >= options.length) return;
+    this.moveOption(from, delta);
+  }
+
+  /** Esc：先关快捷键面板；面板没开时收起到题目列表（同时把焦点从输入框里放出来） */
+  exitQuestion() {
+    const panel = this.root.querySelector(".editor-shortcuts");
+    if (panel && !panel.hidden) {
+      this.toggleShortcutPanel(false);
+      return;
+    }
+    // 正在输入时，Esc 先只「离开输入框」——浏览器默认行为就是失焦，
+    // 不拦着，用户可以接着按第二下 Esc 退回题目列表。
+    if (isEditingField(document.activeElement)) return;
+    if (this.selectedQuestionIndex === null) return;
+    this.selectedQuestionIndex = null;
+    this.render();
+    this.root.querySelector(".editor-detail")?.focus?.();
   }
 
   handleMainPaste(event) {
@@ -1044,19 +1216,6 @@ export class EditorView {
     this.markDirty();
   }
 
-  deleteQuestion() {
-    const lesson = this.currentLesson();
-    const question = this.currentQuestion();
-    if (!lesson || !question) return;
-    if (!confirm("确定删除这道题？")) return;
-    lesson.questions.splice(this.selectedQuestionIndex, 1);
-    renumberQuestions(this.draft.sections);
-    this.selectedQuestionIndex = lesson.questions.length
-      ? Math.min(this.selectedQuestionIndex, lesson.questions.length - 1)
-      : null;
-    this.markDirty();
-  }
-
   addListItem(listName) {
     const question = this.currentQuestion();
     if (!question) return;
@@ -1101,11 +1260,14 @@ export class EditorView {
     this.markDirty();
   }
 
-  moveOption(index) {
+  /** 把第 index 个选项上移或下移一位。direction < 0 上移，> 0 下移 */
+  moveOption(index, direction = -1) {
     const question = this.currentQuestion();
     const options = question?.otherInfo?.options;
-    if (!Array.isArray(options) || index <= 0) return;
-    [options[index - 1], options[index]] = [options[index], options[index - 1]];
+    if (!Array.isArray(options)) return;
+    const target = index + (direction < 0 ? -1 : 1);
+    if (target < 0 || target >= options.length) return;
+    [options[index], options[target]] = [options[target], options[index]];
     this.markDirty();
   }
 

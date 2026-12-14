@@ -11,9 +11,11 @@
 const API_BASE = "https://api.github.com";
 const STORAGE_KEY = "beilingo_editor_token";
 const REPO_KEY = "beilingo_editor_repo";
-const DEFAULT_OWNER = "NCGD243";
+const DEFAULT_OWNER = "ncgd243";
 const DEFAULT_REPO = "NCGD243.github.io";
 const DEFAULT_BRANCH = "main";
+/** 站点在仓库里的子目录。本仓库是一仓多站，题库在 beilingo/ 下 */
+const DEFAULT_REPO_DIR = "beilingo";
 
 /**
  * 站点在仓库里的位置。
@@ -52,6 +54,16 @@ const siteLocation = detectSiteLocation();
  * 优先用用户手动保存过的仓库配置；否则按常见命名推断。
  * 本地 localhost 打开时 hostname 里没有 owner 信息，只能靠这里推断 + 让用户可改。
  */
+/**
+ * 子站目录：
+ *   1. 优先用从网址反推出来的结果（线上 / 仓库根起服务都准）；
+ *   2. 推不出来（例如直接以 beilingo/ 为根起了服务）时用默认的 beilingo，
+ *      因为本仓库的题库确实在这个子目录下。
+ */
+function inferredDir() {
+  return siteLocation.repoDir || DEFAULT_REPO_DIR;
+}
+
 function detectRepo() {
   try {
     const saved = JSON.parse(localStorage.getItem(REPO_KEY) || "null");
@@ -62,7 +74,7 @@ function detectRepo() {
         branch: saved.branch || DEFAULT_BRANCH,
         // repoDir 允许是空串（站点在仓库根目录），所以不能靠「空」判断有没有设置过。
         // 老版本没有 repoDirSet 字段，那时空串多半是误存，回退到自动推断。
-        repoDir: saved.repoDirSet ? String(saved.repoDir || "") : siteLocation.repoDir
+        repoDir: saved.repoDirSet ? String(saved.repoDir || "") : inferredDir()
       };
     }
   } catch {
@@ -87,7 +99,7 @@ function detectRepo() {
     owner: DEFAULT_OWNER,
     repo: DEFAULT_REPO,
     branch: DEFAULT_BRANCH,
-    repoDir: siteLocation.repoDir
+    repoDir: inferredDir()
   };
 }
 
@@ -519,5 +531,11 @@ export async function writeJsonFile(token, poemEntry, fileName, data, sha, messa
 }
 
 export function fileUrl(poemEntry, fileName) {
+  // 本地模式下读者在改磁盘文件，GitHub 上那份可能是旧的（甚至没有），
+  // 给个 GitHub 链接只会误导，不如直接指回本机这份。
+  if (IS_LOCAL) {
+    const dir = (REPO.repoDir || DEFAULT_REPO_DIR).replace(/^\/+|\/+$/g, "");
+    return `/${[dir, "js/data", poemEntry.level, poemEntry.name, fileName].filter(Boolean).join("/")}`;
+  }
   return `https://github.com/${REPO.owner}/${REPO.repo}/blob/${REPO.branch}/${entryPath(poemEntry, fileName)}`;
 }
