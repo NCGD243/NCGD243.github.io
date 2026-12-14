@@ -1,10 +1,13 @@
-import { poemDataUrl } from "./poem.js";
+import { poemDataUrl, stripLinePunct } from "./poem.js";
 
 export async function loadExercises(poemEntry, couplets) {
   if (!Array.isArray(couplets) || couplets.some(couplet =>
     !Array.isArray(couplet) || couplet.some(line => typeof line !== "string"))) {
     throw new TypeError(`Invalid poem lines for "${poemEntry.name}"`);
   }
+  // poem.json 里的诗句带标点（"床前明月光，"）；题库里的 line / lines 是纯汉字，
+  // 这里统一去掉标点再对齐，避免排序题永远判错。
+  couplets = couplets.map(couplet => couplet.map(stripLinePunct));
 
   const url = poemDataUrl(poemEntry, "exercise.json");
   const response = await fetch(url);
@@ -23,6 +26,9 @@ export async function loadExercises(poemEntry, couplets) {
     lineOffsets.push(totalLines);
     totalLines += couplet.length;
   }
+
+  // 题库里 line / lines / content 是纯汉字，这里也统一去掉标点，保证能和 couplets 对上
+  const stripPlain = value => typeof value === "string" ? stripLinePunct(value) : value;
   const questions = Object.values(exerciseData.sections).flatMap(section => {
     if (!Array.isArray(section.lessons)) {
       throw new TypeError(`Invalid lessons for "${poemEntry.name}"`);
@@ -96,8 +102,10 @@ export async function loadExercises(poemEntry, couplets) {
         pinyin: question.pinyinInfo?.pinyin,
         showPinyin: question.pinyinInfo?.show === true,
         content: question.otherInfo?.content ?? "【空】",
-        line: question.otherInfo?.line,
-        lines: question.otherInfo?.lines,
+        line: stripPlain(question.otherInfo?.line),
+        lines: Array.isArray(question.otherInfo?.lines)
+          ? question.otherInfo.lines.map(stripPlain)
+          : question.otherInfo?.lines,
         options: question.otherInfo?.options,
         answer: question.otherInfo?.answer
       })))

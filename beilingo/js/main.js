@@ -5,6 +5,9 @@ import { HomeView } from "./ui/HomeView.js";
 import { SectionView } from "./ui/SectionView.js";
 import { LessonSelectView } from "./ui/LessonSelectView.js";
 import { LessonView } from "./ui/LessonView.js";
+import { LoginDialog } from "./ui/LoginDialog.js";
+import { EditorView } from "./ui/EditorView.js";
+import { loadSession, clearSession, IS_LOCAL, checkLocalServer } from "./editor/github.js";
 
 const root = document.getElementById("app");
 if (!root) throw new Error("Missing #app application root");
@@ -19,14 +22,103 @@ window.addEventListener("resize", () => {
 let currentSectionId = "s1";
 let userState = null;
 let activeLessonView = null;
+// 编辑器登录态：null 表示未登录；localStorage 里有可用 token 时启动即自动登录
+let editorSession = loadSession();
+let activeEditorView = null;
 
 function renderHome() {
   activeLessonView = null;
+  activeEditorView = null;
   document.body.classList.remove("is-fixed-view");
-  document.body.classList.remove("is-lesson");
+  document.body.classList.remove("is-lesson", "is-editor");
   layout.classList.add("is-home");
   layout.classList.remove("is-lesson", "is-poem-open");
-  new HomeView(root, renderPoemSections).render();
+  new HomeView(root, renderPoemSections, {
+    onEdit: openEditor,
+    session: editorSession
+  }).render();
+}
+
+/* ------------------------------------------------------------------ */
+/* 题库编辑器                                                          */
+/* ------------------------------------------------------------------ */
+
+async function openEditor() {
+  // 本地模式：直接改磁盘，不需要 Token，但要先确认 dev_server.py 在跑
+  if (IS_LOCAL) {
+    const status = await checkLocalServer();
+    if (status.ok) {
+      editorSession = {
+        token: null,
+        login: "local",
+        name: "本地编辑",
+        avatarUrl: "",
+        scopes: "",
+        savedAt: new Date().toISOString(),
+        expiresAt: null,
+        local: true
+      };
+      renderEditor();
+      return;
+    }
+    window.alert(status.reason);
+    return;
+  }
+
+  if (!editorSession) {
+    const dialog = new LoginDialog({
+      onSuccess: session => {
+        editorSession = session;
+        renderEditor();
+      }
+    }).render();
+    dialog.input.focus();
+    return;
+  }
+  renderEditor();
+}
+
+function renderEditor() {
+  activeLessonView = null;
+  document.body.classList.add("is-editor");
+  document.body.classList.remove("is-fixed-view", "is-lesson");
+  layout.classList.add("is-home");
+  layout.classList.remove("is-lesson", "is-poem-open");
+
+  const handleSessionLost = message => {
+    // 本地模式没有 Token 可失效，出问题只可能是文件读写失败，别弹登录框
+    if (editorSession?.local) {
+      window.alert(message || "本地文件读写失败，请检查 dev_server.py 是否还在运行。");
+      return;
+    }
+    editorSession = null;
+    clearSession();
+    activeEditorView?.destroy?.();
+    activeEditorView = null;
+    // 先卸载编辑器再渲染首页：EditorView 里可能还有 in-flight 的请求，
+    // 它们回来时会调用 paint()，如果此时 DOM 已被首页接管，paint 会找不到
+    // .editor-main 而再走一次 render()，把首页又盖掉。
+    root.replaceChildren();
+    renderHome();
+    // 回到首页后再弹登录框，说明为什么被踢出来
+    const dialog = new LoginDialog({
+      reason: message || "登录已失效，请重新登录。",
+      // 404 一般是路径/权限问题，直接把仓库设置展开
+      showRepoSettings: /读不到|路径|发现|404/.test(message || ""),
+      onSuccess: session => {
+        editorSession = session;
+        renderEditor();
+      }
+    }).render();
+    dialog.input.focus();
+  };
+
+  activeEditorView = new EditorView(root, {
+    session: editorSession,
+    onExit: renderHome,
+    onSessionLost: handleSessionLost
+  });
+  activeEditorView.render();
 }
 
 async function renderPoemSections(poemEntry) {
@@ -74,8 +166,8 @@ function renderPoemPanel(poem) {
       <ol class="poem-lines">
         ${poem.couplets.map(couplet => `
           <li>
-            ${couplet.map((line, lineIndex) =>
-              `<span class="poem-panel-line" data-line-index="${poemLineIndex++}">${escapeHtml(line)}</span>${lineIndex < couplet.length - 1 ? "，" : "。"}`
+            ${couplet.map(line =>
+              renderPoemLine(line, poemLineIndex++)
             ).join("")}
           </li>
         `).join("")}
@@ -118,4 +210,13 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
+}
+
+// poem.json 里每句都带标点（"床前明月光，"）。标点单独渲染但放在高亮 span 里面，
+// 这样高亮/遮罩时标点跟着诗句一起变色，不会留在外面突兀地露出来。
+function renderPoemLine(line, lineIndex) {
+  const [, text, punct] = /^(.*?)([。！？；!?;，,、：:…—]*)$/s.exec(String(line));
+  return `<span class="poem-panel-line" data-line-index="${lineIndex}">${
+    escapeHtml(text)}${punct ? `<span class="poem-panel-punct">${escapeHtml(punct)}</span>` : ""
+  }</span>`;
 }

@@ -14,8 +14,8 @@ Scope is deliberately narrow -- only the problems that hurt dictation:
 
 Prose lessons are left alone: their body IS the text to dictate.
 """
-import json
 import glob
+import json
 import os
 import re
 

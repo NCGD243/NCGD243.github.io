@@ -2,9 +2,11 @@ import { Storage } from "../storage/Storage.js";
 import { POEMS, loadPoem } from "../data/poem.js";
 
 export class HomeView {
-  constructor(root, onSelectPoem) {
+  constructor(root, onSelectPoem, { onEdit, session = null } = {}) {
     this.root = root;
     this.onSelectPoem = onSelectPoem;
+    this.onEdit = onEdit;
+    this.session = session;
     this.poemInfoRequests = new Map();
     this.selectedLevel = "all";
   }
@@ -20,7 +22,15 @@ export class HomeView {
         </nav>
         <div class="home-content">
           <header class="site-header">
-            <p class="eyebrow">古诗背诵练习</p>
+            <div class="home-topbar">
+              <p class="eyebrow">古诗背诵练习</p>
+              <button class="home-edit-button" type="button">
+                <span class="home-edit-icon" aria-hidden="true">✎</span>
+                <span class="home-edit-label">${this.session
+                  ? `编辑题库 · @${escapeHtml(this.session.login)}`
+                  : "编辑题库"}</span>
+              </button>
+            </div>
             <h1>选择一首诗</h1>
             <p class="home-intro">选一首诗，开始分阶段学习与练习。</p>
           </header>
@@ -51,6 +61,9 @@ export class HomeView {
       button.addEventListener("pointerenter", () => this.loadPoemInfo(button, poemEntry));
       button.addEventListener("focus", () => this.loadPoemInfo(button, poemEntry));
       button.addEventListener("click", () => this.selectPoem(button, poemEntry));
+    });
+    this.root.querySelector(".home-edit-button")?.addEventListener("click", () => {
+      this.onEdit?.();
     });
     this.updateFilterStatus();
   }
@@ -108,7 +121,8 @@ export class HomeView {
       author.textContent = poem.author.join(" · ");
       const lines = document.createElement("span");
       lines.className = "poem-card-lines";
-      lines.textContent = poem.couplets.map(couplet => couplet.join("，")).join("。");
+      // poem.json 里每句已带标点（"床前明月光，"），直接拼接即可
+      lines.textContent = poem.couplets.map(couplet => couplet.join("")).join("");
       info.append(author, lines);
     }).catch(error => {
       console.error(`读取《${poemEntry.name}》信息失败。`, error);

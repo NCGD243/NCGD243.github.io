@@ -44,7 +44,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid #c97c69; outline-
 .poem-lines { margin: 0; padding: 0; list-style: none; font-family: "Songti SC", "SimSun", serif; font-size: 20px; line-height: 1.85; }
 .poem-lines li { white-space: nowrap; }
 .poem-lines li + li { margin-top: 8px; }
-.poem-panel-line { border-radius: 4px; padding: 2px 0; transition: color .15s ease, background-color .15s ease; }
+/* 每句自带标点（"床前明月光，"），span 之间不再拼接字符，因此整体作为一个行内块排版 */
+.poem-panel-line { display: inline-block; border-radius: 4px; padding: 2px 0; transition: color .15s ease, background-color .15s ease; }
 .poem-panel-line.is-highlighted { color: var(--red-dark); background-color: #f6dfd4; box-shadow: 0 0 0 3px #f6dfd4; }
 
 /* ---------- 空白占位：四周虚线框 ---------- */
@@ -596,3 +597,637 @@ body.is-lesson {
     border-radius: 0;
   }
 }
+/* ==================================================================
+   题库编辑器
+   ==================================================================
+   全部规则都以 .editor-* / .home-edit-* 开头，自成一套，不改动原有布局。
+   布局约束：
+   - 外层用 grid 三行（header / body / toast），body 里 sidebar + main 两列；
+   - 每一列自己滚动（min-height:0 + overflow:auto），因此任何视口下都不会互相压盖；
+   - 所有输入控件 width:100% / min-width:0，避免 flex 子项被内容撑破。
+   ================================================================== */
+
+/* ---------- 首页入口按钮 ---------- */
+.home-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 10px;
+}
+.home-topbar .eyebrow { margin: 0; }
+.home-edit-button {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 16px;
+  color: var(--red-dark);
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 650;
+  transition: border-color .15s ease, background-color .15s ease, transform .1s ease;
+}
+.home-edit-button:hover { border-color: #c78270; background: #fbf3eb; }
+.home-edit-button:active { transform: scale(.98); }
+.home-edit-icon { font-size: 15px; line-height: 1; }
+.home-edit-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 登录弹窗 ---------- */
+body.has-editor-dialog { overflow: hidden; }
+.editor-login-backdrop { z-index: 6; }
+.editor-dialog {
+  display: flex;
+  width: min(100%, 520px);
+  max-height: min(92vh, 92dvh);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 18px 50px rgb(32 29 24 / 28%);
+  text-align: left;
+}
+.editor-dialog-body {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 auto;
+  gap: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px 26px 8px;
+}
+.editor-dialog-body h2 {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: clamp(21px, 4.6vw, 26px);
+  line-height: 1.35;
+}
+.editor-dialog-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.editor-dialog-desc code {
+  border-radius: 4px;
+  padding: 1px 5px;
+  background: #f0ead9;
+  font-size: 13px;
+}
+.editor-dialog-reason {
+  margin: 0;
+  border-left: 3px solid #c78478;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #8f3329;
+  background: #fbeeea;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.editor-dialog-status { min-height: 1.4em; margin: 0; font-size: 13px; line-height: 1.6; }
+.editor-dialog-status.is-error { color: #8f3329; }
+.editor-dialog-status.is-success { color: #285f39; }
+.editor-dialog-footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 14px 26px 18px;
+  background: var(--card);
+}
+.editor-dialog-footer > button {
+  flex: 1 1 auto;
+  min-width: 108px;
+  max-width: 100%;
+}
+.editor-help { border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; background: #fbf8f1; }
+.editor-help > summary { min-height: 40px; padding: 9px 0; color: var(--red-dark); cursor: pointer; font-size: 14px; font-weight: 650; }
+.editor-help ol { margin: 0 0 12px; padding-left: 20px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.editor-help a { color: var(--red-dark); }
+
+/* ---------- 通用表单控件 ---------- */
+.editor-field { display: grid; min-width: 0; gap: 6px; align-content: start; }
+.editor-field-label { color: var(--ink); font-size: 13px; font-weight: 650; letter-spacing: .02em; }
+.editor-field-hint { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.editor-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #cfc6b4;
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: var(--ink);
+  background: white;
+  font-size: 15px;
+  line-height: 1.5;
+}
+textarea.editor-input { min-height: 76px; resize: vertical; }
+.editor-input:disabled { color: var(--muted); background: #f2eee4; cursor: not-allowed; }
+.editor-input:focus-visible { border-color: #c78270; outline: 3px solid #c97c69; outline-offset: 1px; }
+.editor-checkbox { display: flex; min-height: 44px; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; line-height: 1.5; }
+.editor-checkbox input { width: 18px; height: 18px; flex: 0 0 auto; margin: 0; accent-color: var(--red); }
+.editor-checkbox span { min-width: 0; }
+
+/* ---------- 编辑器外壳 ---------- */
+body.is-editor { padding: 0; }
+body.is-editor .learning-layout.is-home {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+}
+/* 优先级说明：.learning-layout.is-home .app-shell 是 2 个类，这里必须 ≥3 才能覆盖
+   它的 grid-template-columns: 210px …（否则编辑器会被压成 210px 宽） */
+body.is-editor .learning-layout.is-home .app-shell {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  grid-template-columns: none;
+}
+.editor-shell {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  max-width: 1400px;
+  height: 100vh;
+  height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0 auto;
+  padding: 0 18px 14px;
+}
+.editor-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 16px 4px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.editor-header-main { min-width: 0; }
+.editor-header-main .eyebrow { margin-bottom: 2px; }
+.editor-header-main h1 {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: clamp(21px, 3.2vw, 27px);
+  letter-spacing: .08em;
+}
+.editor-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.editor-user {
+  display: inline-flex;
+  max-width: 260px;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px 4px 6px;
+  background: var(--card);
+  font-size: 13px;
+}
+.editor-user-avatar { width: 28px; height: 28px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; }
+.editor-user-name { overflow: hidden; color: var(--ink); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.editor-header .secondary-button,
+.editor-header .text-button { min-height: 42px; padding: 6px 14px; font-size: 14px; }
+.editor-header .secondary-button { border-radius: 10px; }
+
+.editor-body {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(148px, 190px) minmax(0, 1fr);
+  gap: 16px;
+  padding-top: 16px;
+}
+
+/* ---------- 左侧：选诗 ---------- */
+.editor-sidebar {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 10px;
+  background: var(--card);
+}
+.editor-sidebar-title { margin: 0 6px 2px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+.editor-poem-group { display: grid; gap: 2px; }
+.editor-poem-group + .editor-poem-group { margin-top: 8px; }
+.editor-poem-group-title { margin: 0 6px 2px; color: var(--muted); font-size: 12px; }
+.editor-poem-item {
+  width: 100%;
+  min-height: 38px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 9px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 14px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-poem-item:hover { background: #f5efe2; }
+.editor-poem-item.is-active { color: var(--red-dark); background: #f6dfd4; font-weight: 700; }
+
+/* ---------- 右侧主区 ---------- */
+.editor-main {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+.editor-placeholder {
+  display: flex;
+  height: 100%;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  padding: 28px 20px;
+  color: var(--muted);
+  background: var(--card);
+  text-align: center;
+}
+.editor-placeholder p { margin: 0; line-height: 1.7; }
+.editor-placeholder-icon { font-size: 30px; }
+.editor-placeholder-text { max-width: 46ch; }
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 16px;
+  background: var(--card);
+}
+.editor-toolbar-title { min-width: 0; }
+.editor-toolbar-title h2 {
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: clamp(19px, 2.6vw, 23px);
+}
+.editor-toolbar-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.editor-dirty { color: var(--red-dark); font-weight: 700; }
+.editor-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.editor-toolbar-actions > * { min-height: 42px; }
+.editor-toolbar .secondary-button,
+.editor-toolbar .primary-button { padding: 6px 16px; font-size: 14px; border-radius: 10px; }
+.editor-link { display: inline-flex; align-items: center; padding: 0 4px; color: var(--muted); font-size: 13px; text-decoration: underline; }
+.editor-link:hover { color: var(--red-dark); }
+
+.editor-workspace {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(230px, 320px) minmax(0, 1fr);
+  gap: 14px;
+}
+
+/* ---------- 阶段 / 课程 / 题目列表 ---------- */
+.editor-lesson-list {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  background: var(--card);
+}
+.editor-section-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.editor-section-tab {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  gap: 1px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 5px 10px;
+  color: var(--ink);
+  background: #faf8f2;
+  text-align: left;
+}
+.editor-section-tab-name { font-size: 14px; font-weight: 650; }
+.editor-section-tab-count { color: var(--muted); font-size: 11px; }
+.editor-section-tab.is-active { border-color: #bd7c6c; color: var(--red-dark); background: #f6dfd4; }
+.editor-section-tab.is-active .editor-section-tab-count { color: #8c5b4e; }
+
+.editor-lessons { display: grid; gap: 8px; }
+.editor-lesson { border: 1px solid var(--line); border-radius: 11px; background: #fffdf8; }
+.editor-lesson.is-open { border-color: #d8b9ac; background: #fffdf8; }
+.editor-lesson-head {
+  display: grid;
+  width: 100%;
+  min-height: 42px;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 10px;
+  color: var(--ink);
+  background: transparent;
+  text-align: left;
+}
+.editor-lesson-head:hover { background: #faf5ec; }
+.editor-lesson-index {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--red-dark);
+  background: #f6dfd4;
+  font-size: 12px;
+  font-weight: 700;
+}
+.editor-lesson-name { overflow: hidden; font-size: 14px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.editor-lesson-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.editor-lesson-caret { color: var(--muted); font-size: 11px; }
+.editor-question-list { display: grid; gap: 3px; margin: 0; padding: 4px 8px 0; list-style: none; }
+.editor-question-item {
+  display: grid;
+  width: 100%;
+  min-height: 36px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 5px 8px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 13px;
+  text-align: left;
+}
+.editor-question-item:hover { background: #f7f0e4; }
+.editor-question-item.is-active { border-color: #bd7c6c; background: #f6dfd4; }
+.editor-question-type {
+  flex: 0 0 auto;
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: var(--muted);
+  background: #f0ead9;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.editor-question-item.is-active .editor-question-type { color: #8c5b4e; background: #f2cfc2; }
+.editor-question-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor-lesson-actions { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 12px 10px; }
+.editor-lesson-actions .text-button { min-height: 34px; padding: 0; font-size: 13px; }
+.editor-remove-lesson { color: var(--muted); }
+
+/* ---------- 题目表单 ---------- */
+.editor-detail {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px 26px;
+  background: var(--card);
+}
+.editor-form { display: grid; gap: 16px; }
+.editor-form-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.editor-form-head > div:first-child { min-width: 0; }
+.editor-form-id { margin: 0 0 2px; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.editor-form-head h3 { margin: 0; overflow-wrap: anywhere; font-size: 16px; }
+.editor-form-head-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.editor-form-head-actions .text-button { min-height: 34px; padding: 0; font-size: 13px; }
+.editor-form-head-actions .editor-delete { color: var(--muted); }
+.editor-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px 16px;
+}
+.editor-errors {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  border-left: 3px solid #c78478;
+  border-radius: 6px;
+  padding: 10px 12px 10px 28px;
+  color: #8f3329;
+  background: #fbeeea;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.editor-ok { margin: 0; color: #285f39; font-size: 13px; }
+
+.editor-option-list,
+.editor-coord-list { display: grid; gap: 6px; }
+.editor-option-row,
+.editor-coord-row {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+}
+.editor-coord-row { grid-template-columns: minmax(0, 1fr) auto; }
+.editor-option-index {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--muted);
+  background: #f0ead9;
+  font-size: 12px;
+  font-weight: 700;
+}
+.editor-option-index.is-correct { color: #285f39; background: #dff0dc; }
+.editor-icon-button {
+  display: grid;
+  width: 34px;
+  min-height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0;
+  color: var(--muted);
+  background: #faf8f2;
+  font-size: 15px;
+  line-height: 1;
+}
+.editor-icon-button:hover:not(:disabled) { border-color: #bd7c6c; color: var(--red-dark); background: #fbf3eb; }
+.editor-icon-button:disabled { opacity: .38; cursor: not-allowed; }
+.editor-add-coord {
+  justify-self: start;
+  min-height: 34px;
+  margin-top: 2px;
+  border: 1px dashed #cfc6b4;
+  border-radius: 8px;
+  padding: 6px 14px;
+  color: var(--red-dark);
+  background: transparent;
+  font-size: 13px;
+}
+.editor-add-coord:hover { border-color: #bd7c6c; background: #fbf3eb; }
+
+/* ---------- 提示条 ---------- */
+.editor-toast {
+  position: fixed;
+  z-index: 7;
+  bottom: 20px;
+  left: 50%;
+  width: min(calc(100% - 32px), 640px);
+  transform: translateX(-50%);
+  border-radius: 12px;
+  padding: 12px 18px;
+  color: white;
+  box-shadow: 0 10px 30px rgb(32 29 24 / 26%);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.editor-toast.is-success { background: #2f6444; }
+.editor-toast.is-error { background: #8f3329; }
+
+/* ---------- 断点 ---------- */
+
+/* 桌面窄屏：编辑器三栏收成两栏，阶段/课程列表放到题目列表上方 */
+@media (max-width: 1080px) {
+  .editor-workspace { grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); }
+}
+
+/* 平板：选诗栏变成顶部横向条 */
+@media (max-width: 860px) {
+  .editor-shell { padding: 0 12px 10px; }
+  .editor-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+    padding-top: 10px;
+  }
+  .editor-sidebar {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 10px;
+  }
+  .editor-sidebar-title { flex: 0 0 auto; margin: 0; white-space: nowrap; }
+  /* 平板把选诗栏摊平成一条可横向滚动的胶囊条 */
+  .editor-poem-list { display: flex; flex: 1 1 auto; align-items: center; gap: 4px; }
+  .editor-poem-group { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; }
+  .editor-poem-group + .editor-poem-group { margin-top: 0; }
+  .editor-poem-group-title { flex: 0 0 auto; margin: 0 2px 0 6px; white-space: nowrap; }
+  .editor-poem-item { width: auto; min-height: 34px; flex: 0 0 auto; padding: 6px 10px; white-space: nowrap; }
+  .editor-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .editor-lesson-list { max-height: 42vh; }
+}
+
+/* 手机：进一步压缩留白，头部按钮换行但不重叠 */
+@media (max-width: 620px) {
+  .editor-shell { padding: 0 10px 8px; }
+  .editor-header { gap: 8px 10px; padding: 10px 2px; }
+  .editor-header-actions { width: 100%; justify-content: space-between; }
+  .editor-user { max-width: calc(100% - 130px); }
+  .editor-header .text-button { padding: 6px 8px; }
+  .editor-toolbar { padding: 10px 12px; }
+  .editor-toolbar-actions { width: 100%; justify-content: flex-end; }
+  .editor-toolbar-actions .editor-link { margin-right: auto; }
+  .editor-detail { padding: 14px 12px 22px; }
+  .editor-dialog-body { padding: 20px 16px 6px; }
+  .editor-dialog-footer { padding: 12px 16px 14px; }
+  .editor-dialog-footer > button { flex-basis: 100%; }
+  .home-topbar { justify-content: center; text-align: center; }
+  .home-edit-button { max-width: 100%; }
+}
+
+@media (max-width: 420px) {
+  .editor-user-name { display: none; }
+  .editor-user { padding: 3px; }
+  .editor-user-avatar { width: 26px; height: 26px; }
+  .editor-lesson-list { max-height: 36vh; }
+}
+
+/* ---------- 登录弹窗里的「仓库设置」（本地打开 / 路径兜底） ---------- */
+.editor-repo-settings > summary { color: var(--ink); }
+.editor-repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 10px 12px;
+  margin: 4px 0 10px;
+}
+.editor-repo-grid .editor-input { min-height: 38px; font-size: 14px; }
+.editor-repo-settings .editor-field-hint { margin: 0 0 10px; }
+.editor-repo-settings code { word-break: break-all; }
+
+/* 「恢复自动推断」：次要动作，做成文字链接，避免和主按钮抢注意力 */
+.link-button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  margin: 0 0 8px;
+  font: inherit;
+  font-size: 13px;
+  /* 全局 button 有 48px 触控高度，对文字链接太高，这里收回正常行高 */
+  min-height: 0;
+  line-height: 1.5;
+  color: var(--accent, #8a6a3b);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-button:hover { color: var(--ink); }
+.link-button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+.link-button[hidden] { display: none; }
+/* 触屏上给足点击热区，但不撑高视觉 */
+@media (hover: none) {
+  .link-button { padding: 10px 0; }
+}
+
+/* 拼音输入提示：说明数字标调用法，别占太多高度 */
+.editor-field-hint code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #f3ede0;
+  color: var(--ink);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.editor-field-hint { line-height: 1.6; }

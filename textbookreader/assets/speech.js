@@ -86,6 +86,11 @@
      */
     speak(text, { gap = 0, rate } = {}) {
       const token = ++this._token;
+      /* Pronunciation hints live in the text (为（wéi）是). The engine is given
+         the annotated form and says the syllable without reading it aloud;
+         anything that shows this text without speaking (the aria label, the
+         estimate) strips the hints first. */
+      const spoken = window.Readings ? window.Readings.say(text).say : text;
       return new Promise((resolve) => {
         let spoke = false;   // did the utterance play (true) or error (false)?
         let settled = false;
@@ -120,7 +125,7 @@
           this._timer = setTimeout(() => done(true), ms);
           return;
         }
-        const u = new SpeechSynthesisUtterance(text);
+        const u = new SpeechSynthesisUtterance(spoken);
         if (this.voice) {
           try { u.voice = this.voice; } catch (e) { /* ignore unusable voice */ }
         }

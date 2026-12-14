@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><pre id="out">…</pre>
+<script>
+const L=[];const log=(...a)=>L.push(a.join('  '));
+window.addEventListener('error', e => log('加载错误:', e.message, '@', e.filename || ''));
+</script>
+<script src="/assets/pinyin-dict.js"></script>
+<script src="/assets/readings.js"></script>
+<script>
+log('① 脚本加载后 window.pinyinPro 存在?', typeof window.pinyinPro);
+log('   pinyinPro.pinyin 是函数?', typeof (window.pinyinPro && window.pinyinPro.pinyin));
+log('② window.Readings 存在?', typeof window.Readings);
+log('   Readings.available() =', window.Readings && window.Readings.available());
+log('');
+log('③ 真的能算拼音吗（词典查询）:');
+const t1 = window.pinyinPro.pinyin('语文', { toneType: 'symbol', type: 'array' });
+log('   pinyin("语文") =', JSON.stringify(t1));
+log('');
+log('④ 修正层真的会插提示吗:');
+for (const s of ['为是其智弗若与？', '可汗大点兵。', '暖和。']) {
+  const r = window.Readings.say(s);
+  log(`   「${s}」→「${r.say}」  marks=${r.marks.length}`);
+}
+document.getElementById('out').textContent = L.join('\n');
+</script>

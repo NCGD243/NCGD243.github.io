@@ -1,5 +1,9 @@
 """Build site data: books.json (article list) + data/vol_*.json (article text + characters)."""
-import json, os, re, zipfile, sys
+import json
+import os
+import re
+import sys
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools')

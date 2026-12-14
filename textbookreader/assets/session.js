@@ -142,10 +142,13 @@
     stage.replaceChildren(sentencePanel());
     const no = Math.min(S.index + 1, S.sentenceCount);
     document.getElementById('sentLabel').innerHTML = ratioBar(no, S.sentenceCount, '句');
+    /* item.text is what gets spoken; item.plain is the same line without the
+       pronunciation hints, which is what the reader sees and counts. */
+    const shown = item.plain || item.text;
     document.getElementById('sentMeta').textContent =
-      `读 ${item.repeat} 遍 · ${item.text.replace(/\s/g, '').length} 字`;
+      `读 ${item.repeat} 遍 · ${shown.replace(/\s/g, '').length} 字`;
     const cells = stage.querySelectorAll('.cell');
-    const need = Math.min(cells.length, Math.ceil(item.text.replace(/\s/g, '').length));
+    const need = Math.min(cells.length, Math.ceil(shown.replace(/\s/g, '').length));
     cells.forEach((c, i) => c.classList.toggle('now', i === need - 1));
     return cells[Math.max(0, need - 1)];
   }
@@ -261,7 +264,7 @@
       if (S.paused || mine !== S.playId) return;
       if (meta) meta.innerHTML = ratioBar(i + 1, item.repeat, '遍');
       const r = silent
-        ? await Synth.silence(Math.max(1.4, item.text.length * 0.55))
+        ? await Synth.silence(Math.max(1.4, (item.plain || item.text).length * 0.55))
         : await Synth.speak(item.text, { gap: i === item.repeat - 1 ? gap : Math.max(0.35, gap * 0.6) });
       if (!r.ok) return;
     }
@@ -422,7 +425,14 @@
     State.article = article;
     const sentences = splitSentences(article.text);
     S.sentenceCount = sentences.length;
-    S.queue = sentences.map((text) => ({ type: 'sentence', text, repeat: repeatCount(text) }));
+    /* Say vs show: the speech layer needs the hint-annotated line, the screen
+       needs the plain one, and the repeat count must follow the visible length
+       or 血（xiě） would read as three more characters. */
+    const readings = window.Readings;
+    S.queue = sentences.map((text) => {
+      const r = readings ? readings.say(text) : { say: text, plain: text };
+      return { type: 'sentence', text: r.say, plain: r.plain, repeat: repeatCount(r.plain) };
+    });
     // opts.from is a 1-based sentence number; clamp so a stale record from a
     // shorter version of the text can never index past the end.
     const from = Math.max(1, Math.min(sentences.length, Number(opts.from) || 1));
