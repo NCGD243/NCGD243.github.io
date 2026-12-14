@@ -1007,6 +1007,138 @@ body.is-editor .learning-layout.is-home .app-shell {
 .editor-lesson-actions .text-button { min-height: 34px; padding: 0; font-size: 13px; }
 .editor-remove-lesson { color: var(--muted); }
 
+/* ---------- 阶段 / 课程编辑 ---------- */
+/* 「+ 新增阶段」挤在标签行末尾，不参与 flex:1 的均分 */
+.editor-section-tab.editor-section-add {
+  flex: 0 0 auto;
+  display: grid;
+  min-width: 40px;
+  place-items: center;
+  padding: 5px 12px;
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+.editor-section-tab.editor-section-add:hover { color: var(--red-dark); background: #f6dfd4; }
+
+/* 课程标题行（「设置 / 删除课程」这些操作已移到右键菜单） */
+.editor-lesson-head-row { display: flex; align-items: center; gap: 2px; }
+.editor-lesson-head-row .editor-lesson-head { flex: 1 1 auto; min-width: 0; }
+.editor-lesson.is-inspecting { border-color: #bd7c6c; box-shadow: 0 0 0 1px #f2cfc2 inset; }
+
+/* 课程展开后的元信息条：随机出题勾选 + 只读 id */
+.editor-lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dashed var(--line);
+  padding: 0 12px 6px;
+}
+.editor-checkbox-inline { min-height: 32px; font-size: 13px; }
+.editor-lesson-id {
+  color: var(--muted);
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+}
+
+/* 课程/阶段设置里那些「跳到某题/某课」的文字按钮列表 */
+.editor-lesson-question-links {
+  display: grid;
+  gap: 2px;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 4px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 6px;
+  background: #fffdf8;
+}
+.editor-lesson-question-links .text-button {
+  display: block;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-lesson-question-links .text-button:hover { background: #f7f0e4; color: var(--red-dark); }
+.editor-muted { color: var(--muted); font-size: 12px; font-weight: 400; }
+
+/* ---------- 右键菜单 ---------- */
+/* 全屏透明遮罩：接住「点别处关闭」，也挡住底下按钮的误触 */
+.editor-menu-layer { position: fixed; inset: 0; z-index: 60; }
+.editor-menu {
+  position: fixed;
+  display: grid;
+  gap: 1px;
+  width: 232px;
+  border: 1px solid #d8cbb8;
+  border-radius: 12px;
+  padding: 5px;
+  background: var(--card);
+  box-shadow: 0 14px 34px rgb(58 48 31 / 18%), 0 2px 6px rgb(58 48 31 / 8%);
+  animation: editor-menu-in 110ms ease-out;
+}
+@keyframes editor-menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editor-menu { animation: none; }
+}
+.editor-menu-title {
+  overflow: hidden;
+  margin: 0;
+  padding: 5px 9px 7px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-menu-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 9px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 13px;
+  text-align: left;
+}
+.editor-menu-item:hover,
+.editor-menu-item:focus-visible { background: #f6efe1; outline: none; }
+.editor-menu-item:focus-visible { box-shadow: 0 0 0 2px #c97c69 inset; }
+.editor-menu-icon {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+}
+.editor-menu-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor-menu-hint { color: var(--muted); font-size: 11px; white-space: nowrap; }
+/* 删除类：平时低调，悬停才用红色，避免误点 */
+.editor-menu-item.is-danger { color: #8a3a2e; }
+.editor-menu-item.is-danger:hover,
+.editor-menu-item.is-danger:focus-visible { background: #fbeae4; }
+.editor-menu-item.is-danger .editor-menu-icon { color: #a64235; }
+
 /* ---------- 题目表单 ---------- */
 .editor-detail {
   min-width: 0;

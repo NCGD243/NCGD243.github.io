@@ -296,3 +296,130 @@ export function renumberQuestions(sections) {
 export function cloneData(value) {
   return JSON.parse(JSON.stringify(value));
 }
+
+/* ------------------------------------------------------------------ */
+/* 阶段（section）与课程（lesson）                                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * 阶段 id 是 s1 / s2 / s3……，课程 id 是 s2l3 这样拼出来的。
+ * 前端 Picker / Storage 都按 id 记进度，所以 id 必须与「位置」一致，
+ * 新增或删除时一律重排，不要保留空洞。
+ */
+
+/** 生成阶段顺序的 id 列表（s1, s2, ...），保持原有顺序 */
+function orderedSectionIds(sections) {
+  return Object.keys(sections ?? {});
+}
+
+/** 第 index 个阶段应有的 id */
+function sectionIdAt(index) {
+  return `s${index + 1}`;
+}
+
+/** 第 index 个阶段/课程的默认名称（新建时用） */
+export function defaultSectionName(index) {
+  return `阶段 ${index + 1}`;
+}
+
+export function defaultLessonName(index) {
+  return `新课程 ${index + 1}`;
+}
+
+/** 取某种题型在某个阶段里的「标准课程名」，新建课程时给个好起点 */
+export function suggestLessonName(sectionId) {
+  return { s1: "朗读感知", s2: "理解练习", s3: "字形拼写", s4: "默写" }[sectionId] ?? "";
+}
+
+/**
+ * 新建一个课程。questions 为空，shuffle 默认 true ——
+ * 只有「必须按固定顺序」的课程（如滑动窗口排序）才该关掉随机。
+ * 名字优先用该阶段的惯用名（s1→朗读感知），带序号区分同名课程。
+ */
+export function createLesson(sectionId, index) {
+  const suggested = suggestLessonName(sectionId);
+  return {
+    name: suggested ? `${suggested} ${index + 1}` : defaultLessonName(index),
+    id: `${sectionId}l${index + 1}`,
+    shuffle: true,
+    questions: []
+  };
+}
+
+/** 新建一个阶段，默认带一个空课程（空阶段在页面上点进去是死路） */
+export function createSection(index) {
+  const id = sectionIdAt(index);
+  return {
+    name: defaultSectionName(index),
+    lessons: [createLesson(id, 0)]
+  };
+}
+
+/**
+ * 重排阶段与课程的 id，并同步题目 id。
+ *
+ * 与 renumberQuestions 的区别：
+ *   - renumberQuestions 只改 id，不动阶段键；
+ *   - 这里的阶段键本身就是 s1/s2/...，删掉中间一个阶段后必须把后面整体前移，
+ *     否则会出现 s1、s3、s4 这样的空洞，前端按 s1..s4 取目录时会错位。
+ *
+ * @returns {object} 重排后的 sections（新对象，不改入参）
+ */
+export function normalizeSections(sections) {
+  const result = {};
+  (sections instanceof Map ? [...sections.entries()] : Object.entries(sections ?? {}))
+    .forEach(([, section], index) => {
+      const id = sectionIdAt(index);
+      const lessons = (section.lessons ?? []).map((lesson, lessonIndex) => ({
+        ...lesson,
+        id: `${id}l${lessonIndex + 1}`
+      }));
+      result[id] = { ...section, lessons };
+    });
+  renumberQuestions(result);
+  return result;
+}
+
+/**
+ * id → 位置。为了删阶段时能先把对象按当前顺序摊平，
+ * 这里把 sections 转成数组，键名由改造者决定。
+ */
+export function sectionsToEntries(sections) {
+  return orderedSectionIds(sections).map(id => [id, sections[id]]);
+}
+
+/**
+ * 校验阶段/课程的结构，返回 [{ sectionId, lessonIndex, errors }]。
+ * 只查「存下去会不会让线上崩」的硬问题，措辞不查。
+ */
+export function validateLessons(sections) {
+  const problems = [];
+  Object.entries(sections ?? {}).forEach(([sectionId, section]) => {
+    const lessons = section.lessons ?? [];
+    if (!lessons.length) {
+      problems.push({ sectionId, lessonIndex: -1, errors: [`「${section.name || sectionId}」下没有课程`] });
+      return;
+    }
+    const seenNames = new Map();
+    lessons.forEach((lesson, lessonIndex) => {
+      const errors = [];
+      const name = String(lesson.name ?? "").trim();
+      if (!name) {
+        errors.push("课程名称不能为空");
+      } else if (seenNames.has(name)) {
+        errors.push(`课程名称与第 ${seenNames.get(name) + 1} 个课程重复`);
+      } else {
+        seenNames.set(name, lessonIndex);
+      }
+      if (!(lesson.questions ?? []).length) {
+        errors.push("这门课程还没有题目");
+      }
+      if (typeof lesson.shuffle !== "boolean") {
+        errors.push("shuffle 必须是 true / false");
+      }
+      if (errors.length) problems.push({ sectionId, lessonIndex, errors });
+    });
+  });
+  return problems;
+}
+

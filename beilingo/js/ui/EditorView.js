@@ -9,7 +9,11 @@ import {
   renumberQuestions,
   formatCoordinates,
   stripPunct,
-  cloneData
+  cloneData,
+  normalizeSections,
+  createSection,
+  createLesson,
+  validateLessons
 } from "../editor/editorData.js";
 import { escapeHtml } from "./LoginDialog.js";
 import { numbersToTone, convertInputInPlace } from "../editor/pinyin.js";
@@ -40,6 +44,20 @@ export class EditorView {
     this.selectedSectionId = null;
     this.selectedLessonIndex = 0;
     this.selectedQuestionIndex = null;
+    /**
+     * 详情区当前在看什么：
+     *   "question" —— 某道题的编辑表单（默认）
+     *   "lesson"   —— 课程设置（名称 / 随机出题 / 题目数）
+     *   "section"  —— 阶段设置（名称）
+     * 点课程名、课程工具栏里的「课程设置」、或阶段标签上的齿轮都会切过去。
+     */
+    this.detailMode = "question";
+    /**
+     * 右键菜单状态：{ kind: "section" | "lesson", sectionId, lessonIndex, x, y } 或 null。
+     * 阶段/课程上原先那些「设置 / 删除」小按钮已收进右键菜单，
+     * 左栏只留标题本身，避免每行塞四五个按钮。
+     */
+    this.menu = null;
     this.toast = null;
     this.toastTimer = null;
   }
@@ -92,6 +110,7 @@ export class EditorView {
           </div>
           <ul class="editor-shortcuts-list">${rows}</ul>
           <p class="editor-field-hint">
+            <b>右键</b>阶段标签或课程标题，可打开设置、新建、复制、删除等操作<br />
             在输入框里时，<kbd>Alt</kbd> / <kbd>Delete</kbd> 类快捷键不生效，避免误删。
           </p>
         </div>
@@ -173,6 +192,7 @@ export class EditorView {
           </main>
         </div>
         <div class="editor-toast" role="status" aria-live="polite" hidden></div>
+        ${this.renderMenu()}
       </div>
     `;
 
@@ -309,12 +329,15 @@ export class EditorView {
             const active = id === activeSectionId;
             return `
               <button class="editor-section-tab${active ? " is-active" : ""}" type="button"
-                data-section="${escapeHtml(id)}" role="tab" aria-selected="${active}">
+                data-section="${escapeHtml(id)}" role="tab" aria-selected="${active}"
+                title="右键：阶段设置 / 新建课程 / 删除阶段">
                 <span class="editor-section-tab-name">${escapeHtml(section.name || id)}</span>
                 <span class="editor-section-tab-count">${questionCount} 题</span>
               </button>
             `;
           }).join("")}
+          <button class="editor-section-tab editor-section-add" type="button"
+            title="新增阶段">+</button>
         </div>
         <div class="editor-lessons">
           ${this.renderLessons(activeSectionId)}
@@ -335,19 +358,33 @@ export class EditorView {
     return lessons.map((lesson, lessonIndex) => {
       const open = lessonIndex === this.selectedLessonIndex;
       const questions = lesson.questions ?? [];
+      // 课程设置视图下，也给对应那一行加个高亮，让「正在编辑哪门课」一眼可见
+      const inspecting = open && this.detailMode === "lesson";
       return `
-        <div class="editor-lesson${open ? " is-open" : ""}">
-          <button class="editor-lesson-head" type="button"
-            data-lesson="${lessonIndex}" aria-expanded="${open}">
-            <span class="editor-lesson-index">${lessonIndex + 1}</span>
-            <span class="editor-lesson-name">${escapeHtml(lesson.name || lesson.id)}</span>
-            <span class="editor-lesson-count">${questions.length} 题</span>
-            <span class="editor-lesson-caret" aria-hidden="true">${open ? "▾" : "▸"}</span>
-          </button>
+        <div class="editor-lesson${open ? " is-open" : ""}${inspecting ? " is-inspecting" : ""}">
+          <div class="editor-lesson-head-row">
+            <button class="editor-lesson-head" type="button"
+              data-lesson="${lessonIndex}" aria-expanded="${open}"
+              title="右键：课程设置 / 复制 / 删除课程">
+              <span class="editor-lesson-index">${lessonIndex + 1}</span>
+              <span class="editor-lesson-name">${escapeHtml(lesson.name || lesson.id)}</span>
+              <span class="editor-lesson-count">${questions.length} 题</span>
+              <span class="editor-lesson-caret" aria-hidden="true">${open ? "▾" : "▸"}</span>
+            </button>
+          </div>
           ${open ? `
+            <div class="editor-lesson-meta">
+              <label class="editor-checkbox editor-checkbox-inline" title="开启后每轮随机打乱题目顺序">
+                <input type="checkbox" data-lesson-shuffle="${lessonIndex}"
+                  ${lesson.shuffle ? "checked" : ""} />
+                <span>随机出题</span>
+              </label>
+              <span class="editor-lesson-id">${escapeHtml(lesson.id || "")}</span>
+            </div>
             <ol class="editor-question-list">
               ${questions.map((question, questionIndex) => {
-                const active = questionIndex === this.selectedQuestionIndex;
+                const active = questionIndex === this.selectedQuestionIndex &&
+                  this.detailMode === "question";
                 const typeLabel = QUESTION_TYPES
                   .find(item => item.value === question.type)?.label ?? question.type;
                 return `
@@ -364,13 +401,176 @@ export class EditorView {
             <div class="editor-lesson-actions">
               <button class="text-button editor-add-question" type="button"
                 data-lesson="${lessonIndex}">+ 新建题目</button>
-              <button class="text-button editor-remove-lesson" type="button"
-                data-lesson="${lessonIndex}">删除本节</button>
             </div>
           ` : ""}
         </div>
       `;
-    }).join("");
+    }).join("") + `
+      <button class="secondary-button editor-add-lesson" type="button"
+        data-section="${escapeHtml(sectionId)}">+ 新建课程</button>
+    `;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 右键菜单                                                          */
+  /* ---------------------------------------------------------------- */
+
+  /**
+   * 右键菜单的条目定义。渲染和键盘/点击执行都用这一份，
+   * 加一个操作只要在对应数组里加一项，不用改三处。
+   * hidden 为真时不渲染（比如「在设置里已经看着这门课」时）。
+   */
+  sectionMenuItems(sectionId) {
+    const section = this.draft?.sections?.[sectionId];
+    if (!section) return [];
+    const lessons = section.lessons ?? [];
+    const questionCount = lessons.reduce((sum, l) => sum + (l.questions?.length ?? 0), 0);
+    return [
+      { icon: "✎", label: "阶段设置", hint: "改名", action: () => this.openSectionSettings(sectionId) },
+      {
+        icon: "＋", label: "新建课程", hint: `${lessons.length} 门现有`,
+        action: () => this.addLesson(sectionId)
+      },
+      {
+        icon: "⌫", label: "删除阶段", danger: true,
+        hint: questionCount ? `${lessons.length} 门课 ${questionCount} 题` : "空阶段",
+        action: () => this.removeSection(sectionId)
+      }
+    ];
+  }
+
+  lessonMenuItems(sectionId, lessonIndex) {
+    const lesson = this.draft?.sections?.[sectionId]?.lessons?.[lessonIndex];
+    if (!lesson) return [];
+    const questions = lesson.questions ?? [];
+    return [
+      { icon: "✎", label: "课程设置", hint: "名称 / 随机出题", action: () => this.openLessonSettings(sectionId, lessonIndex) },
+      {
+        icon: "⇄", label: lesson.shuffle ? "关闭随机出题" : "开启随机出题",
+        action: () => this.toggleLessonShuffle(sectionId, lessonIndex)
+      },
+      { icon: "＋", label: "新建题目", action: () => this.addQuestion(sectionId, lessonIndex) },
+      {
+        icon: "⧉", label: "复制课程", hint: `${questions.length} 题`,
+        action: () => this.duplicateLesson(sectionId, lessonIndex)
+      },
+      {
+        icon: "⌫", label: "删除课程", danger: true,
+        hint: questions.length ? `${questions.length} 题` : "空课程",
+        action: () => this.removeLesson(sectionId, lessonIndex)
+      }
+    ];
+  }
+
+  currentMenuItems() {
+    if (!this.menu) return [];
+    return this.menu.kind === "section"
+      ? this.sectionMenuItems(this.menu.sectionId)
+      : this.lessonMenuItems(this.menu.sectionId, this.menu.lessonIndex);
+  }
+
+  /** 菜单面板。定位靠内联 left/top（已做边界收敛），样式在 CSS 里 */
+  renderMenu() {
+    if (!this.menu) return "";
+    const items = this.currentMenuItems();
+    if (!items.length) return "";
+    const title = this.menu.kind === "section"
+      ? this.draft?.sections?.[this.menu.sectionId]?.name || this.menu.sectionId
+      : this.currentLessonOf(this.menu)?.name || "课程";
+    return `
+      <div class="editor-menu-layer" data-menu-layer>
+        <div class="editor-menu" role="menu" aria-label="操作菜单"
+          style="left:${this.menu.x}px; top:${this.menu.y}px" data-menu>
+          <p class="editor-menu-title">${escapeHtml(title)}</p>
+          ${items.map((item, index) => `
+            <button class="editor-menu-item${item.danger ? " is-danger" : ""}" type="button"
+              role="menuitem" data-menu-index="${index}">
+              <span class="editor-menu-icon" aria-hidden="true">${item.icon}</span>
+              <span class="editor-menu-label">${escapeHtml(item.label)}</span>
+              ${item.hint ? `<span class="editor-menu-hint">${escapeHtml(item.hint)}</span>` : ""}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  /** 菜单所在的那门课（右键时记录的位置，不受后续选中变化影响） */
+  currentLessonOf(menu) {
+    return this.draft?.sections?.[menu.sectionId]?.lessons?.[menu.lessonIndex] ?? null;
+  }
+
+  /**
+   * 在鼠标位置打开菜单。
+   * 菜单是固定定位，必须按视口收敛，否则在靠近右下角的那一行右键时菜单会跑出屏幕。
+   * 宽度固定（CSS 里 232px），高度随条目数变，所以先按估算位置画出来，再量真实尺寸回正 ——
+   * 硬编码一个高度在「课程菜单比阶段菜单多两项」时就会算错。
+   */
+  openMenu(menu, event) {
+    const PAD = 8;
+    const MENU_W = 232;
+    this.menu = {
+      ...menu,
+      x: Math.max(PAD, Math.min(event.clientX, window.innerWidth - MENU_W - PAD)),
+      y: Math.max(PAD, event.clientY)
+    };
+    this.render();
+
+    // 量一下真实高度，放不下就整体上移
+    const panel = this.root.querySelector("[data-menu]");
+    if (panel) {
+      const height = panel.getBoundingClientRect().height;
+      const maxY = window.innerHeight - height - PAD;
+      if (this.menu && this.menu.y > maxY) {
+        this.menu.y = Math.max(PAD, maxY);
+        panel.style.top = `${this.menu.y}px`;
+      }
+    }
+    this.root.querySelector(".editor-menu-item")?.focus();
+  }
+
+  closeMenu() {
+    if (!this.menu) return;
+    this.menu = null;
+    this.render();
+  }
+
+  /** 执行菜单第 index 项，然后关掉菜单 */
+  runMenuAction(index) {
+    const item = this.currentMenuItems()[index];
+    if (!item) return;
+    const action = item.action;
+    // 先关菜单再执行：删除类操作会弹 confirm，带着遮罩层会很怪
+    this.menu = null;
+    this.render();
+    action();
+  }
+
+  /** 键盘操作菜单：上下移动焦点、Enter 执行、Esc 关闭 */
+  handleMenuKeydown(event) {
+    if (!this.menu) return false;
+    const buttons = [...this.root.querySelectorAll(".editor-menu-item")];
+    if (!buttons.length) return false;
+    const index = buttons.indexOf(document.activeElement);
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      this.closeMenu();
+      return true;
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const delta = event.key === "ArrowDown" ? 1 : -1;
+      const next = (index + delta + buttons.length) % buttons.length;
+      buttons[next]?.focus();
+      return true;
+    }
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      (buttons[index >= 0 ? index : 0])?.click();
+      return true;
+    }
+    return false;
   }
 
   /* ---------------------------------------------------------------- */
@@ -398,6 +598,14 @@ export class EditorView {
   }
 
   renderDetail() {
+    // 阶段设置：只依赖 section，不需要选中某门课
+    if (this.detailMode === "section") {
+      const sectionId = this.selectedSectionId;
+      const section = this.draft?.sections?.[sectionId];
+      if (!section) return this.renderEmptyDetail();
+      return this.renderSectionSettings(section, sectionId);
+    }
+
     const lesson = this.currentLesson();
     if (!lesson) {
       return `
@@ -407,6 +615,10 @@ export class EditorView {
         </div>
       `;
     }
+
+    // 课程设置
+    if (this.detailMode === "lesson") return this.renderLessonSettings(lesson);
+
     const question = this.currentQuestion();
     if (!question) {
       return `
@@ -419,6 +631,128 @@ export class EditorView {
       `;
     }
     return this.renderQuestionForm(question);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 课程设置 / 阶段设置                                                */
+  /* ---------------------------------------------------------------- */
+
+  /** 没有可编辑对象时的占位（阶段被删掉、诗没有题库等） */
+  renderEmptyDetail(message = "左侧选一首诗、一个阶段开始编辑。") {
+    return `
+      <div class="editor-placeholder">
+        <p class="editor-placeholder-icon">📝</p>
+        <p>${escapeHtml(message)}</p>
+      </div>
+    `;
+  }
+
+  /** 课程设置：名称、随机出题、题目列表（可增删）。等价于 lesson 的全部字段。 */
+  renderLessonSettings(lesson) {
+    const questions = lesson.questions ?? [];
+    return `
+      <div class="editor-form" data-lesson-form>
+        <div class="editor-form-head">
+          <div>
+            <p class="editor-form-id">${escapeHtml(lesson.id || "课程")}</p>
+            <h3>课程设置</h3>
+          </div>
+          <div class="editor-form-head-actions">
+            <button class="text-button editor-lesson-done" type="button">完成</button>
+            <button class="text-button editor-remove-lesson" type="button"
+              data-lesson="${this.selectedLessonIndex}">删除课程</button>
+          </div>
+        </div>
+
+        <div class="editor-form-grid">
+          <label class="editor-field">
+            <span class="editor-field-label">课程名称 name</span>
+            <input class="editor-input" type="text" data-lesson-field="name"
+              value="${escapeHtml(lesson.name ?? "")}" placeholder="例如：选词义" />
+            <span class="editor-field-hint">显示在课程卡片标题上，同一阶段内不要重名。</span>
+          </label>
+
+          <div class="editor-field">
+            <label class="editor-checkbox">
+              <input type="checkbox" data-lesson-field="shuffle" ${lesson.shuffle ? "checked" : ""} />
+              <span>随机出题 shuffle</span>
+            </label>
+            <span class="editor-field-hint">
+              开启后每轮把题目顺序打乱；需要固定顺序的课程（如滑动窗口排序）应关掉。
+            </span>
+          </div>
+        </div>
+
+        <div class="editor-form-grid">
+          <label class="editor-field">
+            <span class="editor-field-label">课程 id（自动生成，只读）</span>
+            <input class="editor-input" type="text" value="${escapeHtml(lesson.id ?? "")}" readonly />
+            <span class="editor-field-hint">由「阶段序号 + 课程序号」决定，删改课程后会自动重排。</span>
+          </label>
+
+          <div class="editor-field">
+            <span class="editor-field-label">题目 questions（${questions.length} 道）</span>
+            <div class="editor-lesson-question-links">
+              ${questions.map((question, index) => `
+                <button class="text-button editor-open-question" type="button" data-question="${index}">
+                  ${index + 1}. ${escapeHtml(this.questionSummary(question))}
+                </button>
+              `).join("") || `<p class="editor-empty">还没有题目。</p>`}
+            </div>
+            <button class="text-button editor-add-question" type="button"
+              data-lesson="${this.selectedLessonIndex}">+ 新建题目</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /** 阶段设置：名称 + 课程一览。阶段名下只有 name 和 lessons 两个字段。 */
+  renderSectionSettings(section, sectionId) {
+    const lessons = section.lessons ?? [];
+    const questionCount = lessons.reduce((sum, l) => sum + (l.questions?.length ?? 0), 0);
+    return `
+      <div class="editor-form" data-section-form>
+        <div class="editor-form-head">
+          <div>
+            <p class="editor-form-id">${escapeHtml(sectionId)}</p>
+            <h3>阶段设置</h3>
+          </div>
+          <div class="editor-form-head-actions">
+            <button class="text-button editor-section-done" type="button">完成</button>
+          </div>
+        </div>
+
+        <div class="editor-form-grid">
+          <label class="editor-field">
+            <span class="editor-field-label">阶段名称 name</span>
+            <input class="editor-input" type="text" data-section-field="name"
+              value="${escapeHtml(section.name ?? "")}" />
+            <span class="editor-field-hint">显示在左侧阶段标签上，例如：感知 / 理解 / 字形 / 默写。</span>
+          </label>
+
+          <div class="editor-field">
+            <span class="editor-field-label">阶段 id（自动生成，只读）</span>
+            <input class="editor-input" type="text" value="${escapeHtml(sectionId)}" readonly />
+            <span class="editor-field-hint">删除阶段后，后面的阶段会自动前移重新编号。</span>
+          </div>
+        </div>
+
+        <div class="editor-field">
+          <span class="editor-field-label">课程 lessons（${lessons.length} 门，共 ${questionCount} 题）</span>
+          <div class="editor-lesson-question-links">
+            ${lessons.map((lesson, index) => `
+              <button class="text-button editor-open-lesson" type="button" data-lesson="${index}">
+                ${index + 1}. ${escapeHtml(lesson.name || lesson.id)}
+                <span class="editor-muted">· ${(lesson.questions ?? []).length} 题${lesson.shuffle ? " · 随机" : ""}</span>
+              </button>
+            `).join("") || `<p class="editor-empty">还没有课程。</p>`}
+          </div>
+          <button class="text-button editor-add-lesson" type="button"
+            data-section="${escapeHtml(sectionId)}">+ 新建课程</button>
+        </div>
+      </div>
+    `;
   }
 
   renderQuestionForm(question) {
@@ -683,7 +1017,10 @@ export class EditorView {
       const firstSection = Object.keys(sections)[0] ?? null;
       this.selectedSectionId = firstSection;
       const firstLesson = firstSection ? sections[firstSection].lessons?.[0] : null;
+      this.selectedLessonIndex = 0;
       this.selectedQuestionIndex = firstLesson?.questions?.length ? 0 : null;
+      // 换诗时详情区回到题目表单，别停在上一首的「课程设置」上
+      this.detailMode = "question";
     } catch (error) {
       if (this.selected !== entry) return;
       if (error instanceof GitHubError && error.code === "unauthorized") {
@@ -709,6 +1046,15 @@ export class EditorView {
     // 提交前全量校验，避免把会崩掉页面的题目推上线
     const problems = [];
     renumberQuestions(sections);
+    // 结构层先查一遍：空名课程、没有课程的阶段这些会直接让前端渲染出错
+    validateLessons(sections).forEach(problem => {
+      const sectionName = sections[problem.sectionId]?.name || problem.sectionId;
+      const lesson = sections[problem.sectionId]?.lessons?.[problem.lessonIndex];
+      const where = problem.lessonIndex < 0
+        ? sectionName
+        : `${sectionName} · ${lesson?.name || lesson?.id || `第 ${problem.lessonIndex + 1} 个课程`}`;
+      problems.push(`${where}：${problem.errors.join("；")}`);
+    });
     Object.entries(sections).forEach(([sectionId, section]) => {
       (section.lessons ?? []).forEach((lesson, lessonIndex) => {
         (lesson.questions ?? []).forEach((question, questionIndex) => {
@@ -844,9 +1190,49 @@ export class EditorView {
       });
     });
 
+    // 点击统一挂在 .editor-shell 上：左栏在 .editor-main 内部、右键菜单在它外面，
+    // 挂 root 或 shell 能一次覆盖两者。
+    // 注意别同时对 .editor-main 和它的后代（.editor-lesson-list）各挂一个监听，
+    // 那会让同一次点击被处理两遍（之前删课程一次删两门就是这么来的）。
+    this.root.querySelector(".editor-shell")
+      ?.addEventListener("click", event => this.handleClick(event));
+
+    // 右键：阶段标签 / 课程标题上弹出操作菜单
+    this.root.addEventListener("contextmenu", event => this.handleContextMenu(event));
+    // 菜单开着时按到别处（包括遮罩空白）就关掉
+    this.root.addEventListener("mousedown", event => {
+      if (!this.menu) return;
+      if (event.target.closest("[data-menu]")) return;
+      this.closeMenu();
+    }, true);
+    /**
+     * 菜单的键盘处理挂在 window 上、用捕获阶段。
+     * 为什么不用 this.root：快捷键模块在 document 上做了捕获监听，
+     * 某些按键会 stopPropagation，事件到不了 #app，Esc 就永远不会被我们收到。
+     * window 是最先拿到事件的，不会被截断。
+     * render() 会反复调用，所以先解绑上一轮的，避免监听器越堆越多。
+     */
+    this.unbindMenuKeys?.();
+    const onMenuKey = event => {
+      if (!this.menu) return;
+      // 菜单里没有输入框，任何按键都只服务菜单导航
+      if (this.handleMenuKeydown(event)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    window.addEventListener("keydown", onMenuKey, true);
+    this.unbindMenuKeys = () => window.removeEventListener("keydown", onMenuKey, true);
+
+    // 窗口失焦（切换标签页等）时把菜单收掉，避免回来还挂着一个
+    this.unbindMenuBlur?.();
+    const onBlur = () => { if (this.menu) this.closeMenu(); };
+    window.addEventListener("blur", onBlur);
+    this.unbindMenuBlur = () => window.removeEventListener("blur", onBlur);
+
+    // 输入类事件只关心详情区表单
     const main = this.root.querySelector(".editor-main");
-    main.addEventListener("click", event => this.handleMainClick(event));
-    main.addEventListener("change", event => this.handleMainChange(event));
+    main.addEventListener("change", event => this.handleChange(event));
     main.addEventListener("input", event => this.handleMainInput(event));
     // 粘贴整串拼音时也自动转声调（粘贴不一定先触发 input 的完整内容）
     main.addEventListener("paste", event => this.handleMainPaste(event));
@@ -905,6 +1291,7 @@ export class EditorView {
     this.selectedQuestionIndex = count
       ? (atEnd === -1 ? count - 1 : 0)
       : null;
+    this.detailMode = "question";
     this.render();
     this.focusQuestionItem();
   }
@@ -977,8 +1364,53 @@ export class EditorView {
     this.handleMainInput({ target });
   }
 
-  handleMainClick(event) {
+  /**
+   * 右键：在阶段标签或课程标题上弹菜单。
+   * 只拦这两处，其余地方保留浏览器原生菜单（方便复制文字、看链接）。
+   */
+  handleContextMenu(event) {
+    if (!this.draft) return;
+
+    const menuItem = event.target.closest("[data-menu]");
+    if (menuItem) {
+      // 菜单自己身上右键不重开
+      event.preventDefault();
+      return;
+    }
+
+    const sectionTab = event.target.closest(".editor-section-tab");
+    if (sectionTab && !sectionTab.classList.contains("editor-section-add")) {
+      event.preventDefault();
+      // 右键也顺带选中，避免「菜单显示的是别的阶段」
+      const sectionId = sectionTab.dataset.section;
+      if (sectionId !== this.selectedSectionId) {
+        this.selectedSectionId = sectionId;
+        this.selectedLessonIndex = 0;
+        this.selectedQuestionIndex = null;
+        this.detailMode = "question";
+      }
+      this.openMenu({ kind: "section", sectionId }, event);
+      return;
+    }
+
+    const lessonHead = event.target.closest(".editor-lesson-head");
+    if (lessonHead) {
+      event.preventDefault();
+      this.openMenu({
+        kind: "lesson",
+        sectionId: this.selectedSectionId,
+        lessonIndex: Number(lessonHead.dataset.lesson)
+      }, event);
+    }
+  }
+
+  handleClick(event) {
     const target = event.target;
+
+    // 右键菜单里的条目（遮罩本体由 mousedown 负责关闭，这里只要不往下走）
+    const menuItem = target.closest("[data-menu-index]");
+    if (menuItem) return this.runMenuAction(Number(menuItem.dataset.menuIndex));
+    if (target.closest("[data-menu-layer]")) return;
 
     if (target.closest(".editor-retry")) return this.loadSelected();
     if (target.closest(".editor-save")) return this.save();
@@ -988,9 +1420,11 @@ export class EditorView {
     }
 
     const sectionTab = target.closest(".editor-section-tab");
-    if (sectionTab) {
+    // 末尾那个「+」也是 .editor-section-tab，别让它走到「切阶段」分支
+    if (sectionTab && !sectionTab.classList.contains("editor-section-add")) {
       this.selectedSectionId = sectionTab.dataset.section;
       this.selectedLessonIndex = 0;
+      this.detailMode = "question";
       // 切阶段后直接落到第一节第一题，避免详情区只剩占位提示
       this.selectedQuestionIndex =
         this.draft?.sections[this.selectedSectionId]?.lessons?.[0]?.questions?.length ? 0 : null;
@@ -1007,6 +1441,7 @@ export class EditorView {
         this.selectedLessonIndex = index;
         this.selectedQuestionIndex = 0;
       }
+      this.detailMode = "question";
       this.render();
       return;
     }
@@ -1014,6 +1449,44 @@ export class EditorView {
     const questionItem = target.closest(".editor-question-item");
     if (questionItem) {
       this.selectedQuestionIndex = Number(questionItem.dataset.question);
+      this.detailMode = "question";
+      this.render();
+      return;
+    }
+
+    /* ---- 阶段 ---- */
+    const addSection = target.closest(".editor-section-add");
+    if (addSection) return this.addSection();
+
+    const sectionDone = target.closest(".editor-section-done");
+    if (sectionDone) {
+      this.detailMode = "question";
+      this.render();
+      return;
+    }
+
+    /* ---- 课程 ---- */
+    const lessonDone = target.closest(".editor-lesson-done");
+    if (lessonDone) {
+      this.detailMode = "question";
+      this.render();
+      return;
+    }
+
+    // 课程设置里的题目 / 课程快速跳转
+    const openQuestion = target.closest(".editor-open-question");
+    if (openQuestion) {
+      this.selectedQuestionIndex = Number(openQuestion.dataset.question);
+      this.detailMode = "question";
+      this.render();
+      return;
+    }
+
+    const openLesson = target.closest(".editor-open-lesson");
+    if (openLesson) {
+      this.selectedLessonIndex = Number(openLesson.dataset.lesson);
+      this.selectedQuestionIndex = null;
+      this.detailMode = "lesson";
       this.render();
       return;
     }
@@ -1074,6 +1547,50 @@ export class EditorView {
     // 输入过程中不整页重绘（会丢焦点），只更新校验提示
     this.draft.dirty = true;
     this.refreshValidation();
+  }
+
+  /**
+   * 详情区里所有 change 事件的唯一入口。
+   * 以前是「每题字段」一个监听、课程设置又一个监听，两处都挂 change 容易漏；
+   * 现在按带的数据属性分派，新增一类表单只要加一个分支。
+   */
+  handleChange(event) {
+    const target = event.target;
+    if (target.closest("[data-lesson-form]")) return this.handleLessonChange(target);
+    if (target.closest("[data-section-form]")) return this.handleSectionChange(target);
+    return this.handleMainChange(event);
+  }
+
+  /** 课程设置表单：名称 / 随机出题 */
+  handleLessonChange(target) {
+    const lesson = this.currentLesson();
+    if (!lesson) return;
+
+    // 左栏课程卡片上的「随机出题」快捷勾选
+    if (target.dataset.lessonShuffle !== undefined) {
+      lesson.shuffle = Boolean(target.checked);
+      return this.markDirty();
+    }
+
+    const field = target.dataset.lessonField;
+    if (field === "name") {
+      lesson.name = target.value.trim();
+      return this.markDirty();
+    }
+    if (field === "shuffle") {
+      lesson.shuffle = Boolean(target.checked);
+      return this.markDirty();
+    }
+  }
+
+  /** 阶段设置表单：名称 */
+  handleSectionChange(target) {
+    const section = this.draft?.sections?.[this.selectedSectionId];
+    if (!section) return;
+    if (target.dataset.sectionField === "name") {
+      section.name = target.value.trim();
+      return this.markDirty();
+    }
   }
 
   handleMainChange(event) {
@@ -1166,37 +1683,139 @@ export class EditorView {
   /* 增删改                                                            */
   /* ---------------------------------------------------------------- */
 
-  addLesson() {
-    const section = this.draft?.sections[this.selectedSectionId];
+  /* ---------------------------------------------------------------- */
+  /* 阶段 / 课程操作                                                    */
+  /* 都接受显式参数：右键菜单作用在「被右键的那一行」，不一定是当前选中的 */
+  /* ---------------------------------------------------------------- */
+
+  /** 把选中状态挪到某一阶段 / 某门课，并切到指定视图 */
+  select(sectionId, lessonIndex, { mode = "question", questionIndex = 0 } = {}) {
+    if (sectionId && this.draft?.sections?.[sectionId]) this.selectedSectionId = sectionId;
+    if (Number.isInteger(lessonIndex)) {
+      const lessons = this.draft?.sections?.[this.selectedSectionId]?.lessons ?? [];
+      this.selectedLessonIndex = Math.max(0, Math.min(lessonIndex, lessons.length - 1));
+    }
+    this.detailMode = mode;
+    this.selectedQuestionIndex = mode === "question" ? questionIndex : null;
+  }
+
+  openSectionSettings(sectionId) {
+    if (!this.draft?.sections?.[sectionId]) return;
+    this.select(sectionId, null, { mode: "section" });
+    this.render();
+  }
+
+  openLessonSettings(sectionId, lessonIndex) {
+    this.select(sectionId, lessonIndex, { mode: "lesson" });
+    this.render();
+  }
+
+  toggleLessonShuffle(sectionId, lessonIndex) {
+    const lesson = this.draft?.sections?.[sectionId]?.lessons?.[lessonIndex];
+    if (!lesson) return;
+    lesson.shuffle = !lesson.shuffle;
+    this.toast = { tone: "success", text: `「${lesson.name || lesson.id}」已${lesson.shuffle ? "开启" : "关闭"}随机出题` };
+    this.markDirty();
+    this.renderToast();
+  }
+
+  addLesson(sectionId = this.selectedSectionId) {
+    const section = this.draft?.sections?.[sectionId];
     if (!section) return;
     section.lessons ??= [];
-    section.lessons.push({
-      name: `新课程 ${section.lessons.length + 1}`,
-      id: `${this.selectedSectionId}l${section.lessons.length + 1}`,
-      shuffle: true,
-      questions: []
-    });
+    section.lessons.push(createLesson(sectionId, section.lessons.length));
     renumberQuestions(this.draft.sections);
-    this.selectedLessonIndex = section.lessons.length - 1;
-    this.selectedQuestionIndex = null;
+    // 新建后直接进课程设置，顺手把名字改掉
+    this.select(sectionId, section.lessons.length - 1, { mode: "lesson" });
     this.markDirty();
   }
 
-  removeLesson() {
-    const section = this.draft?.sections[this.selectedSectionId];
-    const lesson = section?.lessons?.[this.selectedLessonIndex];
+  removeLesson(sectionId = this.selectedSectionId, lessonIndex = this.selectedLessonIndex) {
+    const section = this.draft?.sections?.[sectionId];
+    const lesson = section?.lessons?.[lessonIndex];
     if (!lesson) return;
-    if (!confirm(`删除「${lesson.name || lesson.id}」及其中全部题目？`)) return;
-    section.lessons.splice(this.selectedLessonIndex, 1);
+    const count = (lesson.questions ?? []).length;
+    const message = count
+      ? `删除课程「${lesson.name || lesson.id}」？其中 ${count} 道题会一并删除。`
+      : `删除空课程「${lesson.name || lesson.id}」？`;
+    if (!confirm(message)) return;
+    section.lessons.splice(lessonIndex, 1);
     renumberQuestions(this.draft.sections);
-    this.selectedLessonIndex = Math.max(0, this.selectedLessonIndex - 1);
-    this.selectedQuestionIndex = null;
+    this.select(sectionId, Math.max(0, lessonIndex - 1), { mode: "question", questionIndex: null });
     this.markDirty();
   }
 
-  addQuestion() {
-    const lesson = this.currentLesson();
+  duplicateLesson(sectionId, lessonIndex) {
+    const section = this.draft?.sections?.[sectionId];
+    const lesson = section?.lessons?.[lessonIndex];
     if (!lesson) return;
+    const copy = cloneData(lesson);
+    copy.name = `${lesson.name || lesson.id} 副本`;
+    // 插到原课程后面，后面的一起后移；id 交给 renumberQuestions 重排
+    section.lessons.splice(lessonIndex + 1, 0, copy);
+    renumberQuestions(this.draft.sections);
+    this.select(sectionId, lessonIndex + 1, { mode: "lesson" });
+    this.markDirty();
+  }
+
+  addSection() {
+    if (!this.draft) return;
+    const count = Object.keys(this.draft.sections ?? {}).length;
+    const added = createSection(count);
+    this.draft.sections[`s${count + 1}`] = added;
+    // createSection 里已经把课程 id 拼成了 s{n}l1，这里统一重排一遍更稳妥
+    this.draft.sections = normalizeSections(this.draft.sections);
+    this.selectedSectionId = `s${count + 1}`;
+    this.selectedLessonIndex = 0;
+    this.selectedQuestionIndex = null;
+    // 新阶段的课程是空的，先去阶段设置改名字
+    this.detailMode = "section";
+    this.markDirty();
+  }
+
+  removeSection(sectionId) {
+    if (!this.draft?.sections?.[sectionId]) return;
+    const ids = Object.keys(this.draft.sections);
+    if (ids.length <= 1) {
+      this.toast = { tone: "error", text: "至少要保留一个阶段。" };
+      this.renderToast();
+      this.paint();
+      return;
+    }
+    const section = this.draft.sections[sectionId];
+    const questionCount = (section.lessons ?? []).reduce(
+      (sum, lesson) => sum + (lesson.questions?.length ?? 0), 0
+    );
+    const lessonCount = (section.lessons ?? []).length;
+    const message = questionCount
+      ? `删除阶段「${section.name || sectionId}」？其中的 ${lessonCount} 门课程、${questionCount} 道题会一并删除。`
+      : `删除阶段「${section.name || sectionId}」？`;
+    if (!confirm(message)) return;
+
+    // 删的是当前阶段就挪到第一个；删的是别的阶段就尽量留在原阶段上
+    const wasSelected = sectionId === this.selectedSectionId;
+    delete this.draft.sections[sectionId];
+    // 阶段键 s1/s2/... 本身带序号，删中间那个必须把后面的前移，
+    // 否则前端按 s1..s4 取目录时会撞上空洞。
+    this.draft.sections = normalizeSections(this.draft.sections);
+    const remaining = Object.keys(this.draft.sections);
+    const keep = wasSelected ? remaining[0] : (this.selectedSectionId in this.draft.sections
+      ? this.selectedSectionId : remaining[0]);
+    this.selectedSectionId = keep;
+    this.selectedLessonIndex = 0;
+    const firstLesson = this.draft.sections[keep]?.lessons?.[0];
+    this.selectedQuestionIndex = firstLesson?.questions?.length ? 0 : null;
+    this.detailMode = "question";
+    this.markDirty();
+  }
+
+  addQuestion(sectionId, lessonIndex) {
+    const lesson = Number.isInteger(lessonIndex)
+      ? this.draft?.sections?.[sectionId]?.lessons?.[lessonIndex]
+      : this.currentLesson();
+    if (!lesson) return;
+    // 右键别的课程时，把选中一并挪过去，否则新题会加进「看着是 A 实际是 B」的课程
+    if (Number.isInteger(lessonIndex)) this.select(sectionId, lessonIndex, { mode: "question" });
     lesson.questions ??= [];
     const question = createQuestion("option", this.draft.poem);
     lesson.questions.push(question);
