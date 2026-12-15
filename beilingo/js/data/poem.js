@@ -28,7 +28,7 @@ export function poemDataUrl({ level, name }, fileName) {
 /**
  * 整句朗读音频的地址：js/data/src/audio/{诗名}/{行序号}.mp3
  * 行序号与 exercise.json 中 s1 的 read 题顺序一致，从 0 开始。
- * 由 scripts/main.py 阶段四生成（朗读文本为该句拼音，避免多音字读错）。
+ * 由 scripts/data_generation/main.py 阶段四生成（朗读文本为该句拼音，避免多音字读错）。
  */
 export function poemAudioUrl(poemEntry, lineIndex) {
   if (!poemEntry?.name) {
@@ -52,7 +52,7 @@ function normalizeAuthor(author) {
 }
 
 /**
- * 与 scripts/main.py 的 generate_poems() 保持一致：
+ * 与 scripts/data_generation/main.py 的 generate_poems() 保持一致：
  * poem_ + md5("{年级}/{诗名}") 前 16 位。老数据缺 id 时前端用它兜底。
  */
 function fallbackPoemId({ level, name }) {

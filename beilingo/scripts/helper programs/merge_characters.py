@@ -2,12 +2,12 @@
 # -*- coding: utf-8 -*-
 """合并多段文本，并保证结果里每个字只出现一次。
 
-直接用 python scripts/merge_characters.py 运行，不带任何命令行参数：
+直接用 python "scripts/helper programs/merge_characters.py" 运行，不带任何命令行参数：
 脚本会请你逐行粘贴文本，空行结束，然后把去重后的结果打印出来。
 重复的字只保留首次出现的位置；空格、标点、换行都会清除。
 
 用法：
-    python scripts/merge_characters.py
+    python "scripts/helper programs/merge_characters.py"
 """
 
 from __future__ import annotations
@@ -90,6 +90,6 @@ def main() -> int:
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         print("这个脚本不接受命令行参数，请直接运行后粘贴文本：")
-        print("    python scripts/merge_characters.py")
+        print('    python "scripts/helper programs/merge_characters.py"')
         sys.exit(2)
     sys.exit(main())

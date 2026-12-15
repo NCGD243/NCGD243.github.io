@@ -3,7 +3,7 @@
 单首诗题库生成 —— 输入诗名 / 年级 / 作者，直接在终端跑。
 
 核心改进：**不再依赖 poems.txt**。
-以前必须先往 scripts/poems.txt 里登记一行，main.py 才认识这首诗。
+以前必须先往 scripts/data/poems.txt 里登记一行，main.py 才认识这首诗。
 现在只要在命令行里给出诗名（年级、朝代、作者可选）就能跑，
 缺什么就从磁盘上已有数据里补：
 
@@ -13,16 +13,16 @@
 所以「只给诗名」也能生成一首全新的诗；信息给得越多，AI 越不容易写错。
 
 用法：
-    python scripts/generate_one.py 静夜思
-    python scripts/generate_one.py 静夜思 --grade 一年级 --dynasty 唐 --author 李白
-    python scripts/generate_one.py 静夜思 --audio          # 顺便生成逐句音频
-    python scripts/generate_one.py 静夜思 --audio-force    # 音频全部重合成
-    python scripts/generate_one.py 静夜思 --dry-run        # 只看解析结果，不调 AI
-    python scripts/generate_one.py --list                  # 看看磁盘上都有哪些诗
+    python scripts/data_generation/generate_one.py 静夜思
+    python scripts/data_generation/generate_one.py 静夜思 --grade 一年级 --dynasty 唐 --author 李白
+    python scripts/data_generation/generate_one.py 静夜思 --audio          # 顺便生成逐句音频
+    python scripts/data_generation/generate_one.py 静夜思 --audio-force    # 音频全部重合成
+    python scripts/data_generation/generate_one.py 静夜思 --dry-run        # 只看解析结果，不调 AI
+    python scripts/data_generation/generate_one.py --list                  # 看看磁盘上都有哪些诗
 
 作者信息也可以写成一段，脚本会自己拆：
-    python scripts/generate_one.py 静夜思 --author "唐·李白"
-    python scripts/generate_one.py 静夜思 --author "唐 李白"
+    python scripts/data_generation/generate_one.py 静夜思 --author "唐·李白"
+    python scripts/data_generation/generate_one.py 静夜思 --author "唐 李白"
 """
 import argparse
 import importlib.util
@@ -412,7 +412,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--reuse-poem", action="store_true",
                         help="跳过阶段一，直接用磁盘上现有的 poem.json（只重做题库）")
     parser.add_argument("--no-commit", action="store_true",
-                        help="不写入 js/data，产物只留在 scripts/package/ 下供检查")
+                        help="不写入 js/data，产物只留在 scripts/data_generation/package/ 下供检查")
     parser.add_argument("--dry-run", action="store_true",
                         help="只解析并打印参数，不调用 AI、不写任何文件")
     args = parser.parse_args(argv)

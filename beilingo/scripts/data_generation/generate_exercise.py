@@ -2,10 +2,10 @@
 """只生成 exercise.json，不生成 poem.json、poems.json 或朗读音频。
 
 用法：
-  python scripts/generate_exercise.py 静夜思
-  python scripts/generate_exercise.py 静夜思 --grade 一年级
-  python scripts/generate_exercise.py                 # 扫描所有已有 poem.json
-  python scripts/generate_exercise.py 静夜思 --dry-run
+  python scripts/data_generation/generate_exercise.py 静夜思
+  python scripts/data_generation/generate_exercise.py 静夜思 --grade 一年级
+  python scripts/data_generation/generate_exercise.py  # 扫描所有已有 poem.json
+  python scripts/data_generation/generate_exercise.py 静夜思 --dry-run
 """
 import argparse
 import importlib.util

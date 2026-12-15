@@ -2,10 +2,10 @@
 """只根据本地 js/data 磁盘内容生成/更新 poems.json 索引，不生成诗句、题库或音频。
 
 用法：
-  python scripts/generate_index.py              # 扫描本地磁盘，全量重建
-  python scripts/generate_index.py 静夜思       # 只增量更新一首
-  python scripts/generate_index.py 静夜思 --grade 一年级
-  python scripts/generate_index.py --all        # 明确全量重建
+  python scripts/data_generation/generate_index.py              # 扫描本地磁盘，全量重建
+  python scripts/data_generation/generate_index.py 静夜思       # 只增量更新一首
+  python scripts/data_generation/generate_index.py 静夜思 --grade 一年级
+  python scripts/data_generation/generate_index.py --all        # 明确全量重建
 """
 import argparse
 import importlib.util

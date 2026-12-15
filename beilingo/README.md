@@ -43,26 +43,26 @@ js/data/src/audio/
 
 ### 生成音频
 
-音频生成是 `scripts/main.py` 流水线的**阶段四**，跑完题库自动执行。依赖见 `scripts/requirements.txt`：
+音频生成是 `scripts/data_generation/main.py` 流水线的**阶段四**，跑完题库自动执行。依赖见 `scripts/data/requirements.txt`：
 
 ```bash
-pip install -r scripts/requirements.txt
+pip install -r scripts/data/requirements.txt
 export DEEPSEEK_API_KEY=你的密钥     # 只跑 --audio-only 时可以不设
-python scripts/main.py
+python scripts/data_generation/main.py
 ```
 
 | 命令 | 说明 |
 | --- | --- |
-| `python scripts/main.py` | 完整流水线：poem.json → exercise.json → poems.json → 朗读音频 |
-| `python scripts/main.py --skip-audio` | 跳过阶段四，只更新数据 |
-| `python scripts/main.py --audio-only` | 只生成音频，不调用 AI 接口、不需要 API Key |
+| `python scripts/data_generation/main.py` | 完整流水线：poem.json → exercise.json → poems.json → 朗读音频 |
+| `python scripts/data_generation/main.py --skip-audio` | 跳过阶段四，只更新数据 |
+| `python scripts/data_generation/main.py --audio-only` | 只生成音频，不调用 AI 接口、不需要 API Key |
 
 - 音色 `zh-CN-XiaoxiaoNeural`，语速 `+0%`，输出**单句**音频。
 - 每次运行都会重新生成并覆盖已有 mp3；单句失败重试 3 次，
   失败的诗名会汇总在最后的日志里，重跑一次即可补上。
 - 音频阶段只在真正执行时才 `import edge_tts`，没装依赖会记一条警告并跳过，
   不影响前面三个阶段。
-- 新增诗篇：把诗名加进 `scripts/poems.txt` 跑完整流水线即可，音频会一并生成。
+- 新增诗篇：把诗名加进 `scripts/data/poems.txt` 跑完整流水线即可，音频会一并生成。
   音频阶段只处理 `poems.txt` 中列出的诗篇。
 
 ### 前端播放与降级逻辑

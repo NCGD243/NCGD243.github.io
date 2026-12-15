@@ -35,7 +35,7 @@ function isAutoplayBlocked(error) {
  * 播放一句诗的朗读。
  *
  * 播放整句预录音频 js/data/src/audio/{诗名}/{序号}.mp3 —— 一句一个文件，
- * 由 scripts/main.py 阶段四用这句的拼音合成（多音字由拼音决定，读得准），
+ * 由 scripts/data_generation/main.py 阶段四用这句的拼音合成（多音字由拼音决定，读得准），
  * 整句一口气读完，有自然语调，不会像拼字那样一顿一顿。
  * 序号 = 该句在 s1 中第几个 read 题（exercise.json.audioIndex），从 0 开始。
  *

@@ -123,7 +123,7 @@ export const REPO = {
 
 /**
  * localhost / 127.0.0.1 / 局域网 IP 打开 → 本地编辑模式，
- * 通过 scripts/dev_server.py 直接读写磁盘。
+ * 通过 scripts/helper programs/dev_server.py 直接读写磁盘。
  * 线上（*.github.io 等）→ 远程模式，走 GitHub Contents API。
  *
  * 判断依据是 hostname，不是 protocol —— WebStorm 内置服务器也是 http。
@@ -154,7 +154,7 @@ export async function checkLocalServer() {
     return {
       ok: false,
       reason: `本地编辑需要先启动服务：在项目根目录运行 ` +
-        `python scripts/dev_server.py，然后打开 http://localhost:8866/beilingo/index.html`
+        `python scripts/helper programs/dev_server.py，然后打开 http://localhost:8866/beilingo/index.html`
     };
   }
 }
@@ -174,7 +174,7 @@ async function localRequest(url, options = {}) {
     });
   } catch {
     throw new GitHubError(
-      "连不上本地编辑服务。请确认 python scripts/dev_server.py 正在运行（默认 8866 端口）。",
+      "连不上本地编辑服务。请确认 python scripts/helper programs/dev_server.py 正在运行（默认 8866 端口）。",
       { code: "local-unreachable" }
     );
   }

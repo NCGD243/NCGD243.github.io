@@ -8,7 +8,7 @@
      保存后自动 `git add`，方便在 WebStorm 的 Git 面板里检查再提交。
 
 用法：
-    python scripts/dev_server.py [--port 8866] [--no-git]
+    python "scripts/helper programs/dev_server.py" [--port 8866] [--no-git]
 
 然后在浏览器打开 http://localhost:8866/beilingo/index.html
 """
@@ -44,8 +44,11 @@ def find_repo_root() -> Path:
     here = Path(__file__).resolve()
     candidates = [p for p in here.parents if (p / ".git").exists()]
     if not candidates:
-        # 没有 .git（例如导出成 zip）：本文件位于 <仓库根>/beilingo/scripts/
-        return here.parent.parent.parent
+        # 没有 .git（例如导出成 zip）：从 helper programs 向上定位 beilingo 根。
+        for candidate in here.parents:
+            if (candidate / "js" / "data").is_dir():
+                return candidate.parent if candidate.name == "beilingo" else candidate
+        return here.parents[2]
 
     for candidate in candidates:
         if (candidate / "beilingo" / "js" / "data").is_dir():
@@ -56,7 +59,7 @@ def find_repo_root() -> Path:
 class Handler(http.server.SimpleHTTPRequestHandler):
     """静态文件 + 题库读写 API。"""
 
-    repo_root: Path = Path(".")
+    repo_root: Path = Path("..")
     enable_git: bool = True
 
     def __init__(self, *args, **kwargs):

@@ -22,12 +22,14 @@ API_URL = "https://api.deepseek.com/v1/chat/completions"
 MODEL = "deepseek-chat"
 MAX_TOKEN_EXPONENT = 14
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = ROOT / "scripts"
+DATA_CONFIG_DIR = SCRIPTS_DIR / "data"
 DATA_DIR = ROOT / "js" / "data"
-POEMS_TXT = SCRIPTS_DIR / "poems.txt"
-PROMPT_POEM_PATH = SCRIPTS_DIR / "generate_poem_command.txt"
-PROMPT_EXERCISE_PATH = SCRIPTS_DIR / "generate_exercises_command.txt"
+POEMS_TXT = DATA_CONFIG_DIR / "poems.txt"
+PROMPT_POEM_PATH = DATA_CONFIG_DIR / "generate_poem_command.txt"
+PROMPT_EXERCISE_PATH = DATA_CONFIG_DIR / "generate_exercises_command.txt"
+REQUIREMENTS_PATH = DATA_CONFIG_DIR / "requirements.txt"
 INDEX_FILE = DATA_DIR / "poems.json"
 AUDIO_DIR = DATA_DIR / "src" / "audio"  # 逐句朗读音频：src/audio/{诗名}/{序号}.mp3
 LOG_FILE = ROOT / "log.txt" # 新增日志路径
@@ -202,7 +204,7 @@ def strip_all_punct(line: str) -> str:
 
 def call_deepseek(prompt: str, max_retries: int = 5) -> str:
     if requests is None:
-        raise RuntimeError("缺少 requests 依赖，无法调用 AI 接口。请先 pip install -r scripts/requirements.txt")
+        raise RuntimeError("缺少 requests 依赖，无法调用 AI 接口。请先 pip install -r scripts/data/requirements.txt")
     headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
     accumulated = ""
     messages = [{"role": "user", "content": prompt}]
@@ -793,7 +795,7 @@ def generate_audio(force: bool = False,
     try:
         import edge_tts  # noqa: F401
     except ImportError:
-        log("警告", "未安装 edge-tts，已跳过音频生成。安装后重跑：pip install -r scripts/requirements.txt")
+        log("警告", "未安装 edge-tts，已跳过音频生成。安装后重跑：pip install -r scripts/data/requirements.txt")
         return 0, []
 
     targets = only if only is not None else list_poem_directories()
