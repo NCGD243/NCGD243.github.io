@@ -1,0 +1,957 @@
+{
+  "sections": {
+    "s1": {
+      "name": "感知",
+      "lessons": [
+        {
+          "name": "朗读感知",
+          "id": "s1l1",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s1l1q1",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "独坐幽篁里"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "dú zuò yōu huáng lǐ"
+              }
+            },
+            {
+              "id": "s1l1q2",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "弹琴复长啸"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "tán qín fù cháng xiào"
+              }
+            },
+            {
+              "id": "s1l1q3",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "深林人不知"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "shēn lín rén bù zhī"
+              }
+            },
+            {
+              "id": "s1l1q4",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "明月来相照"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "míng yuè lái xiāng zhào"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s2": {
+      "name": "理解",
+      "lessons": [
+        {
+          "name": "选词义",
+          "id": "s2l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l1q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“幽篁”的意思是？",
+                "options": [
+                  "幽深的竹林",
+                  "幽暗的房屋",
+                  "幽静的山谷",
+                  "幽香的兰花"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“长啸”的意思是？",
+                "options": [
+                  "撮口发出长而清脆的声音",
+                  "大声哭泣",
+                  "长久地叹息",
+                  "高声呼喊别人的名字"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“深林”的意思是？",
+                "options": [
+                  "幽深的树林",
+                  "深色的木头",
+                  "深山中的寺庙",
+                  "茂密的草丛"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“相照”的意思是？",
+                "options": [
+                  "照射、映照",
+                  "互相照顾",
+                  "彼此对照",
+                  "一起拍照"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "给意思选诗句",
+          "id": "s2l2",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l2q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "下列哪句诗的意思是“独自坐在幽深的竹林里”？",
+                "options": [
+                  "独坐幽篁里",
+                  "弹琴复长啸",
+                  "深林人不知",
+                  "明月来相照"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "下列哪句诗的意思是“一边弹琴一边撮口长啸”？",
+                "options": [
+                  "弹琴复长啸",
+                  "独坐幽篁里",
+                  "深林人不知",
+                  "明月来相照"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "下列哪句诗的意思是“幽深的树林里没有人知道”？",
+                "options": [
+                  "深林人不知",
+                  "独坐幽篁里",
+                  "弹琴复长啸",
+                  "明月来相照"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "下列哪句诗的意思是“只有明月来映照”？",
+                "options": [
+                  "明月来相照",
+                  "独坐幽篁里",
+                  "弹琴复长啸",
+                  "深林人不知"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "给诗句选意思",
+          "id": "s2l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l3q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“独坐幽篁里”的意思是？",
+                "options": [
+                  "独自坐在幽深的竹林里",
+                  "独自坐在幽暗的房间里",
+                  "独自站在幽静的山谷中",
+                  "独自躺在幽香的兰草旁"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“弹琴复长啸”的意思是？",
+                "options": [
+                  "一边弹琴一边撮口长啸",
+                  "弹完琴后又大声哭泣",
+                  "弹着琴长久地叹息",
+                  "弹琴时高声呼喊友人的名字"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“深林人不知”的意思是？",
+                "options": [
+                  "幽深的树林里没有人知道",
+                  "深色的树林里没有人居住",
+                  "深山中的寺庙无人知晓",
+                  "茂密的草丛里没有人发现"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“明月来相照”的意思是？",
+                "options": [
+                  "只有明月来映照",
+                  "明亮的月亮互相照顾",
+                  "明月升起彼此对照",
+                  "明月出来一起拍照"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s3": {
+      "name": "字形",
+      "lessons": [
+        {
+          "name": "字形填空",
+          "id": "s3l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s3l1q1",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "独坐幽__里",
+                "answer": "篁"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "huáng"
+              }
+            },
+            {
+              "id": "s3l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "弹琴复长__",
+                "answer": "啸"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "xiào"
+              }
+            },
+            {
+              "id": "s3l1q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "深林人__知",
+                "answer": "不"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "bù"
+              }
+            },
+            {
+              "id": "s3l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "明月来相__",
+                "answer": "照"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "zhào"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s4": {
+      "name": "默写",
+      "lessons": [
+        {
+          "name": "上下句填空",
+          "id": "s4l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l1q1",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，弹琴复长啸",
+                "answer": "独坐幽篁里"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "独坐幽篁里，______",
+                "answer": "弹琴复长啸"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，明月来相照",
+                "answer": "深林人不知"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "深林人不知，______",
+                "answer": "明月来相照"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "滑动窗口排序",
+          "id": "s4l2",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l2q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "独坐幽篁里",
+                  "弹琴复长啸"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q2",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "弹琴复长啸",
+                  "深林人不知"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "深林人不知",
+                  "明月来相照"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "整联填空与查缺补漏",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "独坐幽篁里，弹琴复长啸。______，______",
+                "answer": "深林人不知，明月来相照"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，______。深林人不知，明月来相照",
+                "answer": "独坐幽篁里，弹琴复长啸"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "综合排序与渐进挖空",
+          "id": "s4l4",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l4q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "独坐幽篁里",
+                  "弹琴复长啸",
+                  "深林人不知",
+                  "明月来相照"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "独坐幽篁里"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "弹琴复长啸"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "深林人不知"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "明月来相照"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

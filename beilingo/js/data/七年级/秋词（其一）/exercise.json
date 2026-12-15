@@ -1,0 +1,957 @@
+{
+  "sections": {
+    "s1": {
+      "name": "感知",
+      "lessons": [
+        {
+          "name": "朗读感知",
+          "id": "s1l1",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s1l1q1",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "自古逢秋悲寂寥"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "zì gǔ féng qiū bēi jì liáo"
+              }
+            },
+            {
+              "id": "s1l1q2",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "我言秋日胜春朝"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "wǒ yán qiū rì shèng chūn zhāo"
+              }
+            },
+            {
+              "id": "s1l1q3",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "晴空一鹤排云上"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "qíng kōng yī hè pái yún shàng"
+              }
+            },
+            {
+              "id": "s1l1q4",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "便引诗情到碧霄"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "biàn yǐn shī qíng dào bì xiāo"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s2": {
+      "name": "理解",
+      "lessons": [
+        {
+          "name": "选词义",
+          "id": "s2l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l1q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“寂寥”的意思是？",
+                "options": [
+                  "冷清、萧条",
+                  "寂静无声的夜晚",
+                  "孤独寂寞的心情",
+                  "空旷辽阔的原野"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“春朝”的意思是？",
+                "options": [
+                  "春天的早晨",
+                  "春天的朝廷",
+                  "春天的潮水",
+                  "春天的朝拜"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“排云”的意思是？",
+                "options": [
+                  "推开云层",
+                  "排列成云的形状",
+                  "排挤云朵",
+                  "云层排成队列"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“碧霄”的意思是？",
+                "options": [
+                  "碧蓝的天空",
+                  "碧绿的湖水",
+                  "碧玉般的云霄",
+                  "青碧色的山崖"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "给意思选诗句",
+          "id": "s2l2",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l2q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪句诗表达了“自古以来人们逢秋便感到悲凉寂寥”的意思？",
+                "options": [
+                  "自古逢秋悲寂寥",
+                  "我言秋日胜春朝",
+                  "晴空一鹤排云上",
+                  "便引诗情到碧霄"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪句诗表达了“我却说秋天的景色胜过春天的早晨”的意思？",
+                "options": [
+                  "我言秋日胜春朝",
+                  "自古逢秋悲寂寥",
+                  "晴空一鹤排云上",
+                  "便引诗情到碧霄"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪句诗描绘了“晴朗的天空中一只鹤推开云层向上飞去”的画面？",
+                "options": [
+                  "晴空一鹤排云上",
+                  "自古逢秋悲寂寥",
+                  "我言秋日胜春朝",
+                  "便引诗情到碧霄"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪句诗表达了“便把我的诗情引到了碧蓝的天空”的意思？",
+                "options": [
+                  "便引诗情到碧霄",
+                  "自古逢秋悲寂寥",
+                  "我言秋日胜春朝",
+                  "晴空一鹤排云上"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "给诗句选意思",
+          "id": "s2l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l3q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“自古逢秋悲寂寥”的意思是？",
+                "options": [
+                  "自古以来人们遇到秋天就感到悲凉寂寥",
+                  "自古以来人们遇到秋天就感到欢喜热闹",
+                  "自古以来人们遇到秋天就感到困倦乏力",
+                  "自古以来人们遇到秋天就感到思念故乡"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“我言秋日胜春朝”的意思是？",
+                "options": [
+                  "我说秋天的景色胜过春天的早晨",
+                  "我说秋天的景色不如春天的早晨",
+                  "我说秋天的景色胜过春天的傍晚",
+                  "我说秋天的景色胜过春天的正午"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“晴空一鹤排云上”的意思是？",
+                "options": [
+                  "晴朗的天空中一只鹤推开云层向上飞去",
+                  "晴朗的天空中一只鹤排成一行飞过",
+                  "晴朗的天空中一群鹤推开云层向上飞去",
+                  "阴沉的天空中一只鹤推开云层向上飞去"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“便引诗情到碧霄”的意思是？",
+                "options": [
+                  "便把我的诗情引到了碧蓝的天空",
+                  "便把我的诗情引到了碧绿的湖水",
+                  "便把我的诗情引到了碧玉般的山崖",
+                  "便把我的诗情引到了碧色的云霄之外"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s3": {
+      "name": "字形",
+      "lessons": [
+        {
+          "name": "字形填空",
+          "id": "s3l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s3l1q1",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "自古逢秋悲__寥",
+                "answer": "寂"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "jì"
+              }
+            },
+            {
+              "id": "s3l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "我言秋日胜春__",
+                "answer": "朝"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "zhāo"
+              }
+            },
+            {
+              "id": "s3l1q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "晴空一鹤__云上",
+                "answer": "排"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "pái"
+              }
+            },
+            {
+              "id": "s3l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "便引诗情到碧__",
+                "answer": "霄"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "xiāo"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s4": {
+      "name": "默写",
+      "lessons": [
+        {
+          "name": "上下句填空",
+          "id": "s4l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l1q1",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，我言秋日胜春朝",
+                "answer": "自古逢秋悲寂寥"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "自古逢秋悲寂寥，______",
+                "answer": "我言秋日胜春朝"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，便引诗情到碧霄",
+                "answer": "晴空一鹤排云上"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "晴空一鹤排云上，______",
+                "answer": "便引诗情到碧霄"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "滑动窗口排序",
+          "id": "s4l2",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l2q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "自古逢秋悲寂寥",
+                  "我言秋日胜春朝"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q2",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "我言秋日胜春朝",
+                  "晴空一鹤排云上"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "晴空一鹤排云上",
+                  "便引诗情到碧霄"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "整联填空与查缺补漏",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "自古逢秋悲寂寥，我言秋日胜春朝。______，______",
+                "answer": "晴空一鹤排云上，便引诗情到碧霄"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，______。晴空一鹤排云上，便引诗情到碧霄",
+                "answer": "自古逢秋悲寂寥，我言秋日胜春朝"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "综合排序与渐进挖空",
+          "id": "s4l4",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l4q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "自古逢秋悲寂寥",
+                  "我言秋日胜春朝",
+                  "晴空一鹤排云上",
+                  "便引诗情到碧霄"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "自古逢秋悲寂寥"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "我言秋日胜春朝"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "晴空一鹤排云上"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "便引诗情到碧霄"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

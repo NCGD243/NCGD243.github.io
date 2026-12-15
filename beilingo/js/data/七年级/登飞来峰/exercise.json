@@ -1,0 +1,957 @@
+{
+  "sections": {
+    "s1": {
+      "name": "感知",
+      "lessons": [
+        {
+          "name": "朗读感知",
+          "id": "s1l1",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s1l1q1",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "飞来山上千寻塔"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "fēi lái shān shàng qiān xún tǎ"
+              }
+            },
+            {
+              "id": "s1l1q2",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "闻说鸡鸣见日升"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "wén shuō jī míng jiàn rì shēng"
+              }
+            },
+            {
+              "id": "s1l1q3",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "不畏浮云遮望眼"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "bù wèi fú yún zhē wàng yǎn"
+              }
+            },
+            {
+              "id": "s1l1q4",
+              "type": "read",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "朗读",
+              "otherInfo": {
+                "line": "自缘身在最高层"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "zì yuán shēn zài zuì gāo céng"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s2": {
+      "name": "理解",
+      "lessons": [
+        {
+          "name": "选词义",
+          "id": "s2l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l1q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“千寻”的意思是？",
+                "options": [
+                  "形容极高，寻是古代长度单位",
+                  "寻找一千次",
+                  "一千个人",
+                  "形容极远的路程"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“闻说”的意思是？",
+                "options": [
+                  "听说",
+                  "闻到气味",
+                  "看见",
+                  "询问"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“不畏”的意思是？",
+                "options": [
+                  "不怕",
+                  "不尊敬",
+                  "不畏惧寒冷",
+                  "不害怕失败"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“自缘”的意思是？",
+                "options": [
+                  "只因为",
+                  "自己缘分",
+                  "自然原因",
+                  "自从"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "给意思选诗句",
+          "id": "s2l2",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l2q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪句诗描写了飞来峰上极高的塔？",
+                "options": [
+                  "飞来山上千寻塔",
+                  "闻说鸡鸣见日升",
+                  "不畏浮云遮望眼",
+                  "自缘身在最高层"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪句诗写听说鸡鸣时能看见太阳升起？",
+                "options": [
+                  "闻说鸡鸣见日升",
+                  "飞来山上千寻塔",
+                  "不畏浮云遮望眼",
+                  "自缘身在最高层"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪句诗表达了不怕浮云遮挡视线的意思？",
+                "options": [
+                  "不畏浮云遮望眼",
+                  "飞来山上千寻塔",
+                  "闻说鸡鸣见日升",
+                  "自缘身在最高层"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "以下哪句诗说明是因为身处最高层？",
+                "options": [
+                  "自缘身在最高层",
+                  "飞来山上千寻塔",
+                  "闻说鸡鸣见日升",
+                  "不畏浮云遮望眼"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "给诗句选意思",
+          "id": "s2l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l3q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“飞来山上千寻塔”的意思是？",
+                "options": [
+                  "飞来峰上有一座极高的塔",
+                  "飞来峰上有一千座塔",
+                  "飞来峰上有一座千年的古塔",
+                  "飞来峰上有一座塔，塔高一千米"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“闻说鸡鸣见日升”的意思是？",
+                "options": [
+                  "听说鸡叫的时候能看见太阳升起",
+                  "听见鸡叫就看见太阳升起来了",
+                  "听说鸡叫时太阳已经升得很高",
+                  "闻到鸡鸣声就知道太阳要升起了"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“不畏浮云遮望眼”的意思是？",
+                "options": [
+                  "不怕浮云遮挡远望的视线",
+                  "不害怕天上的云遮住眼睛",
+                  "不畏惧浮云挡住看风景的眼睛",
+                  "不怕浮云遮住望远的眼睛"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“自缘身在最高层”的意思是？",
+                "options": [
+                  "只因为自己站在最高的地方",
+                  "自然是因为身体在最高的一层",
+                  "自己缘分到了最高层",
+                  "因为自己身在最高的楼层"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s3": {
+      "name": "字形",
+      "lessons": [
+        {
+          "name": "字形填空",
+          "id": "s3l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s3l1q1",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "飞来山上千__塔",
+                "answer": "寻"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "xún"
+              }
+            },
+            {
+              "id": "s3l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "闻说鸡鸣见日__",
+                "answer": "升"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "shēng"
+              }
+            },
+            {
+              "id": "s3l1q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "不畏浮云遮__眼",
+                "answer": "望"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "wàng"
+              }
+            },
+            {
+              "id": "s3l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "自缘身在最高__",
+                "answer": "层"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "céng"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s4": {
+      "name": "默写",
+      "lessons": [
+        {
+          "name": "上下句填空",
+          "id": "s4l1",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l1q1",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，闻说鸡鸣见日升",
+                "answer": "飞来山上千寻塔"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "飞来山上千寻塔，______",
+                "answer": "闻说鸡鸣见日升"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q3",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，自缘身在最高层",
+                "answer": "不畏浮云遮望眼"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "不畏浮云遮望眼，______",
+                "answer": "自缘身在最高层"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "滑动窗口排序",
+          "id": "s4l2",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l2q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "飞来山上千寻塔",
+                  "闻说鸡鸣见日升"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q2",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "闻说鸡鸣见日升",
+                  "不畏浮云遮望眼"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l2q3",
+              "type": "order",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "不畏浮云遮望眼",
+                  "自缘身在最高层"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "整联填空与查缺补漏",
+          "id": "s4l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s4l3q1",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "飞来山上千寻塔，闻说鸡鸣见日升。______，______",
+                "answer": "不畏浮云遮望眼，自缘身在最高层"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l3q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，______。不畏浮云遮望眼，自缘身在最高层",
+                "answer": "飞来山上千寻塔，闻说鸡鸣见日升"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "综合排序与渐进挖空",
+          "id": "s4l4",
+          "shuffle": false,
+          "questions": [
+            {
+              "id": "s4l4q1",
+              "type": "order",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [],
+              "prompt": "排序",
+              "otherInfo": {
+                "lines": [
+                  "飞来山上千寻塔",
+                  "闻说鸡鸣见日升",
+                  "不畏浮云遮望眼",
+                  "自缘身在最高层"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "飞来山上千寻塔"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "闻说鸡鸣见日升"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "不畏浮云遮望眼"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "自缘身在最高层"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

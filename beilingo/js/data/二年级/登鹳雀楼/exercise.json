@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "朗读感知",
+          "name": "朗读",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -108,12 +108,12 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“白日依山尽”中“依”的意思是？",
+                "content": "“白日”的意思是？",
                 "options": [
-                  "依傍、靠着",
-                  "依照、按照",
-                  "依依不舍",
-                  "依靠别人生活"
+                  "太阳",
+                  "白天",
+                  "白色的日头",
+                  "时光"
                 ]
               },
               "pinyinInfo": {
@@ -132,12 +132,12 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“白日依山尽”中“尽”的意思是？",
+                "content": "“依”的意思是？",
                 "options": [
-                  "消失、落下",
-                  "尽头、终点",
-                  "全部、都",
-                  "竭尽、用尽"
+                  "依傍，靠着",
+                  "依照",
+                  "依恋",
+                  "依然"
                 ]
               },
               "pinyinInfo": {
@@ -150,18 +150,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  2,
-                  1
+                  1,
+                  2
                 ]
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“欲穷千里目”中“欲”的意思是？",
+                "content": "“入”的意思是？",
                 "options": [
-                  "想要、希望",
-                  "欲望、贪欲",
-                  "将要、快要",
-                  "需要、必须"
+                  "流入",
+                  "进入",
+                  "收入",
+                  "加入"
                 ]
               },
               "pinyinInfo": {
@@ -180,12 +180,60 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“欲穷千里目”中“穷”的意思是？",
+                "content": "“欲”的意思是？",
                 "options": [
-                  "穷尽、看尽",
-                  "贫穷、穷困",
-                  "穷追、追究",
-                  "穷困潦倒"
+                  "想要",
+                  "欲望",
+                  "将要",
+                  "贪欲"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q5",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“穷”的意思是？",
+                "options": [
+                  "穷尽，看尽",
+                  "贫穷",
+                  "穷困",
+                  "穷追"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q6",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“更”的意思是？",
+                "options": [
+                  "再，又",
+                  "更加",
+                  "更换",
+                  "更好"
                 ]
               },
               "pinyinInfo": {
@@ -206,7 +254,7 @@
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "太阳依傍着山峦缓缓落下。",
+                "content": "“太阳依傍着山峦缓缓落下”对应哪句诗？",
                 "options": [
                   "白日依山尽",
                   "黄河入海流",
@@ -225,7 +273,7 @@
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "黄河奔腾着流入大海。",
+                "content": "“黄河奔腾着流入大海”对应哪句诗？",
                 "options": [
                   "黄河入海流",
                   "白日依山尽",
@@ -244,7 +292,7 @@
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "想要看到千里之外的景色。",
+                "content": "“想要看到千里之外的风光”对应哪句诗？",
                 "options": [
                   "欲穷千里目",
                   "白日依山尽",
@@ -263,7 +311,7 @@
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "就要再登上一层高楼。",
+                "content": "“那就再登上一层楼”对应哪句诗？",
                 "options": [
                   "更上一层楼",
                   "白日依山尽",
@@ -297,9 +345,9 @@
                 "content": "“白日依山尽”的意思是？",
                 "options": [
                   "太阳依傍着山峦缓缓落下",
-                  "太阳从山后缓缓升起",
-                  "白色的太阳照耀着群山",
-                  "太阳落山后天色变白"
+                  "白天靠着山边结束",
+                  "白色的太阳从山后升起",
+                  "太阳照耀着群山"
                 ]
               },
               "pinyinInfo": {
@@ -321,9 +369,9 @@
                 "content": "“黄河入海流”的意思是？",
                 "options": [
                   "黄河奔腾着流入大海",
-                  "黄河的水流入了黄海",
-                  "黄河从大海中流出来",
-                  "黄河的水流向东方"
+                  "黄河的水流进大海",
+                  "黄河从大海流出来",
+                  "黄河在入海口分流"
                 ]
               },
               "pinyinInfo": {
@@ -344,10 +392,10 @@
               "otherInfo": {
                 "content": "“欲穷千里目”的意思是？",
                 "options": [
-                  "想要看到千里之外的景色",
-                  "想要走完千里的路程",
-                  "眼睛已经看不清千里之外",
-                  "千里之外的风光已经看尽"
+                  "想要看到千里之外的风光",
+                  "想要走到千里之外",
+                  "眼睛已经看尽了千里",
+                  "穷困得只能看千里"
                 ]
               },
               "pinyinInfo": {
@@ -368,10 +416,10 @@
               "otherInfo": {
                 "content": "“更上一层楼”的意思是？",
                 "options": [
-                  "就要再登上一层高楼",
-                  "已经登上了最高一层楼",
-                  "更换一座更高的楼",
-                  "在楼上再建一层楼"
+                  "那就再登上一层楼",
+                  "更换到另一层楼",
+                  "更加上了一层楼",
+                  "又建了一层楼"
                 ]
               },
               "pinyinInfo": {
@@ -386,7 +434,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形拼写",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -407,12 +455,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "白__依山尽",
-                "answer": "白日依山尽"
+                "content": "白日__山尽",
+                "answer": "依"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "rì"
+                "pinyin": "yī"
               }
             },
             {
@@ -432,12 +480,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "黄河入海__",
-                "answer": "黄河入海流"
+                "content": "黄河__海流",
+                "answer": "入"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "liú"
+                "pinyin": "rù"
               }
             },
             {
@@ -457,12 +505,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "欲穷千里__",
-                "answer": "欲穷千里目"
+                "content": "欲__千里目",
+                "answer": "穷"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "mù"
+                "pinyin": "qióng"
               }
             },
             {
@@ -482,12 +530,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "更上一层__",
-                "answer": "更上一层楼"
+                "content": "更上__层楼",
+                "answer": "一"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "lóu"
+                "pinyin": "yī"
               }
             }
           ]

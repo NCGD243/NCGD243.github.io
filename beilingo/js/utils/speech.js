@@ -1,8 +1,8 @@
 // ../utils/speech.js
 //
-// 浏览器原生朗读（speechSynthesis）。现在只作为 QuestionRenderer.playLine()
-// 的降级方案：优先用 js/data/src/audio/chars 下预生成的单字音频拼接整句，
-// 索引缺失、某个字没有音频或播放失败时才调用这里的 speak()。
+// 浏览器原生朗读（speechSynthesis）。作为 QuestionRenderer.playLine()
+// 的降级方案：整句预录音频（js/data/src/audio/{诗名}/{序号}.mp3）缺失
+// 或播放失败时，用这里兜底，避免完全没声。
 // 这样平板 / 手机上受手势栈和 TTS 引擎限制的问题就被绕开了。
 
 let voicesReady = false;

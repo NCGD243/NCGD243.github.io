@@ -1,8 +1,7 @@
 import { speak, stopSpeaking } from "../utils/speech.js";
 import { AUTO_PLAY_DELAY_MS, POEM_BLOCK_MOVE_DURATION_MS } from "../config.js";
 import { getCharacterSea } from "../data/characterLibrary.js";
-import { resolveCharAudio, poemAudioUrl } from "../data/poem.js";
-
+import { poemAudioUrl } from "../data/poem.js";
 const correctAnswerAudio = new Audio(new URL("../data/src/soundeffects/correct.wav", import.meta.url));
 const incorrectAnswerAudio = new Audio(new URL("../data/src/soundeffects/incorrect.wav", import.meta.url));
 
@@ -35,19 +34,20 @@ function isAutoplayBlocked(error) {
 /**
  * 播放一句诗的朗读。
  *
- * 优先播放整句预录音频 js/data/src/audio/{诗名}/{序号}.mp3 —— 一句一个文件，
+ * 播放整句预录音频 js/data/src/audio/{诗名}/{序号}.mp3 —— 一句一个文件，
  * 由 scripts/main.py 阶段四用这句的拼音合成（多音字由拼音决定，读得准），
  * 整句一口气读完，有自然语调，不会像拼字那样一顿一顿。
  * 序号 = 该句在 s1 中第几个 read 题（exercise.json.audioIndex），从 0 开始。
  *
- * 整句音频缺失 / 解码失败时，退回用单字音频逐字拼接
- * （js/data/src/audio/chars/{声调}/{拼音}.mp3）；再失败才退回 speechSynthesis。
+ * 整句音频缺失 / 解码失败时直接退回 speechSynthesis（浏览器自带朗读）。
+ * 不再做「单字拼接」那一层 —— 一个字一个 mp3 拼出来的句子一顿一顿，
+ * 反而不如浏览器朗读自然，已经停用。
  *
  * @param {{level?: string, name?: string} | null} poemEntry 当前诗篇
  * @param {number | undefined} lineIndex 该句在 s1 中的序号（exercise.json.audioIndex）
  * @param {string} text 诗句原文，用于降级朗读
  * @param {{auto?: boolean, pinyin?: string}} options auto=true 表示由自动朗读触发，
- *        被策略拦截时可以挂起补播；pinyin 为该句带声调拼音（逐字对齐，用于单字降级）
+ *        被策略拦截时可以挂起补播
  */
 export async function playLine(poemEntry, lineIndex, text, options = {}) {
   const { auto = false } = options;
@@ -57,7 +57,7 @@ export async function playLine(poemEntry, lineIndex, text, options = {}) {
   const token = Symbol("line-audio");
   activeLineToken = token;
 
-  // 1) 整句预录音频：一句一个文件，最自然
+  // 整句预录音频：一句一个文件，最自然
   if (poemEntry?.name && Number.isInteger(lineIndex)) {
     try {
       await playWholeLine(poemAudioUrl(poemEntry, lineIndex), token);
@@ -66,41 +66,25 @@ export async function playLine(poemEntry, lineIndex, text, options = {}) {
       return;
     } catch (error) {
       if (activeLineToken !== token) return;
+
+      // 自动朗读被浏览器策略拦截：这次没出声不是文件问题，等下一次用户手势再补播，
+      // 不要降级成 speechSynthesis（它同样会被策略拦，还会和 mp3 抢播放）。
       if (auto && isAutoplayBlocked(error)) {
         pendingAutoPlay = () => playLine(poemEntry, lineIndex, text, { ...options, auto: false });
         return;
       }
+
       console.warn(
-        `整句音频不可用，改用单字拼接：${poemEntry.name}/${lineIndex}`,
+        `整句音频不可用，改用浏览器朗读：${poemEntry.name}/${lineIndex}`,
         error
       );
     }
   }
 
-  // 2) 单字拼接兜底
-  const segments = await resolveCharAudio(text, options.pinyin);
-  if (!segments) {
-    speak(text);
-    return;
-  }
-
-  try {
-    await playSegments(segments, token);
-    if (activeLineToken === token) activeLineToken = null;
-    pendingAutoPlay = null;
-  } catch (error) {
-    if (activeLineToken === token) activeLineToken = null;
-
-    // 自动朗读被浏览器策略拦截：这次没出声不是文件问题，等下一次用户手势再补播，
-    // 不要降级成 speechSynthesis（它同样会被策略拦，还会和 mp3 抢播放）。
-    if (auto && isAutoplayBlocked(error)) {
-      pendingAutoPlay = () => playLine(poemEntry, lineIndex, text, { ...options, auto: false });
-      return;
-    }
-
-    console.warn(`单字音频不可用，改用浏览器朗读：${poemEntry?.name ?? ""}/${lineIndex}`, error);
-    speak(text);
-  }
+  // 降级：浏览器自带朗读
+  if (activeLineToken === token) activeLineToken = null;
+  pendingAutoPlay = null;
+  speak(text);
 }
 
 /**
@@ -136,37 +120,8 @@ function playWholeLine(url, token) {
   });
 }
 
-/** 句末停顿：最后一个字之后稍作停留，听感上才像一句话结束。 */
-const LINE_TAIL_PAUSE_MS = 160;
-
-/**
- * 依次播放一组单字音频。每次播放都新建 Audio 实例，串行 await，
- * 保证「床前明月光」是 5 个字依次响，不会叠在一起。
- * 换题时 stopActiveLineAudio() 会让 token 失效，这里立刻停下。
- */
-async function playSegments(segments, token) {
-  for (const segment of segments) {
-    if (activeLineToken !== token) return;
-    const audio = new Audio(segment.url);
-    audio.preload = "auto";
-    activeLineAudio = audio;
-    try {
-      await audio.play();
-      await new Promise((resolve, reject) => {
-        audio.addEventListener("ended", resolve, { once: true });
-        audio.addEventListener("error", () => reject(new Error(`音频加载失败：${segment.url}`)), { once: true });
-      });
-    } finally {
-      if (activeLineAudio === audio) activeLineAudio = null;
-    }
-  }
-  if (activeLineToken === token) {
-    await new Promise(resolve => setTimeout(resolve, LINE_TAIL_PAUSE_MS));
-  }
-}
-
 function stopActiveLineAudio() {
-  // 停掉上一句的音节，并取消仍在排队的 speechSynthesis 降级朗读
+  // 停掉上一句的音频，并取消仍在排队的 speechSynthesis 降级朗读
   stopSpeaking();
   pendingAutoPlay = null;
   activeLineToken = null;
@@ -287,11 +242,7 @@ export class QuestionRenderer {
     }
     // s1 的 read 题在加载题库时被指派了 audioIndex（对应 s1 中第几个 read 题）
     const lineIndex = exercise.audioIndex;
-    // pinyin 传下去：音节音频要靠它区分多音字（「重」读 chóng 还是 zhòng）
-    const playCurrentLine = options => playLine(poemEntry, lineIndex, exercise.line, {
-      ...options,
-      pinyin: exercise.showPinyin ? exercise.pinyin : undefined,
-    });
+    const playCurrentLine = options => playLine(poemEntry, lineIndex, exercise.line, options);
     container.innerHTML = `
       <p class="question-instruction">${escapeHtml(exercise.prompt)}</p>
       <div class="listen-character-grid" aria-label="诗句及拼音">

@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "感知",
+          "name": "朗读感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -119,7 +119,7 @@
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "kūn huáng huá yè shuāi"
+                "pinyin": "kūn huáng huā yè shuāi"
               }
             },
             {
@@ -206,36 +206,12 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "理解",
+          "name": "选词义",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
             {
               "id": "s2l1q1",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“青青园中葵”中“葵”的意思是？",
-                "options": [
-                  "冬葵，一种蔬菜",
-                  "向日葵",
-                  "葵花籽",
-                  "蒲葵"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q2",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -249,9 +225,9 @@
                 "content": "“朝露待日晞”中“晞”的意思是？",
                 "options": [
                   "晒干",
-                  "稀少",
+                  "天亮",
                   "希望",
-                  "破晓"
+                  "稀少"
                 ]
               },
               "pinyinInfo": {
@@ -259,7 +235,7 @@
               }
             },
             {
-              "id": "s2l1q3",
+              "id": "s2l1q2",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -275,7 +251,7 @@
                   "散布、施予",
                   "布置",
                   "布料",
-                  "公布"
+                  "宣布"
                 ]
               },
               "pinyinInfo": {
@@ -283,55 +259,7 @@
               }
             },
             {
-              "id": "s2l1q4",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“万物生光辉”中“光辉”的意思是？",
-                "options": [
-                  "光彩、光芒",
-                  "辉煌的成就",
-                  "光荣",
-                  "阳光"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q5",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“常恐秋节至”中“恐”的意思是？",
-                "options": [
-                  "担心",
-                  "恐惧",
-                  "恐怕",
-                  "惊吓"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q6",
+              "id": "s2l1q3",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -344,7 +272,7 @@
               "otherInfo": {
                 "content": "“焜黄华叶衰”中“华”的意思是？",
                 "options": [
-                  "同“花”",
+                  "花",
                   "华丽",
                   "中华",
                   "光华"
@@ -355,31 +283,7 @@
               }
             },
             {
-              "id": "s2l1q7",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“百川东到海”中“川”的意思是？",
-                "options": [
-                  "河流",
-                  "山川",
-                  "平川",
-                  "川流"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q8",
+              "id": "s2l1q4",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -394,8 +298,8 @@
                 "options": [
                   "再、又",
                   "恢复",
-                  "重复",
-                  "回复"
+                  "答复",
+                  "重复"
                 ]
               },
               "pinyinInfo": {
@@ -403,31 +307,7 @@
               }
             },
             {
-              "id": "s2l1q9",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  5,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“少壮不努力”中“少壮”的意思是？",
-                "options": [
-                  "年轻力壮时",
-                  "少年和壮年",
-                  "年少强壮",
-                  "少数壮士"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q10",
+              "id": "s2l1q5",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -442,8 +322,8 @@
                 "options": [
                   "白白地",
                   "徒弟",
-                  "徒步",
-                  "徒然"
+                  "步行",
+                  "徒然不同"
                 ]
               },
               "pinyinInfo": {
@@ -453,7 +333,7 @@
           ]
         },
         {
-          "name": "理解",
+          "name": "给意思选诗句",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -461,20 +341,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  1
-                ]
-              ],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“园中葵青青”对应的原诗句是？",
+                "content": "下列哪一句描写了园中葵菜青翠茂盛的样子？",
                 "options": [
                   "青青园中葵",
-                  "朝露待日晞",
                   "阳春布德泽",
-                  "万物生光辉"
+                  "百川东到海",
+                  "少壮不努力"
                 ]
               },
               "pinyinInfo": {
@@ -483,6 +358,89 @@
             },
             {
               "id": "s2l2q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "下列哪一句写春天把恩泽洒向大地，万物焕发光彩？",
+                "options": [
+                  "阳春布德泽",
+                  "朝露待日晞",
+                  "常恐秋节至",
+                  "何时复西归"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "下列哪一句以江河东流入海比喻时光一去不返？",
+                "options": [
+                  "百川东到海",
+                  "万物生光辉",
+                  "焜黄华叶衰",
+                  "老大徒伤悲"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q4",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "下列哪一句劝诫人们年轻时不努力，年老时只能空自悲伤？",
+                "options": [
+                  "少壮不努力",
+                  "常恐秋节至",
+                  "朝露待日晞",
+                  "青青园中葵"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l2q5",
+              "type": "option",
+              "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "下列哪一句写秋天到来，花叶枯黄凋零？",
+                "options": [
+                  "焜黄华叶衰",
+                  "万物生光辉",
+                  "百川东到海",
+                  "少壮不努力"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "给诗句选意思",
+          "id": "s2l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l3q1",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -495,10 +453,10 @@
               "otherInfo": {
                 "content": "“朝露待日晞”的意思是？",
                 "options": [
-                  "清晨的露水等待阳光晒干",
-                  "早晨的露水等待太阳升起",
-                  "朝露盼望日光稀少",
-                  "清晨露水等待日落"
+                  "清晨的露水等待着阳光把它晒干",
+                  "清晨的露水等待着太阳落山",
+                  "傍晚的露水等待着月亮升起",
+                  "清晨的露水被雨水冲走了"
                 ]
               },
               "pinyinInfo": {
@@ -506,31 +464,7 @@
               }
             },
             {
-              "id": "s2l2q3",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“德泽阳春布”对应的原诗句是？",
-                "options": [
-                  "阳春布德泽",
-                  "青青园中葵",
-                  "常恐秋节至",
-                  "百川东到海"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q4",
+              "id": "s2l3q2",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -543,10 +477,10 @@
               "otherInfo": {
                 "content": "“万物生光辉”的意思是？",
                 "options": [
-                  "万物都焕发出光彩",
-                  "万物生长在光辉里",
-                  "万物生出光辉的果实",
-                  "万物在阳光下生长"
+                  "世间万物都焕发出光彩",
+                  "世间万物都失去了光彩",
+                  "只有花草树木焕发光彩",
+                  "万物在秋天焕发光彩"
                 ]
               },
               "pinyinInfo": {
@@ -554,47 +488,23 @@
               }
             },
             {
-              "id": "s2l2q5",
+              "id": "s2l3q3",
               "type": "option",
               "covered": [],
               "highlighted": [
                 [
                   3,
                   1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“秋节至常恐”对应的原诗句是？",
-                "options": [
-                  "常恐秋节至",
-                  "焜黄华叶衰",
-                  "少壮不努力",
-                  "老大徒伤悲"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q6",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  2
                 ]
               ],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“焜黄华叶衰”的意思是？",
+                "content": "“常恐秋节至”的意思是？",
                 "options": [
-                  "花叶枯黄衰败",
-                  "花叶金黄茂盛",
-                  "花叶辉煌凋零",
-                  "花叶枯黄盛开"
+                  "常常担心秋天的季节到来",
+                  "常常盼望秋天的季节到来",
+                  "常常害怕冬天的季节到来",
+                  "常常感叹春天的季节短暂"
                 ]
               },
               "pinyinInfo": {
@@ -602,31 +512,7 @@
               }
             },
             {
-              "id": "s2l2q7",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“东到海百川”对应的原诗句是？",
-                "options": [
-                  "百川东到海",
-                  "何时复西归",
-                  "青青园中葵",
-                  "阳春布德泽"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q8",
+              "id": "s2l3q4",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -639,10 +525,10 @@
               "otherInfo": {
                 "content": "“何时复西归”的意思是？",
                 "options": [
-                  "什么时候才能再向西流回",
-                  "什么时候再回到西边",
-                  "何时又向西归去",
-                  "何时恢复西归的路"
+                  "什么时候才能再向西流回来",
+                  "什么时候才能向东流回来",
+                  "什么时候才能停止向西流",
+                  "什么时候才能流到西边去"
                 ]
               },
               "pinyinInfo": {
@@ -650,31 +536,7 @@
               }
             },
             {
-              "id": "s2l2q9",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  5,
-                  1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“不努力少壮”对应的原诗句是？",
-                "options": [
-                  "少壮不努力",
-                  "老大徒伤悲",
-                  "常恐秋节至",
-                  "百川东到海"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q10",
+              "id": "s2l3q5",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -687,10 +549,10 @@
               "otherInfo": {
                 "content": "“老大徒伤悲”的意思是？",
                 "options": [
-                  "年老时白白地悲伤",
-                  "年长的人徒然伤悲",
-                  "长大后白白伤心",
-                  "老了只能悲伤"
+                  "年老了只能白白地悲伤",
+                  "年老了就会感到悲伤",
+                  "长大了就会感到悲伤",
+                  "年老了就不再悲伤"
                 ]
               },
               "pinyinInfo": {
@@ -705,7 +567,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -776,12 +638,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "阳春布__泽",
-                "answer": "德"
+                "content": "阳春布德__",
+                "answer": "泽"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "dé"
+                "pinyin": "zé"
               }
             },
             {
@@ -826,12 +688,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "常恐秋__至",
-                "answer": "节"
+                "content": "常恐秋节__",
+                "answer": "至"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "jié"
+                "pinyin": "zhì"
               }
             },
             {
@@ -926,12 +788,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "少壮不__力",
-                "answer": "努"
+                "content": "少壮不努__",
+                "answer": "力"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "nǔ"
+                "pinyin": "lì"
               }
             },
             {
@@ -967,7 +829,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "默写",
+          "name": "上下句填空",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -1254,7 +1116,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "滑动窗口排序",
           "id": "s4l2",
           "shuffle": false,
           "questions": [
@@ -1486,7 +1348,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "整联填空与查缺补漏",
           "id": "s4l3",
           "shuffle": true,
           "questions": [
@@ -1623,28 +1485,20 @@
               "type": "spell",
               "covered": [
                 [
-                  5,
+                  3,
                   1
-                ],
-                [
-                  5,
-                  2
                 ]
               ],
               "highlighted": [
                 [
-                  4,
+                  3,
                   1
-                ],
-                [
-                  4,
-                  2
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "百川东到海，何时复西归。______，______",
-                "answer": "少壮不努力，老大徒伤悲"
+                "content": "常恐秋节__",
+                "answer": "至"
               },
               "pinyinInfo": {
                 "show": false
@@ -1653,7 +1507,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "综合排序与渐进挖空",
           "id": "s4l4",
           "shuffle": false,
           "questions": [
@@ -1724,7 +1578,7 @@
             },
             {
               "id": "s4l4q2",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
                   1,
@@ -1757,21 +1611,26 @@
                 [
                   4,
                   2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "青青园中葵",
-                  "朝露待日晞",
-                  "阳春布德泽",
-                  "万物生光辉",
-                  "常恐秋节至",
-                  "焜黄华叶衰",
-                  "百川东到海",
-                  "何时复西归"
+              "highlighted": [
+                [
+                  1,
+                  1
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "青青园中葵"
               },
               "pinyinInfo": {
                 "show": false
@@ -1779,14 +1638,10 @@
             },
             {
               "id": "s4l4q3",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
                   1,
-                  1
-                ],
-                [
-                  1,
                   2
                 ],
                 [
@@ -1803,20 +1658,35 @@
                 ],
                 [
                   3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
                   2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "青青园中葵",
-                  "朝露待日晞",
-                  "阳春布德泽",
-                  "万物生光辉",
-                  "常恐秋节至",
-                  "焜黄华叶衰"
+              "highlighted": [
+                [
+                  1,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "朝露待日晞"
               },
               "pinyinInfo": {
                 "show": false
@@ -1824,34 +1694,51 @@
             },
             {
               "id": "s4l4q4",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
+                  2,
                   1
                 ],
                 [
-                  1,
+                  2,
                   2
                 ],
                 [
-                  2,
+                  3,
                   1
                 ],
                 [
-                  2,
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
                   2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "青青园中葵",
-                  "朝露待日晞",
-                  "阳春布德泽",
-                  "万物生光辉"
+              "highlighted": [
+                [
+                  2,
+                  1
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "阳春布德泽"
               },
               "pinyinInfo": {
                 "show": false
@@ -1859,24 +1746,251 @@
             },
             {
               "id": "s4l4q5",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
+                  2,
+                  2
+                ],
+                [
+                  3,
                   1
                 ],
                 [
-                  1,
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
                   2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "青青园中葵",
-                  "朝露待日晞"
+              "highlighted": [
+                [
+                  2,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "万物生光辉"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q6",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "常恐秋节至"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q7",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "焜黄华叶衰"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q8",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "百川东到海"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q9",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "何时复西归"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q10",
+              "type": "spell",
+              "covered": [
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  5,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "少壮不努力"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q11",
+              "type": "spell",
+              "covered": [
+                [
+                  5,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  5,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "老大徒伤悲"
               },
               "pinyinInfo": {
                 "show": false

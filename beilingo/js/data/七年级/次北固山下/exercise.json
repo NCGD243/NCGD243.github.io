@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "感知",
+          "name": "朗读感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -147,8 +147,8 @@
               "covered": [],
               "highlighted": [
                 [
-                  5,
-                  1
+                  4,
+                  2
                 ]
               ],
               "prompt": "朗读",
@@ -168,7 +168,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "理解",
+          "name": "选词义",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -186,10 +186,10 @@
               "otherInfo": {
                 "content": "“客路”的意思是？",
                 "options": [
-                  "旅途",
-                  "客人的道路",
-                  "客栈",
-                  "归乡之路"
+                  "旅人前行的路",
+                  "客人走过的路",
+                  "客居他乡的房屋",
+                  "送别客人的道路"
                 ]
               },
               "pinyinInfo": {
@@ -202,18 +202,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  2
+                  2,
+                  1
                 ]
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“行舟”的意思是？",
+                "content": "“潮平”的意思是？",
                 "options": [
-                  "行驶的船",
-                  "划船",
-                  "行走的舟",
-                  "远行的车"
+                  "潮水涨满，与岸齐平",
+                  "潮水退去，水面平静",
+                  "潮水汹涌，波浪滔天",
+                  "潮水干涸，露出河床"
                 ]
               },
               "pinyinInfo": {
@@ -227,17 +227,17 @@
               "highlighted": [
                 [
                   2,
-                  1
+                  2
                 ]
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“潮平”的意思是？",
+                "content": "“风正”的意思是？",
                 "options": [
-                  "潮水涨满",
-                  "潮水退去",
-                  "潮水平静",
-                  "潮水汹涌"
+                  "风向正好，顺风",
+                  "风势猛烈，逆风",
+                  "风停浪静，无风",
+                  "风斜吹拂，侧风"
                 ]
               },
               "pinyinInfo": {
@@ -250,30 +250,6 @@
               "covered": [],
               "highlighted": [
                 [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“风正”的意思是？",
-                "options": [
-                  "风顺",
-                  "风大",
-                  "风停",
-                  "风逆"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q5",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
                   3,
                   1
                 ]
@@ -282,10 +258,10 @@
               "otherInfo": {
                 "content": "“残夜”的意思是？",
                 "options": [
-                  "夜将尽之时",
-                  "残破的夜晚",
-                  "深夜",
-                  "残月之夜"
+                  "夜将尽未尽之时",
+                  "残缺不全的夜晚",
+                  "漫长难熬的夜晚",
+                  "刚刚入夜的时分"
                 ]
               },
               "pinyinInfo": {
@@ -293,31 +269,7 @@
               }
             },
             {
-              "id": "s2l1q6",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“旧年”的意思是？",
-                "options": [
-                  "旧的一年",
-                  "过去的年份",
-                  "去年",
-                  "陈旧的年岁"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q7",
+              "id": "s2l1q5",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -331,9 +283,9 @@
                 "content": "“乡书”的意思是？",
                 "options": [
                   "家信",
-                  "乡间的书",
-                  "故乡的书",
-                  "乡愁之书"
+                  "乡间的书籍",
+                  "故乡的文书",
+                  "乡邻的书信"
                 ]
               },
               "pinyinInfo": {
@@ -341,13 +293,13 @@
               }
             },
             {
-              "id": "s2l1q8",
+              "id": "s2l1q6",
               "type": "option",
               "covered": [],
               "highlighted": [
                 [
-                  5,
-                  1
+                  4,
+                  2
                 ]
               ],
               "prompt": "选词义",
@@ -355,9 +307,9 @@
                 "content": "“归雁”的意思是？",
                 "options": [
                   "北归的大雁",
-                  "归巢的雁",
-                  "归来的雁群",
-                  "南归的大雁"
+                  "归巢的燕子",
+                  "归来的鸿鹄",
+                  "南飞的大雁"
                 ]
               },
               "pinyinInfo": {
@@ -367,7 +319,7 @@
           ]
         },
         {
-          "name": "理解",
+          "name": "给意思选诗句",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -383,12 +335,12 @@
               ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“客路青山外”的下一句是？",
+                "content": "下列哪一句写的是“旅人前行的路在青山之外”？",
                 "options": [
+                  "客路青山外",
                   "行舟绿水前",
                   "潮平两岸阔",
-                  "风正一帆悬",
-                  "海日生残夜"
+                  "风正一帆悬"
                 ]
               },
               "pinyinInfo": {
@@ -401,18 +353,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  2
+                  2,
+                  1
                 ]
               ],
-              "prompt": "选意思",
+              "prompt": "选诗句",
               "otherInfo": {
-                "content": "“行舟绿水前”的意思是？",
+                "content": "下列哪一句写的是“潮水涨满，两岸显得格外宽阔”？",
                 "options": [
-                  "船行驶在碧绿的水面前",
-                  "在绿水中划船",
-                  "行走在绿水之前",
-                  "船停在绿水前"
+                  "潮平两岸阔",
+                  "风正一帆悬",
+                  "海日生残夜",
+                  "江春入旧年"
                 ]
               },
               "pinyinInfo": {
@@ -425,18 +377,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  2,
+                  3,
                   1
                 ]
               ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“潮平两岸阔”的下一句是？",
+                "content": "下列哪一句写的是“红日从残夜中升起”？",
                 "options": [
-                  "风正一帆悬",
                   "海日生残夜",
                   "江春入旧年",
-                  "乡书何处达"
+                  "乡书何处达",
+                  "归雁洛阳边"
                 ]
               },
               "pinyinInfo": {
@@ -449,6 +401,61 @@
               "covered": [],
               "highlighted": [
                 [
+                  4,
+                  2
+                ]
+              ],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "下列哪一句写的是“希望北归的大雁把信带到洛阳”？",
+                "options": [
+                  "归雁洛阳边",
+                  "乡书何处达",
+                  "客路青山外",
+                  "行舟绿水前"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "给诗句选意思",
+          "id": "s2l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l3q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“行舟绿水前”的意思是？",
+                "options": [
+                  "旅人乘船行进在碧绿的江水之前",
+                  "旅人步行在碧绿的江水岸边",
+                  "旅人停船停泊在碧绿的江水之中",
+                  "旅人乘船行进在青翠的山峰之前"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
                   2,
                   2
                 ]
@@ -457,10 +464,10 @@
               "otherInfo": {
                 "content": "“风正一帆悬”的意思是？",
                 "options": [
-                  "顺风时一叶白帆高高悬挂",
-                  "风正吹着帆悬挂起来",
-                  "风停了帆悬挂着",
-                  "逆风时帆悬挂不稳"
+                  "风向正好，一片船帆高高悬挂",
+                  "风势猛烈，一片船帆被吹落",
+                  "风停浪静，一片船帆低垂不动",
+                  "风斜吹拂，一片船帆歪斜欲倒"
                 ]
               },
               "pinyinInfo": {
@@ -468,31 +475,7 @@
               }
             },
             {
-              "id": "s2l2q5",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“海日生残夜”的下一句是？",
-                "options": [
-                  "江春入旧年",
-                  "乡书何处达",
-                  "归雁洛阳边",
-                  "客路青山外"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q6",
+              "id": "s2l3q3",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -505,10 +488,10 @@
               "otherInfo": {
                 "content": "“江春入旧年”的意思是？",
                 "options": [
-                  "江南的春意闯入旧年未尽之时",
-                  "江边的春天进入旧年",
-                  "江春来到旧年",
-                  "旧年里江边春意盎然"
+                  "江上春意已闯入旧年未尽之时",
+                  "江上春天已经过去，旧年到来",
+                  "江上春水流入旧年的河道",
+                  "江上春色映照着旧年的年景"
                 ]
               },
               "pinyinInfo": {
@@ -516,7 +499,7 @@
               }
             },
             {
-              "id": "s2l2q7",
+              "id": "s2l3q4",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -525,38 +508,14 @@
                   1
                 ]
               ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“乡书何处达”的下一句是？",
-                "options": [
-                  "归雁洛阳边",
-                  "客路青山外",
-                  "行舟绿水前",
-                  "潮平两岸阔"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q8",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  5,
-                  1
-                ]
-              ],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“归雁洛阳边”的意思是？",
+                "content": "“乡书何处达”的意思是？",
                 "options": [
-                  "希望北归的大雁把信带到洛阳",
-                  "归雁飞回洛阳边上",
-                  "大雁归来到洛阳",
-                  "洛阳边上有归雁"
+                  "家信要送到什么地方才能到达",
+                  "家信已经送到故乡的什么地方",
+                  "家信从什么地方寄出才合适",
+                  "家信在什么地方被拆开阅读"
                 ]
               },
               "pinyinInfo": {
@@ -571,7 +530,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -592,12 +551,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "客路青山__",
-                "answer": "客路青山外"
+                "content": "客路__山外",
+                "answer": "青"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "wài"
+                "pinyin": "qīng"
               }
             },
             {
@@ -618,7 +577,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "行舟__水前",
-                "answer": "行舟绿水前"
+                "answer": "绿"
               },
               "pinyinInfo": {
                 "show": true,
@@ -643,7 +602,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "潮平两岸__",
-                "answer": "潮平两岸阔"
+                "answer": "阔"
               },
               "pinyinInfo": {
                 "show": true,
@@ -668,7 +627,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "风正一帆__",
-                "answer": "风正一帆悬"
+                "answer": "悬"
               },
               "pinyinInfo": {
                 "show": true,
@@ -692,12 +651,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "海日生__夜",
-                "answer": "海日生残夜"
+                "content": "海日__残夜",
+                "answer": "生"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "cán"
+                "pinyin": "shēng"
               }
             },
             {
@@ -717,12 +676,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "江春入__年",
-                "answer": "江春入旧年"
+                "content": "江春__旧年",
+                "answer": "入"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "jiù"
+                "pinyin": "rù"
               }
             },
             {
@@ -743,7 +702,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "乡书何处__",
-                "answer": "乡书何处达"
+                "answer": "达"
               },
               "pinyinInfo": {
                 "show": true,
@@ -755,24 +714,24 @@
               "type": "spell",
               "covered": [
                 [
-                  5,
-                  1
+                  4,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  5,
-                  1
+                  4,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "归雁洛阳__",
-                "answer": "归雁洛阳边"
+                "content": "归雁__阳边",
+                "answer": "洛"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "biān"
+                "pinyin": "luò"
               }
             }
           ]
@@ -783,7 +742,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "默写",
+          "name": "上下句填空",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -799,11 +758,11 @@
               "highlighted": [
                 [
                   1,
-                  2
+                  1
                 ],
                 [
                   1,
-                  1
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -855,11 +814,11 @@
               "highlighted": [
                 [
                   2,
-                  2
+                  1
                 ],
                 [
                   2,
-                  1
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -911,11 +870,11 @@
               "highlighted": [
                 [
                   3,
-                  2
+                  1
                 ],
                 [
                   3,
-                  1
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -966,17 +925,17 @@
               ],
               "highlighted": [
                 [
-                  3,
-                  2
+                  4,
+                  1
                 ],
                 [
                   4,
-                  1
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "江春入旧年，______",
+                "content": "______，归雁洛阳边",
                 "answer": "乡书何处达"
               },
               "pinyinInfo": {
@@ -988,8 +947,8 @@
               "type": "spell",
               "covered": [
                 [
-                  5,
-                  1
+                  4,
+                  2
                 ]
               ],
               "highlighted": [
@@ -998,8 +957,8 @@
                   1
                 ],
                 [
-                  5,
-                  1
+                  4,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -1014,7 +973,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "滑动窗口排序",
           "id": "s4l2",
           "shuffle": false,
           "questions": [
@@ -1177,8 +1136,8 @@
                   1
                 ],
                 [
-                  5,
-                  1
+                  4,
+                  2
                 ]
               ],
               "highlighted": [],
@@ -1196,7 +1155,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "整联填空与查缺补漏",
           "id": "s4l3",
           "shuffle": true,
           "questions": [
@@ -1271,6 +1230,10 @@
                 [
                   4,
                   1
+                ],
+                [
+                  4,
+                  2
                 ]
               ],
               "highlighted": [
@@ -1285,8 +1248,8 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "海日生残夜，江春入旧年。______",
-                "answer": "乡书何处达"
+                "content": "海日生残夜，江春入旧年。______，______",
+                "answer": "乡书何处达，归雁洛阳边"
               },
               "pinyinInfo": {
                 "show": false
@@ -1297,8 +1260,8 @@
               "type": "spell",
               "covered": [
                 [
-                  5,
-                  1
+                  4,
+                  2
                 ]
               ],
               "highlighted": [
@@ -1309,31 +1272,7 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "乡书何处达。______",
-                "answer": "归雁洛阳边"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l3q5",
-              "type": "spell",
-              "covered": [
-                [
-                  5,
-                  1
-                ]
-              ],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "乡书何处达。______",
+                "content": "乡书何处达，______",
                 "answer": "归雁洛阳边"
               },
               "pinyinInfo": {
@@ -1343,7 +1282,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "综合排序与渐进挖空",
           "id": "s4l4",
           "shuffle": false,
           "questions": [
@@ -1380,8 +1319,8 @@
                   1
                 ],
                 [
-                  5,
-                  1
+                  4,
+                  2
                 ]
               ],
               "highlighted": [],
@@ -1404,7 +1343,7 @@
             },
             {
               "id": "s4l4q2",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
                   1,
@@ -1433,20 +1372,22 @@
                 [
                   4,
                   1
+                ],
+                [
+                  4,
+                  2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "客路青山外",
-                  "行舟绿水前",
-                  "潮平两岸阔",
-                  "风正一帆悬",
-                  "海日生残夜",
-                  "江春入旧年",
-                  "乡书何处达"
+              "highlighted": [
+                [
+                  1,
+                  1
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "客路青山外"
               },
               "pinyinInfo": {
                 "show": false
@@ -1454,12 +1395,8 @@
             },
             {
               "id": "s4l4q3",
-              "type": "order",
+              "type": "spell",
               "covered": [
-                [
-                  1,
-                  1
-                ],
                 [
                   1,
                   2
@@ -1475,18 +1412,30 @@
                 [
                   3,
                   1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "客路青山外",
-                  "行舟绿水前",
-                  "潮平两岸阔",
-                  "风正一帆悬",
-                  "海日生残夜"
+              "highlighted": [
+                [
+                  1,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "行舟绿水前"
               },
               "pinyinInfo": {
                 "show": false
@@ -1494,34 +1443,43 @@
             },
             {
               "id": "s4l4q4",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
+                  2,
                   1
                 ],
                 [
-                  1,
+                  2,
                   2
                 ],
                 [
-                  2,
+                  3,
                   1
                 ],
                 [
-                  2,
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
                   2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "客路青山外",
-                  "行舟绿水前",
-                  "潮平两岸阔",
-                  "风正一帆悬"
+              "highlighted": [
+                [
+                  2,
+                  1
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "潮平两岸阔"
               },
               "pinyinInfo": {
                 "show": false
@@ -1529,24 +1487,159 @@
             },
             {
               "id": "s4l4q5",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
+                  2,
+                  2
+                ],
+                [
+                  3,
                   1
                 ],
                 [
-                  1,
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
                   2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "客路青山外",
-                  "行舟绿水前"
+              "highlighted": [
+                [
+                  2,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "风正一帆悬"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q6",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "海日生残夜"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q7",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "江春入旧年"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q8",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "乡书何处达"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q9",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "归雁洛阳边"
               },
               "pinyinInfo": {
                 "show": false

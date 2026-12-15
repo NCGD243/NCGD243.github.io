@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "感知",
+          "name": "朗读感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -14,8 +14,8 @@
               "covered": [],
               "highlighted": [
                 [
-                  0,
-                  0
+                  1,
+                  1
                 ]
               ],
               "prompt": "朗读",
@@ -33,8 +33,8 @@
               "covered": [],
               "highlighted": [
                 [
-                  0,
-                  1
+                  1,
+                  2
                 ]
               ],
               "prompt": "朗读",
@@ -52,8 +52,8 @@
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  0
+                  2,
+                  1
                 ]
               ],
               "prompt": "朗读",
@@ -71,8 +71,8 @@
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  1
+                  2,
+                  2
                 ]
               ],
               "prompt": "朗读",
@@ -90,8 +90,8 @@
               "covered": [],
               "highlighted": [
                 [
-                  2,
-                  0
+                  3,
+                  1
                 ]
               ],
               "prompt": "朗读",
@@ -109,8 +109,8 @@
               "covered": [],
               "highlighted": [
                 [
-                  2,
-                  1
+                  3,
+                  2
                 ]
               ],
               "prompt": "朗读",
@@ -128,8 +128,8 @@
               "covered": [],
               "highlighted": [
                 [
-                  3,
-                  0
+                  4,
+                  1
                 ]
               ],
               "prompt": "朗读",
@@ -147,8 +147,8 @@
               "covered": [],
               "highlighted": [
                 [
-                  3,
-                  1
+                  4,
+                  2
                 ]
               ],
               "prompt": "朗读",
@@ -168,7 +168,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "理解",
+          "name": "选词义",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -178,18 +178,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  0,
-                  0
+                  1,
+                  1
                 ]
               ],
               "prompt": "选词义",
               "otherInfo": {
                 "content": "“东皋”的意思是？",
                 "options": [
-                  "诗人隐居的地方",
-                  "东边的水边高地",
-                  "东方的田野",
-                  "东面的山冈"
+                  "诗人隐居之地的地名，指水边高地",
+                  "东方的山丘",
+                  "早晨的太阳",
+                  "东边的农田"
                 ]
               },
               "pinyinInfo": {
@@ -202,18 +202,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  0,
-                  0
+                  1,
+                  2
                 ]
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“薄暮”的意思是？",
+                "content": "“徙倚”的意思是？",
                 "options": [
-                  "傍晚",
-                  "清晨",
-                  "深夜",
-                  "正午"
+                  "徘徊，来回走动",
+                  "迁移搬家",
+                  "依靠，依附",
+                  "快步奔跑"
                 ]
               },
               "pinyinInfo": {
@@ -226,18 +226,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  0,
-                  1
+                  2,
+                  2
                 ]
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“徙倚”的意思是？",
+                "content": "“落晖”的意思是？",
                 "options": [
-                  "徘徊",
-                  "迁徙",
-                  "依靠",
-                  "行走"
+                  "落日的余晖",
+                  "飘落的花瓣",
+                  "落下的树叶",
+                  "降落的露水"
                 ]
               },
               "pinyinInfo": {
@@ -250,18 +250,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  0,
+                  3,
                   1
                 ]
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“依”的意思是？",
+                "content": "“犊”的意思是？",
                 "options": [
-                  "依靠",
-                  "依照",
-                  "依恋",
-                  "依旧"
+                  "小牛",
+                  "小羊",
+                  "小马",
+                  "小狗"
                 ]
               },
               "pinyinInfo": {
@@ -274,90 +274,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  0
+                  4,
+                  2
                 ]
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“皆”的意思是？",
+                "content": "“采薇”在诗中的意思是？",
                 "options": [
-                  "都",
-                  "一起",
-                  "已经",
-                  "全部"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q6",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“唯”的意思是？",
-                "options": [
-                  "只",
-                  "唯一",
-                  "唯独",
-                  "只有"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q7",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“落晖”的意思是？",
-                "options": [
-                  "落日的光辉",
-                  "落下的花瓣",
-                  "夜晚的月光",
-                  "秋天的景色"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q8",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  0
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“犊”的意思是？",
-                "options": [
-                  "小牛",
-                  "小马",
-                  "小羊",
-                  "小猪"
+                  "指隐居生活，用伯夷叔齐采薇而食的典故",
+                  "采摘野生的薇菜",
+                  "一种古代的乐器",
+                  "采集花草装饰"
                 ]
               },
               "pinyinInfo": {
@@ -367,7 +295,7 @@
           ]
         },
         {
-          "name": "理解",
+          "name": "给意思选诗句",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -375,20 +303,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "content": "“禽”的意思是？",
+                "content": "下列哪句诗描写了傍晚时分诗人徘徊远望的情景？",
                 "options": [
-                  "鸟兽",
-                  "家禽",
-                  "飞鸟",
-                  "猎物"
+                  "东皋薄暮望",
+                  "树树皆秋色",
+                  "牧人驱犊返",
+                  "相顾无相识"
                 ]
               },
               "pinyinInfo": {
@@ -399,20 +322,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  0
-                ]
-              ],
-              "prompt": "选词义",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "content": "“相顾”的意思是？",
+                "content": "下列哪句诗写出了层层树林都染上秋色？",
                 "options": [
-                  "互相看",
-                  "互相照顾",
-                  "互相思念",
-                  "互相帮助"
+                  "树树皆秋色",
+                  "山山唯落晖",
+                  "徙倚欲何依",
+                  "猎马带禽归"
                 ]
               },
               "pinyinInfo": {
@@ -423,20 +341,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "content": "“采薇”的意思是？",
+                "content": "下列哪句诗写出了牧人赶着小牛返回的情景？",
                 "options": [
-                  "采摘薇菜，指隐居生活",
-                  "采摘蔷薇",
-                  "采集野花",
-                  "采摘野菜充饥"
+                  "牧人驱犊返",
+                  "猎马带禽归",
+                  "长歌怀采薇",
+                  "山山唯落晖"
                 ]
               },
               "pinyinInfo": {
@@ -447,20 +360,46 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  0,
-                  0
-                ]
-              ],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "傍晚时分，诗人在东皋徘徊远望。",
+                "content": "下列哪句诗表达了诗人孤独无依、追怀古人的情怀？",
                 "options": [
-                  "东皋薄暮望",
+                  "长歌怀采薇",
+                  "相顾无相识",
                   "徙倚欲何依",
-                  "树树皆秋色",
-                  "山山唯落晖"
+                  "东皋薄暮望"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "给诗句选意思",
+          "id": "s2l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l3q1",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“东皋薄暮望”的意思是？",
+                "options": [
+                  "傍晚时分，我在东皋这个地方远望",
+                  "清晨时分，我在东边的高地上眺望",
+                  "黄昏时候，我登上东面的山丘远眺",
+                  "夜幕降临时，我站在东皋向远处张望"
                 ]
               },
               "pinyinInfo": {
@@ -468,23 +407,23 @@
               }
             },
             {
-              "id": "s2l2q5",
+              "id": "s2l3q2",
               "type": "option",
               "covered": [],
               "highlighted": [
                 [
-                  0,
-                  1
+                  1,
+                  2
                 ]
               ],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“徙倚欲何依”的意思是？",
                 "options": [
-                  "徘徊不定，不知该依靠什么",
-                  "迁徙他乡，想要寻找依靠",
-                  "来回走动，想要有所依靠",
-                  "倚靠栏杆，不知归向何处"
+                  "我徘徊不定，不知该归依何处",
+                  "我四处迁移，想要寻找依靠",
+                  "我犹豫不决，不知该往哪里去",
+                  "我来回走动，想要依靠别人"
                 ]
               },
               "pinyinInfo": {
@@ -492,23 +431,23 @@
               }
             },
             {
-              "id": "s2l2q6",
+              "id": "s2l3q3",
               "type": "option",
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  0
+                  2,
+                  1
                 ]
               ],
-              "prompt": "选诗句",
+              "prompt": "选意思",
               "otherInfo": {
-                "content": "每一棵树都染上了秋天的色彩。",
+                "content": "“树树皆秋色”的意思是？",
                 "options": [
-                  "树树皆秋色",
-                  "山山唯落晖",
-                  "牧人驱犊返",
-                  "猎马带禽归"
+                  "每一棵树都呈现出秋天的景色",
+                  "树林里到处都是秋天的颜色",
+                  "树上的叶子都变成了秋天的黄色",
+                  "一棵棵树上都挂满了秋天的果实"
                 ]
               },
               "pinyinInfo": {
@@ -516,23 +455,23 @@
               }
             },
             {
-              "id": "s2l2q7",
+              "id": "s2l3q4",
               "type": "option",
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  1
+                  2,
+                  2
                 ]
               ],
               "prompt": "选意思",
               "otherInfo": {
                 "content": "“山山唯落晖”的意思是？",
                 "options": [
-                  "每一座山都只映着落日的光辉",
-                  "每一座山都只有落花飘落",
-                  "每一座山都沐浴在月光中",
-                  "每一座山都笼罩在秋色里"
+                  "每一座山都笼罩在落日的余晖中",
+                  "群山之中只有夕阳的余光照耀",
+                  "山峦上只剩下落日的余晖",
+                  "一座座山都映照着夕阳的光辉"
                 ]
               },
               "pinyinInfo": {
@@ -540,23 +479,95 @@
               }
             },
             {
-              "id": "s2l2q8",
+              "id": "s2l3q5",
               "type": "option",
               "covered": [],
               "highlighted": [
                 [
-                  2,
-                  0
+                  3,
+                  1
                 ]
               ],
-              "prompt": "选诗句",
+              "prompt": "选意思",
               "otherInfo": {
-                "content": "牧人赶着小牛返回村庄。",
+                "content": "“牧人驱犊返”的意思是？",
                 "options": [
-                  "牧人驱犊返",
-                  "猎马带禽归",
-                  "相顾无相识",
-                  "长歌怀采薇"
+                  "牧人赶着小牛返回家中",
+                  "牧人驱赶着牛群回到村里",
+                  "放牧的人骑着牛往回走",
+                  "牧童赶着小牛回到牧场"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q6",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“猎马带禽归”的意思是？",
+                "options": [
+                  "打猎的马带着捕获的猎物归来",
+                  "猎人骑着马带着飞禽回家",
+                  "猎马驮着家禽返回",
+                  "打猎的人骑马带着鸟兽回来"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q7",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“相顾无相识”的意思是？",
+                "options": [
+                  "大家互相看着，却没有一个相识的人",
+                  "彼此相望，却互不认识",
+                  "相互照顾，却没有认识的人",
+                  "互相看着，却不知道对方是谁"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q8",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“长歌怀采薇”的意思是？",
+                "options": [
+                  "我放声长歌，追怀古代采薇而食的隐士",
+                  "我唱着长歌，怀念采摘薇菜的日子",
+                  "我高声歌唱，思念采薇的故人",
+                  "我长声吟唱，怀念采薇的田园生活"
                 ]
               },
               "pinyinInfo": {
@@ -571,7 +582,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -580,24 +591,24 @@
               "type": "spell",
               "covered": [
                 [
-                  0,
-                  0
+                  1,
+                  1
                 ]
               ],
               "highlighted": [
                 [
-                  0,
-                  0
+                  1,
+                  1
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "东皋薄暮__",
-                "answer": "望"
+                "content": "东__薄暮望",
+                "answer": "皋"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "wàng"
+                "pinyin": "gāo"
               }
             },
             {
@@ -605,24 +616,24 @@
               "type": "spell",
               "covered": [
                 [
-                  0,
-                  1
+                  1,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  0,
-                  1
+                  1,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "徙倚欲何__",
-                "answer": "依"
+                "content": "徙__欲何依",
+                "answer": "倚"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "yī"
+                "pinyin": "yǐ"
               }
             },
             {
@@ -630,14 +641,14 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
-                  0
+                  2,
+                  1
                 ]
               ],
               "highlighted": [
                 [
-                  1,
-                  0
+                  2,
+                  1
                 ]
               ],
               "prompt": "填写句子",
@@ -655,14 +666,14 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
-                  1
+                  2,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  1,
-                  1
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -680,14 +691,14 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
-                  0
+                  3,
+                  1
                 ]
               ],
               "highlighted": [
                 [
-                  2,
-                  0
+                  3,
+                  1
                 ]
               ],
               "prompt": "填写句子",
@@ -705,14 +716,14 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
-                  1
+                  3,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  2,
-                  1
+                  3,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -730,14 +741,14 @@
               "type": "spell",
               "covered": [
                 [
-                  3,
-                  0
+                  4,
+                  1
                 ]
               ],
               "highlighted": [
                 [
-                  3,
-                  0
+                  4,
+                  1
                 ]
               ],
               "prompt": "填写句子",
@@ -755,14 +766,14 @@
               "type": "spell",
               "covered": [
                 [
-                  3,
-                  1
+                  4,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  3,
-                  1
+                  4,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -783,7 +794,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "默写",
+          "name": "上下句填空",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -792,18 +803,18 @@
               "type": "spell",
               "covered": [
                 [
-                  0,
-                  0
+                  1,
+                  1
                 ]
               ],
               "highlighted": [
                 [
-                  0,
-                  0
+                  1,
+                  1
                 ],
                 [
-                  0,
-                  1
+                  1,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -820,18 +831,18 @@
               "type": "spell",
               "covered": [
                 [
-                  0,
-                  1
+                  1,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  0,
-                  0
+                  1,
+                  1
                 ],
                 [
-                  0,
-                  1
+                  1,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -848,18 +859,18 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
-                  0
+                  2,
+                  1
                 ]
               ],
               "highlighted": [
                 [
-                  1,
-                  0
+                  2,
+                  1
                 ],
                 [
-                  1,
-                  1
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -876,18 +887,18 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
-                  1
+                  2,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  1,
-                  0
+                  2,
+                  1
                 ],
                 [
-                  1,
-                  1
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -904,18 +915,18 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
-                  0
+                  3,
+                  1
                 ]
               ],
               "highlighted": [
                 [
-                  2,
-                  0
+                  3,
+                  1
                 ],
                 [
-                  2,
-                  1
+                  3,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -932,18 +943,18 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
-                  1
+                  3,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  2,
-                  0
+                  3,
+                  1
                 ],
                 [
-                  2,
-                  1
+                  3,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -960,18 +971,18 @@
               "type": "spell",
               "covered": [
                 [
-                  3,
-                  0
+                  4,
+                  1
                 ]
               ],
               "highlighted": [
                 [
-                  3,
-                  0
+                  4,
+                  1
                 ],
                 [
-                  3,
-                  1
+                  4,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -988,18 +999,18 @@
               "type": "spell",
               "covered": [
                 [
-                  3,
-                  1
+                  4,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  3,
-                  0
+                  4,
+                  1
                 ],
                 [
-                  3,
-                  1
+                  4,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -1014,7 +1025,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "滑动窗口排序",
           "id": "s4l2",
           "shuffle": false,
           "questions": [
@@ -1023,12 +1034,12 @@
               "type": "order",
               "covered": [
                 [
-                  0,
-                  0
+                  1,
+                  1
                 ],
                 [
-                  0,
-                  1
+                  1,
+                  2
                 ]
               ],
               "highlighted": [],
@@ -1049,10 +1060,10 @@
               "covered": [
                 [
                   1,
-                  0
+                  2
                 ],
                 [
-                  1,
+                  2,
                   1
                 ]
               ],
@@ -1060,8 +1071,8 @@
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "树树皆秋色",
-                  "山山唯落晖"
+                  "徙倚欲何依",
+                  "树树皆秋色"
                 ]
               },
               "pinyinInfo": {
@@ -1074,19 +1085,19 @@
               "covered": [
                 [
                   2,
-                  0
+                  1
                 ],
                 [
                   2,
-                  1
+                  2
                 ]
               ],
               "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "牧人驱犊返",
-                  "猎马带禽归"
+                  "树树皆秋色",
+                  "山山唯落晖"
                 ]
               },
               "pinyinInfo": {
@@ -1098,8 +1109,8 @@
               "type": "order",
               "covered": [
                 [
-                  3,
-                  0
+                  2,
+                  2
                 ],
                 [
                   3,
@@ -1110,8 +1121,8 @@
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "相顾无相识",
-                  "长歌怀采薇"
+                  "山山唯落晖",
+                  "牧人驱犊返"
                 ]
               },
               "pinyinInfo": {
@@ -1123,30 +1134,20 @@
               "type": "order",
               "covered": [
                 [
-                  0,
-                  0
-                ],
-                [
-                  0,
+                  3,
                   1
                 ],
                 [
-                  1,
-                  0
-                ],
-                [
-                  1,
-                  1
+                  3,
+                  2
                 ]
               ],
               "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "东皋薄暮望",
-                  "徙倚欲何依",
-                  "树树皆秋色",
-                  "山山唯落晖"
+                  "牧人驱犊返",
+                  "猎马带禽归"
                 ]
               },
               "pinyinInfo": {
@@ -1158,19 +1159,11 @@
               "type": "order",
               "covered": [
                 [
-                  1,
-                  0
+                  3,
+                  2
                 ],
                 [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  2,
+                  4,
                   1
                 ]
               ],
@@ -1178,10 +1171,8 @@
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "树树皆秋色",
-                  "山山唯落晖",
-                  "牧人驱犊返",
-                  "猎马带禽归"
+                  "猎马带禽归",
+                  "相顾无相识"
                 ]
               },
               "pinyinInfo": {
@@ -1193,83 +1184,18 @@
               "type": "order",
               "covered": [
                 [
-                  2,
-                  0
-                ],
-                [
-                  2,
+                  4,
                   1
                 ],
                 [
-                  3,
-                  0
-                ],
-                [
-                  3,
-                  1
+                  4,
+                  2
                 ]
               ],
               "highlighted": [],
               "prompt": "排序",
               "otherInfo": {
                 "lines": [
-                  "牧人驱犊返",
-                  "猎马带禽归",
-                  "相顾无相识",
-                  "长歌怀采薇"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l2q8",
-              "type": "order",
-              "covered": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ]
-              ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "东皋薄暮望",
-                  "徙倚欲何依",
-                  "树树皆秋色",
-                  "山山唯落晖",
-                  "牧人驱犊返",
-                  "猎马带禽归",
                   "相顾无相识",
                   "长歌怀采薇"
                 ]
@@ -1281,7 +1207,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "整联填空与查缺补漏",
           "id": "s4l3",
           "shuffle": true,
           "questions": [
@@ -1290,22 +1216,22 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
-                  0
+                  2,
+                  1
                 ],
                 [
-                  1,
-                  1
+                  2,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  0,
-                  0
+                  1,
+                  1
                 ],
                 [
-                  0,
-                  1
+                  1,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -1322,22 +1248,22 @@
               "type": "spell",
               "covered": [
                 [
-                  2,
-                  0
+                  3,
+                  1
                 ],
                 [
-                  2,
-                  1
+                  3,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  1,
-                  0
+                  2,
+                  1
                 ],
                 [
-                  1,
-                  1
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -1354,22 +1280,22 @@
               "type": "spell",
               "covered": [
                 [
-                  3,
-                  0
+                  4,
+                  1
                 ],
                 [
-                  3,
-                  1
+                  4,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  2,
-                  0
+                  3,
+                  1
                 ],
                 [
-                  2,
-                  1
+                  3,
+                  2
                 ]
               ],
               "prompt": "填写句子",
@@ -1386,14 +1312,14 @@
               "type": "spell",
               "covered": [
                 [
-                  3,
-                  1
+                  4,
+                  2
                 ]
               ],
               "highlighted": [
                 [
-                  3,
-                  0
+                  4,
+                  1
                 ]
               ],
               "prompt": "填写句子",
@@ -1408,7 +1334,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "综合排序与渐进挖空",
           "id": "s4l4",
           "shuffle": false,
           "questions": [
@@ -1417,36 +1343,36 @@
               "type": "order",
               "covered": [
                 [
-                  0,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
                   1,
                   1
                 ],
                 [
-                  2,
-                  0
+                  1,
+                  2
                 ],
                 [
                   2,
                   1
                 ],
                 [
-                  3,
-                  0
+                  2,
+                  2
                 ],
                 [
                   3,
                   1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
                 ]
               ],
               "highlighted": [],
@@ -1469,49 +1395,51 @@
             },
             {
               "id": "s4l4q2",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  0,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
                   1,
                   1
                 ],
                 [
-                  2,
-                  0
+                  1,
+                  2
                 ],
                 [
                   2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
                   1
                 ],
                 [
                   3,
-                  0
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "东皋薄暮望",
-                  "徙倚欲何依",
-                  "树树皆秋色",
-                  "山山唯落晖",
-                  "牧人驱犊返",
-                  "猎马带禽归",
-                  "相顾无相识"
+              "highlighted": [
+                [
+                  1,
+                  1
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "东皋薄暮望"
               },
               "pinyinInfo": {
                 "show": false
@@ -1519,39 +1447,47 @@
             },
             {
               "id": "s4l4q3",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  0,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
                   1,
-                  0
+                  2
                 ],
                 [
-                  1,
+                  2,
                   1
                 ],
                 [
                   2,
-                  0
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "东皋薄暮望",
-                  "徙倚欲何依",
-                  "树树皆秋色",
-                  "山山唯落晖",
-                  "牧人驱犊返"
+              "highlighted": [
+                [
+                  1,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "徙倚欲何依"
               },
               "pinyinInfo": {
                 "show": false
@@ -1559,34 +1495,43 @@
             },
             {
               "id": "s4l4q4",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  0,
-                  0
-                ],
-                [
-                  0,
+                  2,
                   1
                 ],
                 [
-                  1,
-                  0
+                  2,
+                  2
                 ],
                 [
-                  1,
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
                   1
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
+              "prompt": "填写句子",
               "otherInfo": {
-                "lines": [
-                  "东皋薄暮望",
-                  "徙倚欲何依",
-                  "树树皆秋色",
-                  "山山唯落晖"
-                ]
+                "content": "",
+                "answer": "树树皆秋色"
               },
               "pinyinInfo": {
                 "show": false
@@ -1594,24 +1539,159 @@
             },
             {
               "id": "s4l4q5",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  0,
-                  0
+                  2,
+                  2
                 ],
                 [
-                  0,
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "山山唯落晖"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q6",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
                   1
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
+              "prompt": "填写句子",
               "otherInfo": {
-                "lines": [
-                  "东皋薄暮望",
-                  "徙倚欲何依"
+                "content": "",
+                "answer": "牧人驱犊返"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q7",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
                 ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "猎马带禽归"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q8",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "相顾无相识"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q9",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "长歌怀采薇"
               },
               "pinyinInfo": {
                 "show": false

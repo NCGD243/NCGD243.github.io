@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "朗读感知",
+          "name": "感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -62,7 +62,7 @@
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "ní róng fēi yàn zǐ"
+                "pinyin": "ní róng fēi yàn zi"
               }
             },
             {
@@ -92,7 +92,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "选词义",
+          "name": "理解",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -110,7 +110,7 @@
               "otherInfo": {
                 "content": "“迟日”的意思是？",
                 "options": [
-                  "春日",
+                  "春日，指春天日渐长",
                   "迟到的太阳",
                   "傍晚的太阳",
                   "迟暮之年"
@@ -126,8 +126,8 @@
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  2
+                  2,
+                  1
                 ]
               ],
               "prompt": "选词义",
@@ -143,59 +143,11 @@
               "pinyinInfo": {
                 "show": false
               }
-            },
-            {
-              "id": "s2l1q3",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“鸳鸯”在诗中指？",
-                "options": [
-                  "一种水鸟",
-                  "一种花草",
-                  "一种昆虫",
-                  "一种鱼类"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q4",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“飞燕子”中的“飞”意思是？",
-                "options": [
-                  "飞翔",
-                  "飞快",
-                  "飞行",
-                  "飞舞"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
             }
           ]
         },
         {
-          "name": "给意思选诗句",
+          "name": "理解",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -203,15 +155,20 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
-              "highlighted": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“春日阳光普照，江山显得格外秀丽”对应哪句诗？",
+                "content": "下列哪一句描写了春日江山明丽、花草飘香的景象？",
                 "options": [
-                  "迟日江山丽",
-                  "春风花草香",
-                  "泥融飞燕子",
-                  "沙暖睡鸳鸯"
+                  "迟日江山丽，春风花草香",
+                  "泥融飞燕子，沙暖睡鸳鸯",
+                  "两个黄鹂鸣翠柳，一行白鹭上青天",
+                  "窗含西岭千秋雪，门泊东吴万里船"
                 ]
               },
               "pinyinInfo": {
@@ -222,53 +179,20 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“春风拂过，花草散发着芳香”对应哪句诗？",
-                "options": [
-                  "春风花草香",
-                  "迟日江山丽",
-                  "泥融飞燕子",
-                  "沙暖睡鸳鸯"
+              "highlighted": [
+                [
+                  2,
+                  1
                 ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q3",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
+              ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“泥土湿润松软，燕子飞来飞去”对应哪句诗？",
+                "content": "下列哪一句描写了燕子衔泥筑巢、鸳鸯安睡沙滩的景象？",
                 "options": [
-                  "泥融飞燕子",
-                  "迟日江山丽",
-                  "春风花草香",
-                  "沙暖睡鸳鸯"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q4",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“沙洲温暖，鸳鸯安睡”对应哪句诗？",
-                "options": [
-                  "沙暖睡鸳鸯",
-                  "迟日江山丽",
-                  "春风花草香",
-                  "泥融飞燕子"
+                  "泥融飞燕子，沙暖睡鸳鸯",
+                  "迟日江山丽，春风花草香",
+                  "两个黄鹂鸣翠柳，一行白鹭上青天",
+                  "留连戏蝶时时舞，自在娇莺恰恰啼"
                 ]
               },
               "pinyinInfo": {
@@ -278,7 +202,7 @@
           ]
         },
         {
-          "name": "给诗句选意思",
+          "name": "理解",
           "id": "s2l3",
           "shuffle": true,
           "questions": [
@@ -294,12 +218,12 @@
               ],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“迟日江山丽”的意思是？",
+                "content": "“迟日江山丽，春风花草香”的意思是？",
                 "options": [
-                  "春日阳光普照，江山显得格外秀丽",
-                  "傍晚太阳西下，江山显得格外壮丽",
-                  "迟到的太阳升起，江山显得格外美丽",
-                  "春日阳光普照，江山显得格外壮丽"
+                  "春日里江山显得格外明丽，春风中花草散发着芳香",
+                  "傍晚的太阳照在江山上很美丽，春风吹来花草的香气",
+                  "迟到的太阳照得江山秀丽，春风把花草吹得很香",
+                  "春日里江山壮丽，秋风中花草飘香"
                 ]
               },
               "pinyinInfo": {
@@ -312,66 +236,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“春风花草香”的意思是？",
-                "options": [
-                  "春风拂过，花草散发着芳香",
-                  "春风吹过，花草散发着清香",
-                  "春风拂过，花草散发着浓香",
-                  "秋风拂过，花草散发着芳香"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q3",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
                   2,
                   1
                 ]
               ],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“泥融飞燕子”的意思是？",
+                "content": "“泥融飞燕子，沙暖睡鸳鸯”的意思是？",
                 "options": [
-                  "泥土湿润松软，燕子飞来飞去",
-                  "泥土融化，燕子飞来飞去",
-                  "泥土冻结，燕子飞来飞去",
-                  "泥土湿润松软，燕子停歇不动"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q4",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“沙暖睡鸳鸯”的意思是？",
-                "options": [
-                  "沙洲温暖，鸳鸯安睡",
-                  "沙洲温暖，鸳鸯嬉戏",
-                  "沙洲寒冷，鸳鸯安睡",
-                  "沙滩温暖，鸳鸯安睡"
+                  "泥土湿润松软，燕子飞来飞去衔泥筑巢；沙滩被阳光晒暖，鸳鸯安睡其上",
+                  "泥土融化，燕子在飞；沙子很暖，鸳鸯在睡",
+                  "泥土冻结，燕子飞走；沙滩寒冷，鸳鸯沉睡",
+                  "泥土湿润，燕子低飞；沙滩温暖，鸳鸯戏水"
                 ]
               },
               "pinyinInfo": {
@@ -386,7 +262,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形拼写",
+          "name": "字形",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -408,7 +284,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "迟日江山__",
-                "answer": "迟日江山丽"
+                "answer": "丽"
               },
               "pinyinInfo": {
                 "show": true,
@@ -433,7 +309,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "春风花草__",
-                "answer": "春风花草香"
+                "answer": "香"
               },
               "pinyinInfo": {
                 "show": true,
@@ -458,7 +334,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "泥融飞__子",
-                "answer": "泥融飞燕子"
+                "answer": "燕"
               },
               "pinyinInfo": {
                 "show": true,
@@ -482,12 +358,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "沙暖睡__鸯",
-                "answer": "沙暖睡鸳鸯"
+                "content": "沙暖睡鸳__",
+                "answer": "鸯"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "yuān"
+                "pinyin": "yāng"
               }
             }
           ]
@@ -498,40 +374,12 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "上下句填空",
+          "name": "默写",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
             {
               "id": "s4l1q1",
-              "type": "spell",
-              "covered": [
-                [
-                  1,
-                  1
-                ]
-              ],
-              "highlighted": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "______，春风花草香",
-                "answer": "迟日江山丽"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l1q2",
               "type": "spell",
               "covered": [
                 [
@@ -559,35 +407,35 @@
               }
             },
             {
-              "id": "s4l1q3",
+              "id": "s4l1q2",
               "type": "spell",
               "covered": [
                 [
-                  2,
+                  1,
                   1
                 ]
               ],
               "highlighted": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，沙暖睡鸳鸯",
-                "answer": "泥融飞燕子"
+                "content": "______，春风花草香",
+                "answer": "迟日江山丽"
               },
               "pinyinInfo": {
                 "show": false
               }
             },
             {
-              "id": "s4l1q4",
+              "id": "s4l1q3",
               "type": "spell",
               "covered": [
                 [
@@ -613,11 +461,39 @@
               "pinyinInfo": {
                 "show": false
               }
+            },
+            {
+              "id": "s4l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "______，沙暖睡鸳鸯",
+                "answer": "泥融飞燕子"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
             }
           ]
         },
         {
-          "name": "滑动窗口排序",
+          "name": "默写",
           "id": "s4l2",
           "shuffle": false,
           "questions": [
@@ -699,7 +575,7 @@
           ]
         },
         {
-          "name": "整联填空与查缺补漏",
+          "name": "默写",
           "id": "s4l3",
           "shuffle": true,
           "questions": [
@@ -770,7 +646,7 @@
           ]
         },
         {
-          "name": "综合排序与渐进挖空",
+          "name": "默写",
           "id": "s4l4",
           "shuffle": false,
           "questions": [

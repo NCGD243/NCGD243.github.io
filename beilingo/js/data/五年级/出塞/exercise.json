@@ -111,9 +111,9 @@
                 "content": "“秦时明月汉时关”中“关”的意思是？",
                 "options": [
                   "边关、关塞",
-                  "关闭、合上",
+                  "关闭、关上",
                   "关系、关联",
-                  "关口、关卡人员"
+                  "关口、关卡（指收税处）"
                 ]
               },
               "pinyinInfo": {
@@ -161,7 +161,7 @@
                   "只要、倘若",
                   "但是、可是",
                   "即使、即便",
-                  "只是、不过"
+                  "只有、唯独"
                 ]
               },
               "pinyinInfo": {
@@ -185,7 +185,7 @@
                   "让、使",
                   "教导、教育",
                   "宗教、教派",
-                  "教授、讲授"
+                  "教授、传授"
                 ]
               },
               "pinyinInfo": {
@@ -203,7 +203,12 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
-              "highlighted": [],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ]
+              ],
               "prompt": "选诗句",
               "otherInfo": {
                 "content": "下列哪句诗的意思是“依旧是秦汉时期的明月和边关”？",
@@ -222,7 +227,12 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
-              "highlighted": [],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "prompt": "选诗句",
               "otherInfo": {
                 "content": "下列哪句诗的意思是“远赴万里之外征战的将士还没有归来”？",
@@ -241,10 +251,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
-              "highlighted": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "下列哪句诗的意思是“只要有像李广那样的飞将军镇守龙城”？",
+                "content": "下列哪句诗的意思是“只要龙城的飞将军还在”？",
                 "options": [
                   "但使龙城飞将在",
                   "秦时明月汉时关",
@@ -260,10 +275,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
-              "highlighted": [],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "下列哪句诗的意思是“就不会让敌人的骑兵越过阴山”？",
+                "content": "下列哪句诗的意思是“就不会让胡人的骑兵越过阴山”？",
                 "options": [
                   "不教胡马度阴山",
                   "秦时明月汉时关",
@@ -298,8 +318,8 @@
                 "options": [
                   "依旧是秦汉时期的明月和边关",
                   "秦朝时的明月照耀着汉朝时的关塞",
-                  "秦朝和汉朝都修建了明月关",
-                  "秦汉时期的明月已经关上了大门"
+                  "秦朝和汉朝都有明月和关塞",
+                  "明月从秦朝一直照到汉朝的边关"
                 ]
               },
               "pinyinInfo": {
@@ -321,9 +341,9 @@
                 "content": "“万里长征人未还”的意思是？",
                 "options": [
                   "远赴万里之外征战的将士还没有归来",
-                  "万里长征的路途太远，人走不回来",
-                  "出征万里的人还没有归还借来的东西",
-                  "万里长征的人还没有环绕回来"
+                  "万里长征的路途太遥远无法返回",
+                  "将士们长征万里后终于没有回来",
+                  "万里长征的人还没有归还欠款"
                 ]
               },
               "pinyinInfo": {
@@ -344,10 +364,10 @@
               "otherInfo": {
                 "content": "“但使龙城飞将在”的意思是？",
                 "options": [
-                  "只要有像李广那样的飞将军镇守龙城",
-                  "但是让龙城的飞将军存在",
+                  "只要龙城的飞将军还在",
+                  "但是龙城的飞将军已经不在",
                   "即使龙城的飞将军还在",
-                  "只是派龙城的飞将军前往"
+                  "只有龙城的飞将军还在"
                 ]
               },
               "pinyinInfo": {
@@ -368,10 +388,10 @@
               "otherInfo": {
                 "content": "“不教胡马度阴山”的意思是？",
                 "options": [
-                  "就不会让敌人的骑兵越过阴山",
+                  "就不会让胡人的骑兵越过阴山",
                   "不教导胡人的马匹度过阴山",
-                  "不叫胡人的马匹测量阴山",
-                  "不让胡马在阴山休息"
+                  "不让胡人的马匹在阴山休息",
+                  "不叫胡人的骑兵来阴山游玩"
                 ]
               },
               "pinyinInfo": {
@@ -386,7 +406,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形拼写",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -407,12 +427,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "秦时__月汉时关",
-                "answer": "秦时明月汉时关"
+                "content": "秦时明__汉时关",
+                "answer": "月"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "míng"
+                "pinyin": "yuè"
               }
             },
             {
@@ -433,7 +453,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "万里长征人未__",
-                "answer": "万里长征人未还"
+                "answer": "还"
               },
               "pinyinInfo": {
                 "show": true,
@@ -458,7 +478,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "但使龙城飞__在",
-                "answer": "但使龙城飞将在"
+                "answer": "将"
               },
               "pinyinInfo": {
                 "show": true,
@@ -483,7 +503,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "不教胡马__阴山",
-                "answer": "不教胡马度阴山"
+                "answer": "度"
               },
               "pinyinInfo": {
                 "show": true,
@@ -504,34 +524,6 @@
           "questions": [
             {
               "id": "s4l1q1",
-              "type": "spell",
-              "covered": [
-                [
-                  1,
-                  2
-                ]
-              ],
-              "highlighted": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "秦时明月汉时关，______",
-                "answer": "万里长征人未还"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l1q2",
               "type": "spell",
               "covered": [
                 [
@@ -559,35 +551,35 @@
               }
             },
             {
-              "id": "s4l1q3",
+              "id": "s4l1q2",
               "type": "spell",
               "covered": [
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
               "highlighted": [
                 [
-                  2,
+                  1,
                   1
                 ],
                 [
-                  2,
+                  1,
                   2
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "但使龙城飞将在，______",
-                "answer": "不教胡马度阴山"
+                "content": "秦时明月汉时关，______",
+                "answer": "万里长征人未还"
               },
               "pinyinInfo": {
                 "show": false
               }
             },
             {
-              "id": "s4l1q4",
+              "id": "s4l1q3",
               "type": "spell",
               "covered": [
                 [
@@ -609,6 +601,34 @@
               "otherInfo": {
                 "content": "______，不教胡马度阴山",
                 "answer": "但使龙城飞将在"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l1q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "但使龙城飞将在，______",
+                "answer": "不教胡马度阴山"
               },
               "pinyinInfo": {
                 "show": false

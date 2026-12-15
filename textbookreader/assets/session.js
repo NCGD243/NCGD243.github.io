@@ -26,6 +26,16 @@
        sentence did not play", and starts the whole line over -- on top of the new
        reading. See the `mine` check in playCurrent(). */
     playId: 0,
+    /* 重复读 is a second, optional pass. The first one is compulsory -- the
+       reader has to hear the line its full repeat count before the button
+       unlocks, otherwise "am I on pass 1 or 2?" becomes guesswork. passive =
+       an extra pass is running: the auto-advance is held back until it ends. */
+    extra: 0,           // repeats of the passive pass still to speak (0 = not in one)
+    extraTotal: 0,      // what 重复读 asked for, for the readout
+    passive: false,
+    passiveAuto: true,  // come out of the passive pass on my own (auto/silent mode)
+    silenceTimer: 0,    // silent mode: the pending "one reading takes N ms" timer
+    silenceResolve: null,
     stats: { sentences: 0, plays: 0 },
   };
 
@@ -100,19 +110,39 @@
       mk('结束', '', () => finish(false), 'Esc');
       return;
     }
+    /* 重复读 sits right after the sentence steppers, where the reader looks for
+       it. It stays on screen (greyed out) instead of appearing halfway through
+       the lesson: a control that pops into existence moves its neighbours. */
+    const repeatBtn = () => mk('重复读', '', () => repeatExtra(), 'R', !canRepeat());
+    const fwdBtn = () => mk(isLast() ? '完成' : '下一句', isLast() ? 'seal' : '', () => skip(), '→',
+      S.extra > 0);
     if (!S.running) {
       mk('▶ 继续', 'seal', () => resume(), 'Space');
       mk('上一句', '', () => prev(), '←', !canPrev());
-      mk(isLast() ? '完成' : '下一句', isLast() ? 'seal' : '', () => skip(), '→');
+      repeatBtn();
+      fwdBtn();
       spacer();
       mk('结束听写', '', () => finish(false), 'Esc');
       return;
     }
     mk('❙❙ 暂停', 'primary', () => pause(), 'Space');
     mk('上一句', '', () => prev(), '←', !canPrev());
-    mk(isLast() ? '完成' : '下一句', isLast() ? 'seal' : '', () => skip(), '→');
+    repeatBtn();
+    fwdBtn();
     spacer();
     mk('结束', '', () => finish(false), 'Esc');
+  }
+
+  /** True while the sentence has a reading in flight -- either a compulsory
+      pass or the extra one. Nothing may be re-queued on top of that. */
+  function busy() {
+    return S.running || S.awaitingStart || S.extra > 0;
+  }
+
+  /** True when 重复读 may be pressed: the compulsory pass has been heard in
+      full, and no other reading is in flight. */
+  function canRepeat() {
+    return !!S.queue.length && !busy() && S.extraTotal === 0;
   }
 
   /** True when there is an earlier sentence to step back to. */
@@ -136,6 +166,19 @@
     return `<span class="ratio" role="img" aria-label="${text}" title="${text}">`
       + `<span class="ratio-bar"><i style="width:${pct}%"></i></span>`
       + `<span class="ratio-num">${text}</span></span>`;
+  }
+
+  /** Where the sentence being read starts its numbering: the compulsory pass is
+      1..N, 重复读 continues N+1.. . Shared by the label, the waiting hint and the
+      idle readout so all three always agree. */
+  function passCount() {
+    const item = currentItem();
+    return (item ? item.repeat : 0) + S.extraTotal;
+  }
+  function passNo() {
+    const item = currentItem();
+    if (!item) return 0;
+    return S.extra > 0 ? item.repeat + (S.extraTotal - S.extra) + 1 : item.repeat;
   }
 
   function buildStage(item) {
@@ -168,6 +211,12 @@
     S.waiting = false;
     S.awaitingStart = false;
     S.running = true;
+    /* A new sentence starts a clean slate: whatever 重复读 asked for on the
+       previous line belonged to that line. */
+    S.extra = 0;
+    S.extraTotal = 0;
+    S.passive = false;
+    S.passiveAuto = true;
     renderControls();
     buildStage(item);
     updateProgress();
@@ -183,6 +232,7 @@
       S.running = true;
       await runItem(item, true, mine);
       if (mine !== S.playId || S.paused) return;
+      S.running = false;
       S.waiting = true;
       markWaiting();
       renderControls();
@@ -197,8 +247,10 @@
     if (mine !== S.playId || S.paused) return;
 
     if (State.settings.mode === 'auto') {
+      S.running = false;
       S.waiting = true;
       markWaiting();
+      renderControls();   // this is where 重复读 unlocks
       const r = await Synth.silence(Math.max(0.6, Number(State.settings.gap) || 0));
       if (!r.ok || S.paused || mine !== S.playId) return;
       next();
@@ -210,21 +262,25 @@
     S.waiting = true;
     markWaiting();
     renderControls();
+    autoFinishLast();
+  }
 
-    // Last sentence in manual mode: don't strand the reader on a dead "下一句"
-    // button. Give them the gap to finish writing, then go to the summary by
-    // themselves. Skipped if they hit 上一句 / 下一句 / 暂停 in the meantime.
-    if (S.index === S.queue.length - 1) {
-      S.finishing = true;
-      renderControls();   // flip 下一句 -> 完成 now that the last line is read
-      const linger = Math.max(1500, Number(State.settings.gap) * 1000 * 2);
-      S.finishTimer = setTimeout(() => {
-        if (S.finishing && S.waiting && !S.paused && State.article) {
-          S.finishing = false;
-          finish(true);
-        }
-      }, linger);
-    }
+  /** Manual mode, last sentence: don't strand the reader on a dead 下一句
+      button. Give them the gap to finish writing, then go to the summary by
+      themselves. Skipped if they hit 上一句 / 下一句 / 暂停 in the meantime, and
+      held off entirely while a 重复读 pass is queued -- it would cut it short. */
+  function autoFinishLast() {
+    if (State.settings.mode !== 'manual') return;
+    if (S.index !== S.queue.length - 1) return;
+    S.finishing = true;
+    renderControls();   // flip 下一句 -> 完成 now that the last line is read
+    const linger = Math.max(1500, Number(State.settings.gap) * 1000 * 2);
+    S.finishTimer = setTimeout(() => {
+      if (S.finishing && S.waiting && !S.paused && S.extra === 0 && State.article) {
+        S.finishing = false;
+        finish(true);
+      }
+    }, linger);
   }
 
   /** Cancel a pending auto-finish (any user action should win over it). */
@@ -243,31 +299,162 @@
   function markWaiting() {
     const meta = document.getElementById('sentMeta');
     if (!meta) return;
-    meta.textContent = isLast()
-      ? '最后一句 · 写好后稍等就会进入完成页'
-      : '已读完 · 写好后按 → 进入下一句';
+    const done = `读 ${passCount()} 遍`;
+    if (!canRepeat()) {
+      meta.textContent = done + (isLast()
+        ? ' · 写好后稍等就会进入完成页'
+        : ' · 写好后按 → 进入下一句');
+      return;
+    }
+    /* Unlocked: say so in place of the instruction. R would be easier to type
+       but a phone has no keyboard, and this is exactly the moment the reader
+       is looking at this line. */
+    meta.textContent = done + ' · 想再听一遍可按「重复读」';
   }
 
-  /** Play one sentence `item.repeat` times, back to back.
+  /** Silent mode's stand-in for a reading: the time a sentence takes to speak,
+      scaled by the reader's speed. Was `Math.max(1.4, len * 0.55)` -- a floor of
+      1.4 s per repeat regardless of length. */
+  function silentMs(item) {
+    const chars = (item.plain || item.text).replace(/\s/g, '').length;
+    const wpm = Number(State.settings.wpm) || 120;
+    return Math.max(1400, (chars * 60000) / (wpm * 1.6));
+  }
+
+  /** Wait out one silent reading. Pausing must cut this short: Synth.silence()
+      resolves ok:false when its timer is cancelled, which the caller reads as
+      "interrupted" and stops on -- correct, but the promise stays pending until
+      the timer would have fired, so 重复读 kept reading `running` for a whole
+      minute after the reader had paused the short silence of the first floor. */
+  function silentWait(item) {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        S.silenceTimer = 0;
+        S.silenceResolve = null;   // nothing left to cut
+        resolve(true);
+      }, silentMs(item));
+      S.silenceTimer = timer;
+      S.silenceResolve = () => { S.silenceResolve = null; resolve(false); };
+    });
+  }
+
+  function cutSilence() {
+    if (!S.silenceTimer) return;
+    clearTimeout(S.silenceTimer);
+    S.silenceTimer = 0;
+    const done = S.silenceResolve;
+    S.silenceResolve = null;
+    if (done) done();
+  }
+
+  /** Play the sentence at S.index its compulsory `item.repeat` times, back to
+      back.
 
       speak() resolves ok:false for two very different reasons: the engine could
       not speak (stop -- the sentence is unreadable), or the reading was
       interrupted (stop -- but it was interrupted by the reader, so of course we
       don't restart). Either way this loop's caller has to tell whether the
       interruption means "somebody else is playing now". That is what `mine` is
-      for: it is the playId of the playCurrent() that started this run. */
+      for: it is the playId of the playCurrent() that started this run.
+
+      Returns true only when the whole count was actually spoken. That return
+      value is what keeps 重复读 locked: pressing it halfway through pass 2 of 3
+      is exactly the confusion it exists to prevent. */
   async function runItem(item, silent, mine) {
     const gap = Math.max(0, Number(State.settings.gap) || 0);
     const meta = document.getElementById('sentMeta');
     S.stats.plays += item.repeat;
     for (let i = 0; i < item.repeat; i++) {
-      if (S.paused || mine !== S.playId) return;
+      if (S.paused || mine !== S.playId) return false;
       if (meta) meta.innerHTML = ratioBar(i + 1, item.repeat, '遍');
-      const r = silent
-        ? await Synth.silence(Math.max(1.4, (item.plain || item.text).length * 0.55))
-        : await Synth.speak(item.text, { gap: i === item.repeat - 1 ? gap : Math.max(0.35, gap * 0.6) });
-      if (!r.ok) return;
+      const ok = silent
+        ? await silentWait(item)
+        : (await Synth.speak(item.text, { gap: i === item.repeat - 1 ? gap : Math.max(0.35, gap * 0.6) })).ok;
+      if (!ok) return false;
     }
+    return true;
+  }
+
+  /** 重复读: one more full pass over the compulsory repetitions, spoken while
+      the reader keeps waiting on the same sentence. Numbering continues
+      (compulsory 3 -> 4/4), so "which pass am I hearing" stays unambiguous.
+      Only reachable when canRepeat() says the compulsory pass is done. */
+  async function repeatExtra() {
+    if (!canRepeat()) return;
+    const item = currentItem();
+    if (!item) return;
+
+    S.playId += 1;          // any stale reading is no longer ours
+    Synth.cancel();
+    const mine = S.playId;
+    cancelAutoFinish();     // it would close the summary mid-pass on the last line
+
+    S.extra = item.repeat;
+    S.extraTotal = item.repeat;
+    S.passive = true;
+    S.passiveAuto = State.settings.mode !== 'manual';
+    S.paused = false;
+    S.waiting = false;
+    S.running = true;
+    S.stats.plays += item.repeat;
+    renderControls();       // 下一句 off, 重复读 back to locked
+    paintPassive(item.repeat);   // show 4/4 from the first syllable, not after it
+    await runPassive();
+  }
+
+  /** Speak the repeats 重复读 still owes (S.extra), then hand control back.
+      Shared by 重复读 and by 继续 after a pause during the pass. */
+  async function runPassive() {
+    const item = currentItem();
+    if (!item || !S.passive) return;
+    const silent = State.settings.mode === 'silent';
+    const gap = Math.max(0, Number(State.settings.gap) || 0);
+    const meta = document.getElementById('sentMeta');
+    const count = S.extraTotal;
+    const mine = S.playId;
+
+    while (S.extra > 0) {
+      if (S.paused || mine !== S.playId || !S.passive) return;
+      const i = count - S.extra;           // 0-based within the passive pass
+      if (meta) meta.innerHTML = ratioBar(item.repeat + i + 1, item.repeat + count, '遍');
+      const ok = silent
+        ? await silentWait(item)
+        : (await Synth.speak(item.text, { gap: S.extra === 1 ? gap : Math.max(0.35, gap * 0.6) })).ok;
+      if (!ok) return;
+      S.extra = Math.max(0, S.extra - 1);
+    }
+    /* Stop now rather than wait to be bumped: the reader may press 暂停 the
+       instant the last syllable ends, and a late playId bump would throw that
+       pause away. */
+    S.playId += 1;
+    endPassive();
+  }
+
+  /** Show the passive pass as a locked state: the reader can see it is still
+      reading, the controls they could otherwise mash are greyed out. */
+  function paintPassive(prevCount) {
+    const meta = document.getElementById('sentMeta');
+    if (meta) meta.innerHTML = ratioBar(prevCount + 1, prevCount + S.extraTotal, '遍');
+    renderControls();
+  }
+
+  /** Come out of 重复读: back to "read, write, press →" with both buttons live.
+      In auto mode the reader had already lost the auto-advance to the pass, so
+      give it back; on the last line manual mode re-arms its auto-finish. */
+  function endPassive() {
+    S.extra = 0;
+    S.passive = false;
+    S.running = false;
+    S.waiting = true;
+    markWaiting();
+    renderControls();
+    if (S.passiveAuto && State.settings.mode === 'auto' && !S.paused) {
+      S.passiveAuto = false;
+      next();
+      return;
+    }
+    S.passiveAuto = true;
+    autoFinishLast();
   }
 
   function next() {
@@ -292,6 +479,9 @@
 
   function skip() {
     if (!S.queue.length) return;
+    /* 下一句 is greyed out during the passive pass, but the → key and a fast
+       double-tap can still get here. Leaving first keeps it from cutting in. */
+    if (S.passive) endPassive();
     cancelAutoFinish();
     /* Retire the reading in flight before anything else: Synth.cancel() makes its
        speak() resolve ok:false, and playCurrent() must see a new playId by then so
@@ -307,6 +497,10 @@
   function prev() {
     if (!S.queue.length) return;
     cancelAutoFinish();
+    S.extra = 0;        // the extra pass belonged to the sentence we are leaving
+    S.extraTotal = 0;
+    S.passive = false;
+    S.passiveAuto = true;
     S.playId += 1;
     Synth.cancel();
     S.paused = false;
@@ -321,6 +515,19 @@
 
   function pause() {
     cancelAutoFinish();
+    cutSilence();     // otherwise the silent reading runs out its full length first
+    /* Pausing holds the rest of the passive pass, it doesn't throw it away:
+     继续 speaks the remaining repeats, then hands back the normal waiting
+     state with 重复读 unlocked. */
+    if (S.passive) {
+      S.playId += 1;
+      Synth.cancel();
+      S.paused = true;
+      S.running = false;
+      S.waiting = false;
+      renderControls();
+      return;
+    }
     S.playId += 1;
     Synth.cancel();
     S.paused = true;
@@ -328,10 +535,17 @@
     renderControls();
   }
 
-  /** Called by 继续. On the last sentence this re-arms the auto-finish, otherwise
-      a reader who paused to finish writing would be stuck forever. */
+  /** Called by 继续. Three different pauses resume differently: mid-sentence,
+      mid-passive (finish the repeats), or on the last sentence (re-arm the
+      auto-finish, or a reader who paused to finish writing would be stuck). */
   async function resume() {
     if (!S.queue.length) return;
+    if (S.passive && S.extra > 0) {
+      S.paused = false;
+      paintPassive(S.extraTotal - S.extra);
+      await runPassive();
+      return;
+    }
     resumePlay();
   }
 
@@ -439,7 +653,12 @@
     S.index = from - 1;
     S.paused = false;
     S.running = true;
+    S.extra = 0;
+    S.extraTotal = 0;
+    S.passive = false;
+    S.passiveAuto = true;
     cancelAutoFinish();
+    cutSilence();   // a silent reading left over from the previous lesson
     S.stats = { sentences: S.sentenceCount - S.index, plays: 0 };
     S.startedAt = Date.now();
     document.documentElement.dataset.wpm = State.settings.wpm;
@@ -468,6 +687,7 @@
       return;
     }
     cancelAutoFinish();
+    cutSilence();   // ending mid-reading: don't let its timer call endPassive() later
     S.playId += 1;
     Synth.cancel();
     S.running = false;
@@ -477,6 +697,10 @@
     State.running = false;
     S.paused = false;
     S.awaitingStart = false;
+    S.extra = 0;
+    S.extraTotal = 0;
+    S.passive = false;
+    S.passiveAuto = true;
     const article = State.article;
     const bookFile = State.book ? State.book.file : '';
     const seconds = Math.round((Date.now() - S.startedAt) / 1000);
@@ -519,6 +743,11 @@
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
       skip();
+    } else if (e.key === 'r' || e.key === 'R') {
+      /* Only once the compulsory pass is done (canRepeat lets repeatExtra
+         no-op otherwise). The same word doubles as the button's key badge. */
+      e.preventDefault();
+      repeatExtra();
     } else if (e.key === 'Escape') {
       finish(false);
     }

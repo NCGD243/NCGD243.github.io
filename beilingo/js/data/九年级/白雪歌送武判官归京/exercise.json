@@ -358,7 +358,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "选词义（一）",
+          "name": "选词义",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -376,10 +376,10 @@
               "otherInfo": {
                 "content": "“白草”的意思是？",
                 "options": [
-                  "一种干熟后变成白色的草",
+                  "一种牧草，干枯后呈白色",
                   "白色的花朵",
                   "白色的纸张",
-                  "白色的衣服"
+                  "一种白色的鸟"
                 ]
               },
               "pinyinInfo": {
@@ -400,7 +400,7 @@
               "otherInfo": {
                 "content": "“即”的意思是？",
                 "options": [
-                  "就",
+                  "就，便",
                   "立即出发",
                   "靠近",
                   "即使"
@@ -427,7 +427,7 @@
                   "忽然好像",
                   "忽然如果",
                   "忽视如同",
-                  "忽然前往"
+                  "忽然到达"
                 ]
               },
               "pinyinInfo": {
@@ -446,12 +446,12 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“散入”的意思是？",
+                "content": "“珠帘”的意思是？",
                 "options": [
-                  "飘散进入",
-                  "分散收入",
-                  "解散加入",
-                  "散落入户"
+                  "用珍珠装饰的帘子",
+                  "珍珠做的门",
+                  "珠串的窗",
+                  "珍珠和帘子"
                 ]
               },
               "pinyinInfo": {
@@ -470,12 +470,12 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“锦衾”的意思是？",
+                "content": "“衾”的意思是？",
                 "options": [
-                  "锦缎被子",
-                  "锦缎衣服",
-                  "锦缎枕头",
-                  "锦缎帐幕"
+                  "被子",
+                  "衣服",
+                  "枕头",
+                  "床铺"
                 ]
               },
               "pinyinInfo": {
@@ -498,7 +498,7 @@
                 "options": [
                   "拉开弓弦",
                   "控制方向",
-                  "控告他人",
+                  "控告",
                   "控制马匹"
                 ]
               },
@@ -521,9 +521,9 @@
                 "content": "“着”的意思是？",
                 "options": [
                   "穿",
-                  "附着",
                   "着火",
-                  "着陆"
+                  "附着",
+                  "着落"
                 ]
               },
               "pinyinInfo": {
@@ -546,8 +546,8 @@
                 "options": [
                   "纵横交错的样子",
                   "栏杆",
-                  "眼眶",
-                  "阻挡"
+                  "阻拦",
+                  "干枯"
                 ]
               },
               "pinyinInfo": {
@@ -570,8 +570,8 @@
                 "options": [
                   "暗淡无光",
                   "悲惨凄凉",
-                  "惨痛淡忘",
-                  "凄惨平淡"
+                  "味道淡",
+                  "色彩浓"
                 ]
               },
               "pinyinInfo": {
@@ -601,40 +601,9 @@
               "pinyinInfo": {
                 "show": false
               }
-            }
-          ]
-        },
-        {
-          "name": "选词义（二）",
-          "id": "s2l2",
-          "shuffle": true,
-          "questions": [
-            {
-              "id": "s2l2q1",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  7,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“辕门”的意思是？",
-                "options": [
-                  "军营的门",
-                  "车辕的门",
-                  "辕车的门",
-                  "辕门的门"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
             },
             {
-              "id": "s2l2q2",
+              "id": "s2l1q11",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -647,10 +616,10 @@
               "otherInfo": {
                 "content": "“掣”的意思是？",
                 "options": [
-                  "拉拽",
-                  "牵制",
+                  "拉，扯",
                   "闪电",
-                  "快速"
+                  "快速",
+                  "折断"
                 ]
               },
               "pinyinInfo": {
@@ -658,7 +627,7 @@
               }
             },
             {
-              "id": "s2l2q3",
+              "id": "s2l1q12",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -671,10 +640,10 @@
               "otherInfo": {
                 "content": "“轮台”的意思是？",
                 "options": [
-                  "地名",
+                  "地名，在今新疆",
                   "车轮",
-                  "台子",
-                  "轮子的台"
+                  "台阶",
+                  "楼台"
                 ]
               },
               "pinyinInfo": {
@@ -682,31 +651,7 @@
               }
             },
             {
-              "id": "s2l2q4",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  8,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“满”的意思是？",
-                "options": [
-                  "铺满",
-                  "满足",
-                  "充满",
-                  "满溢"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q5",
+              "id": "s2l1q13",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -719,7 +664,7 @@
               "otherInfo": {
                 "content": "“回”的意思是？",
                 "options": [
-                  "回环",
+                  "曲折环绕",
                   "返回",
                   "回头",
                   "回答"
@@ -730,7 +675,7 @@
               }
             },
             {
-              "id": "s2l2q6",
+              "id": "s2l1q14",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -741,60 +686,12 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“空”的意思是？",
+                "content": "“行处”的意思是？",
                 "options": [
-                  "只",
-                  "天空",
-                  "空荡",
-                  "空白"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q7",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“千树万树”的意思是？",
-                "options": [
-                  "形容树很多",
-                  "一千棵树一万棵树",
-                  "千棵树和万棵树",
-                  "树的数量"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q8",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  6,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“羌笛”的意思是？",
-                "options": [
-                  "羌族的笛子",
-                  "一种笛子",
-                  "羌人的笛声",
-                  "笛子名"
+                  "行走的痕迹",
+                  "行走的地方",
+                  "行走的人",
+                  "行走的时候"
                 ]
               },
               "pinyinInfo": {
@@ -805,22 +702,22 @@
         },
         {
           "name": "给意思选诗句",
-          "id": "s2l3",
+          "id": "s2l2",
           "shuffle": true,
           "questions": [
             {
-              "id": "s2l3q1",
+              "id": "s2l2q1",
               "type": "option",
               "covered": [],
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "北风席卷大地把白草吹折，胡地天气八月就纷扬落雪。",
+                "content": "形容边塞八月就下起大雪的诗句是？",
                 "options": [
-                  "北风卷地白草折，胡天八月即飞雪",
-                  "北风卷地白草折，胡天九月即飞雪",
-                  "北风卷地白草折，胡天八月即飞霜",
-                  "北风卷地白草折，胡天八月即飞花"
+                  "胡天八月即飞雪",
+                  "北风卷地白草折",
+                  "忽如一夜春风来",
+                  "千树万树梨花开"
                 ]
               },
               "pinyinInfo": {
@@ -828,18 +725,18 @@
               }
             },
             {
-              "id": "s2l3q2",
+              "id": "s2l2q2",
               "type": "option",
               "covered": [],
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "忽然间宛如一夜春风吹来，好像是千树万树梨花盛开。",
+                "content": "用梨花比喻雪景的诗句是？",
                 "options": [
-                  "忽如一夜春风来，千树万树梨花开",
-                  "忽如一夜东风来，千树万树梨花开",
-                  "忽如一夜春风来，千树万树杏花开",
-                  "忽如一夜春风来，千树万树桃花开"
+                  "千树万树梨花开",
+                  "忽如一夜春风来",
+                  "散入珠帘湿罗幕",
+                  "狐裘不暖锦衾薄"
                 ]
               },
               "pinyinInfo": {
@@ -847,18 +744,18 @@
               }
             },
             {
-              "id": "s2l3q3",
+              "id": "s2l2q3",
               "type": "option",
               "covered": [],
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "雪花散入珠帘打湿了罗幕，狐裘穿不暖锦被也嫌单薄。",
+                "content": "描写将军都护在严寒中无法使用武器的诗句是？",
                 "options": [
-                  "散入珠帘湿罗幕，狐裘不暖锦衾薄",
-                  "散入珠帘湿罗幕，狐裘不暖锦被薄",
-                  "散入珠帘湿罗幕，狐裘不暖锦衾寒",
-                  "散入珠帘湿罗幕，狐裘不暖锦衾单"
+                  "将军角弓不得控",
+                  "都护铁衣冷难着",
+                  "瀚海阑干百丈冰",
+                  "愁云惨淡万里凝"
                 ]
               },
               "pinyinInfo": {
@@ -866,18 +763,18 @@
               }
             },
             {
-              "id": "s2l3q4",
+              "id": "s2l2q4",
               "type": "option",
               "covered": [],
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "将军都护手冻得拉不开弓，铁甲冰冷得让人难以穿着。",
+                "content": "描写沙漠结冰、乌云密布的诗句是？",
                 "options": [
-                  "将军角弓不得控，都护铁衣冷难着",
-                  "将军角弓不得控，都护铁衣冷难穿",
-                  "将军角弓不得开，都护铁衣冷难着",
-                  "将军角弓不得控，都护铁甲冷难着"
+                  "瀚海阑干百丈冰",
+                  "愁云惨淡万里凝",
+                  "中军置酒饮归客",
+                  "胡琴琵琶与羌笛"
                 ]
               },
               "pinyinInfo": {
@@ -885,18 +782,18 @@
               }
             },
             {
-              "id": "s2l3q5",
+              "id": "s2l2q5",
               "type": "option",
               "covered": [],
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "沙漠结冰百丈纵横有裂纹，万里长空凝聚着惨淡愁云。",
+                "content": "描写中军帐内设宴送别的诗句是？",
                 "options": [
-                  "瀚海阑干百丈冰，愁云惨淡万里凝",
-                  "瀚海阑干千丈冰，愁云惨淡万里凝",
-                  "瀚海阑干百丈冰，愁云惨淡千里凝",
-                  "瀚海阑干百丈冰，愁云暗淡万里凝"
+                  "中军置酒饮归客",
+                  "胡琴琵琶与羌笛",
+                  "纷纷暮雪下辕门",
+                  "风掣红旗冻不翻"
                 ]
               },
               "pinyinInfo": {
@@ -904,18 +801,18 @@
               }
             },
             {
-              "id": "s2l3q6",
+              "id": "s2l2q6",
               "type": "option",
               "covered": [],
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "主帅帐中摆酒为归客饯行，胡琴琵琶羌笛合奏来助兴。",
+                "content": "描写红旗被冻住无法飘动的诗句是？",
                 "options": [
-                  "中军置酒饮归客，胡琴琵琶与羌笛",
-                  "中军置酒饮归客，胡琴琵琶与羌管",
-                  "中军置酒送归客，胡琴琵琶与羌笛",
-                  "中军置酒饮归客，胡琴琵琶与箫笛"
+                  "风掣红旗冻不翻",
+                  "纷纷暮雪下辕门",
+                  "轮台东门送君去",
+                  "去时雪满天山路"
                 ]
               },
               "pinyinInfo": {
@@ -923,18 +820,18 @@
               }
             },
             {
-              "id": "s2l3q7",
+              "id": "s2l2q7",
               "type": "option",
               "covered": [],
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "傍晚辕门前大雪落个不停，红旗冻僵了风也无法牵引。",
+                "content": "描写送别后山路曲折、友人消失的诗句是？",
                 "options": [
-                  "纷纷暮雪下辕门，风掣红旗冻不翻",
-                  "纷纷暮雪下辕门，风掣红旗冻不飘",
-                  "纷纷暮雪下辕门，风掣红旗冻不飞",
-                  "纷纷暮雪下辕门，风掣红旗冻不扬"
+                  "山回路转不见君",
+                  "雪上空留马行处",
+                  "轮台东门送君去",
+                  "去时雪满天山路"
                 ]
               },
               "pinyinInfo": {
@@ -942,208 +839,18 @@
               }
             },
             {
-              "id": "s2l3q8",
+              "id": "s2l2q8",
               "type": "option",
               "covered": [],
               "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "轮台东门外欢送你回京去，你去时大雪盖满了天山路。",
+                "content": "描写雪地上只留下马蹄印的诗句是？",
                 "options": [
-                  "轮台东门送君去，去时雪满天山路",
-                  "轮台东门送君去，去时雪满天山道",
-                  "轮台东门送君去，去时雪满天山岭",
-                  "轮台东门送君去，去时雪满天山途"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q9",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "山路曲折已不见你的身影，雪地上只留下一行马蹄印迹。",
-                "options": [
-                  "山回路转不见君，雪上空留马行处",
-                  "山回路转不见君，雪上空留马蹄处",
-                  "山回路转不见君，雪上空留马行迹",
-                  "山回路转不见君，雪上空留马行印"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q10",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "北风席卷大地把白草吹折，胡地天气八月就纷扬落雪。",
-                "options": [
-                  "北风卷地白草折，胡天八月即飞雪",
-                  "北风卷地白草折，胡天八月即飞霜",
-                  "北风卷地白草折，胡天九月即飞雪",
-                  "北风卷地白草折，胡天八月即飞花"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q11",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "忽然间宛如一夜春风吹来，好像是千树万树梨花盛开。",
-                "options": [
-                  "忽如一夜春风来，千树万树梨花开",
-                  "忽如一夜东风来，千树万树梨花开",
-                  "忽如一夜春风来，千树万树杏花开",
-                  "忽如一夜春风来，千树万树桃花开"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q12",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "雪花散入珠帘打湿了罗幕，狐裘穿不暖锦被也嫌单薄。",
-                "options": [
-                  "散入珠帘湿罗幕，狐裘不暖锦衾薄",
-                  "散入珠帘湿罗幕，狐裘不暖锦被薄",
-                  "散入珠帘湿罗幕，狐裘不暖锦衾寒",
-                  "散入珠帘湿罗幕，狐裘不暖锦衾单"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q13",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "将军都护手冻得拉不开弓，铁甲冰冷得让人难以穿着。",
-                "options": [
-                  "将军角弓不得控，都护铁衣冷难着",
-                  "将军角弓不得控，都护铁衣冷难穿",
-                  "将军角弓不得开，都护铁衣冷难着",
-                  "将军角弓不得控，都护铁甲冷难着"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q14",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "沙漠结冰百丈纵横有裂纹，万里长空凝聚着惨淡愁云。",
-                "options": [
-                  "瀚海阑干百丈冰，愁云惨淡万里凝",
-                  "瀚海阑干千丈冰，愁云惨淡万里凝",
-                  "瀚海阑干百丈冰，愁云惨淡千里凝",
-                  "瀚海阑干百丈冰，愁云暗淡万里凝"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q15",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "主帅帐中摆酒为归客饯行，胡琴琵琶羌笛合奏来助兴。",
-                "options": [
-                  "中军置酒饮归客，胡琴琵琶与羌笛",
-                  "中军置酒饮归客，胡琴琵琶与羌管",
-                  "中军置酒送归客，胡琴琵琶与羌笛",
-                  "中军置酒饮归客，胡琴琵琶与箫笛"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q16",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "傍晚辕门前大雪落个不停，红旗冻僵了风也无法牵引。",
-                "options": [
-                  "纷纷暮雪下辕门，风掣红旗冻不翻",
-                  "纷纷暮雪下辕门，风掣红旗冻不飘",
-                  "纷纷暮雪下辕门，风掣红旗冻不飞",
-                  "纷纷暮雪下辕门，风掣红旗冻不扬"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q17",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "轮台东门外欢送你回京去，你去时大雪盖满了天山路。",
-                "options": [
-                  "轮台东门送君去，去时雪满天山路",
-                  "轮台东门送君去，去时雪满天山道",
-                  "轮台东门送君去，去时雪满天山岭",
-                  "轮台东门送君去，去时雪满天山途"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q18",
-              "type": "option",
-              "covered": [],
-              "highlighted": [],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "山路曲折已不见你的身影，雪地上只留下一行马蹄印迹。",
-                "options": [
-                  "山回路转不见君，雪上空留马行处",
-                  "山回路转不见君，雪上空留马蹄处",
-                  "山回路转不见君，雪上空留马行迹",
-                  "山回路转不见君，雪上空留马行印"
+                  "雪上空留马行处",
+                  "山回路转不见君",
+                  "去时雪满天山路",
+                  "轮台东门送君去"
                 ]
               },
               "pinyinInfo": {
@@ -1154,11 +861,11 @@
         },
         {
           "name": "给诗句选意思",
-          "id": "s2l4",
+          "id": "s2l3",
           "shuffle": true,
           "questions": [
             {
-              "id": "s2l4q1",
+              "id": "s2l3q1",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -1171,10 +878,10 @@
               "otherInfo": {
                 "content": "“北风卷地白草折”的意思是？",
                 "options": [
-                  "北风席卷大地把白草吹折",
-                  "北风卷起地上的白草折断",
-                  "北风卷地白草被吹倒",
-                  "北风卷地白草被吹断"
+                  "北风席卷大地，白草被吹折",
+                  "北风卷起地上的白草",
+                  "北风吹折了白色的草",
+                  "北风把白草卷到地上"
                 ]
               },
               "pinyinInfo": {
@@ -1182,31 +889,7 @@
               }
             },
             {
-              "id": "s2l4q2",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“胡天八月即飞雪”的意思是？",
-                "options": [
-                  "胡地天气八月就纷扬落雪",
-                  "胡地天空八月就下雪",
-                  "胡地天气八月就飞雪花",
-                  "胡地八月就下大雪"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l4q3",
+              "id": "s2l3q2",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -1219,10 +902,10 @@
               "otherInfo": {
                 "content": "“忽如一夜春风来”的意思是？",
                 "options": [
-                  "忽然间宛如一夜春风吹来",
-                  "忽然好像一夜春风吹来",
-                  "忽然如同春风吹了一夜",
-                  "忽然一夜春风吹来"
+                  "忽然好像一夜之间春风吹来",
+                  "忽然如果春风吹了一夜",
+                  "忽视如同春风一夜到来",
+                  "忽然到达一夜春风吹过"
                 ]
               },
               "pinyinInfo": {
@@ -1230,31 +913,7 @@
               }
             },
             {
-              "id": "s2l4q4",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“千树万树梨花开”的意思是？",
-                "options": [
-                  "好像是千树万树梨花盛开",
-                  "千棵树万棵树梨花开了",
-                  "千树万树的梨花都开了",
-                  "千树万树开满了梨花"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l4q5",
+              "id": "s2l3q3",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -1267,10 +926,10 @@
               "otherInfo": {
                 "content": "“散入珠帘湿罗幕”的意思是？",
                 "options": [
-                  "雪花散入珠帘打湿了罗幕",
-                  "雪花散入珠帘湿了罗幕",
-                  "雪花飘入珠帘打湿罗幕",
-                  "雪花散入珠帘打湿了帷幕"
+                  "雪花飘散进入珠帘，打湿了罗幕",
+                  "珍珠散落在帘子上，弄湿了幕布",
+                  "散开的珠子进入帘子，湿了罗幕",
+                  "雪花散入珠帘，罗幕湿透了"
                 ]
               },
               "pinyinInfo": {
@@ -1278,31 +937,7 @@
               }
             },
             {
-              "id": "s2l4q6",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“狐裘不暖锦衾薄”的意思是？",
-                "options": [
-                  "狐裘穿不暖锦被也嫌单薄",
-                  "狐裘不暖和锦被很薄",
-                  "狐裘不暖锦被也薄",
-                  "狐裘穿不暖锦被太薄"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l4q7",
+              "id": "s2l3q4",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -1315,10 +950,10 @@
               "otherInfo": {
                 "content": "“将军角弓不得控”的意思是？",
                 "options": [
-                  "将军手冻得拉不开弓",
-                  "将军的角弓不能控制",
-                  "将军角弓不得拉开",
-                  "将军角弓不能拉"
+                  "将军的角弓冻得拉不开",
+                  "将军不能控制角弓",
+                  "将军的角弓找不到",
+                  "将军不控制角弓"
                 ]
               },
               "pinyinInfo": {
@@ -1326,31 +961,7 @@
               }
             },
             {
-              "id": "s2l4q8",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“都护铁衣冷难着”的意思是？",
-                "options": [
-                  "都护铁甲冰冷得让人难以穿着",
-                  "都护铁衣冷得难以穿上",
-                  "都护铁衣冰冷难以穿着",
-                  "都护铁甲冷得难以穿"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l4q9",
+              "id": "s2l3q5",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -1363,10 +974,10 @@
               "otherInfo": {
                 "content": "“瀚海阑干百丈冰”的意思是？",
                 "options": [
-                  "沙漠结冰百丈纵横有裂纹",
-                  "沙漠纵横百丈冰",
-                  "沙漠结冰百丈有裂纹",
-                  "沙漠结冰百丈纵横"
+                  "沙漠纵横交错着百丈厚的冰",
+                  "大海栏杆结冰百丈",
+                  "沙漠阻拦百丈冰",
+                  "大海干枯百丈冰"
                 ]
               },
               "pinyinInfo": {
@@ -1374,31 +985,7 @@
               }
             },
             {
-              "id": "s2l4q10",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  5,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“愁云惨淡万里凝”的意思是？",
-                "options": [
-                  "万里长空凝聚着惨淡愁云",
-                  "愁云惨淡万里凝聚",
-                  "万里长空凝聚惨淡愁云",
-                  "愁云惨淡凝聚万里"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l4q11",
+              "id": "s2l3q6",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -1411,10 +998,10 @@
               "otherInfo": {
                 "content": "“中军置酒饮归客”的意思是？",
                 "options": [
-                  "主帅帐中摆酒为归客饯行",
-                  "中军摆酒喝归客",
-                  "主帅帐中置酒饮归客",
-                  "中军置酒为归客饯行"
+                  "中军帐内摆酒宴请归客",
+                  "中军喝酒送归客",
+                  "中军置办酒水给归客喝",
+                  "中军放置酒给归客"
                 ]
               },
               "pinyinInfo": {
@@ -1422,55 +1009,7 @@
               }
             },
             {
-              "id": "s2l4q12",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  6,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“胡琴琵琶与羌笛”的意思是？",
-                "options": [
-                  "胡琴琵琶羌笛合奏来助兴",
-                  "胡琴琵琶和羌笛",
-                  "胡琴琵琶与羌笛合奏",
-                  "胡琴琵琶羌笛一起演奏"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l4q13",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  7,
-                  1
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“纷纷暮雪下辕门”的意思是？",
-                "options": [
-                  "傍晚辕门前大雪落个不停",
-                  "傍晚大雪纷纷下辕门",
-                  "纷纷暮雪落在辕门",
-                  "傍晚辕门大雪纷纷"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l4q14",
+              "id": "s2l3q7",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -1483,10 +1022,10 @@
               "otherInfo": {
                 "content": "“风掣红旗冻不翻”的意思是？",
                 "options": [
-                  "红旗冻僵了风也无法牵引",
-                  "风拉红旗冻不翻",
-                  "红旗冻僵风掣不翻",
-                  "风掣红旗冻得翻不动"
+                  "风拉扯红旗，红旗冻住不能翻卷",
+                  "风吹红旗，红旗冻得翻不动",
+                  "风扯红旗，红旗冻了不翻",
+                  "风拉红旗，红旗冻住不翻动"
                 ]
               },
               "pinyinInfo": {
@@ -1494,55 +1033,7 @@
               }
             },
             {
-              "id": "s2l4q15",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  8,
-                  1
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“轮台东门送君去”的意思是？",
-                "options": [
-                  "轮台东门外欢送你回京去",
-                  "轮台东门送你离开",
-                  "轮台东门送君离去",
-                  "轮台东门送你回去"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l4q16",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  8,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“去时雪满天山路”的意思是？",
-                "options": [
-                  "你去时大雪盖满了天山路",
-                  "去的时候雪满天山路",
-                  "你去时雪满天山路",
-                  "去时大雪满天山的路"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l4q17",
+              "id": "s2l3q8",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -1555,34 +1046,10 @@
               "otherInfo": {
                 "content": "“山回路转不见君”的意思是？",
                 "options": [
-                  "山路曲折已不见你的身影",
-                  "山回路转看不见你",
-                  "山路曲折不见君",
-                  "山回路转已不见你"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l4q18",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  9,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“雪上空留马行处”的意思是？",
-                "options": [
-                  "雪地上只留下一行马蹄印迹",
-                  "雪上空留马行的地方",
-                  "雪地上只留下马行处",
-                  "雪上空留马蹄印"
+                  "山路曲折回环，看不见你了",
+                  "山回路转，找不到你",
+                  "山回水转，见不到你",
+                  "山路转弯，看不见你"
                 ]
               },
               "pinyinInfo": {
@@ -1643,12 +1110,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "胡天八月即飞__",
-                "answer": "雪"
+                "content": "胡天八月__飞雪",
+                "answer": "即"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "xuě"
+                "pinyin": "jí"
               }
             },
             {
@@ -1693,12 +1160,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "千树万树梨花__",
-                "answer": "开"
+                "content": "千树万树__花开",
+                "answer": "梨"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "kāi"
+                "pinyin": "lí"
               }
             },
             {
@@ -1743,12 +1210,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "狐裘不暖锦衾__",
-                "answer": "薄"
+                "content": "狐裘不暖锦__薄",
+                "answer": "衾"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "báo"
+                "pinyin": "qīn"
               }
             },
             {
@@ -1818,12 +1285,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "瀚海阑干百丈__",
-                "answer": "冰"
+                "content": "瀚海__干百丈冰",
+                "answer": "阑"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "bīng"
+                "pinyin": "lán"
               }
             },
             {
@@ -1868,12 +1335,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "中军置酒饮归__",
-                "answer": "客"
+                "content": "中军置酒__归客",
+                "answer": "饮"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "kè"
+                "pinyin": "yìn"
               }
             },
             {
@@ -1893,12 +1360,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "胡琴琵琶与羌__",
-                "answer": "笛"
+                "content": "胡琴琵琶与__笛",
+                "answer": "羌"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "dí"
+                "pinyin": "qiāng"
               }
             },
             {
@@ -1918,12 +1385,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "纷纷暮雪下辕__",
-                "answer": "门"
+                "content": "纷纷暮雪下__门",
+                "answer": "辕"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "mén"
+                "pinyin": "yuán"
               }
             },
             {
@@ -1943,12 +1410,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "风掣红旗冻不__",
-                "answer": "翻"
+                "content": "风__红旗冻不翻",
+                "answer": "掣"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "fān"
+                "pinyin": "chè"
               }
             },
             {
@@ -1968,12 +1435,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "轮台东门送君__",
-                "answer": "去"
+                "content": "__台东门送君去",
+                "answer": "轮"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "qù"
+                "pinyin": "lún"
               }
             },
             {
@@ -1993,7 +1460,7 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "去时雪满天山路__",
+                "content": "去时雪满天山__",
                 "answer": "路"
               },
               "pinyinInfo": {
@@ -2043,12 +1510,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "雪上空留马行__",
-                "answer": "处"
+                "content": "雪上空留马__处",
+                "answer": "行"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "chù"
+                "pinyin": "xíng"
               }
             }
           ]
@@ -3031,7 +2498,7 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，______",
+                "content": "北风卷地白草折，胡天八月即飞雪。______，______",
                 "answer": "忽如一夜春风来，千树万树梨花开"
               },
               "pinyinInfo": {
@@ -3063,7 +2530,7 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，______",
+                "content": "忽如一夜春风来，千树万树梨花开。______，______",
                 "answer": "散入珠帘湿罗幕，狐裘不暖锦衾薄"
               },
               "pinyinInfo": {
@@ -3095,7 +2562,7 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，______",
+                "content": "散入珠帘湿罗幕，狐裘不暖锦衾薄。______，______",
                 "answer": "将军角弓不得控，都护铁衣冷难着"
               },
               "pinyinInfo": {
@@ -3127,7 +2594,7 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，______",
+                "content": "将军角弓不得控，都护铁衣冷难着。______，______",
                 "answer": "瀚海阑干百丈冰，愁云惨淡万里凝"
               },
               "pinyinInfo": {
@@ -3159,7 +2626,7 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，______",
+                "content": "瀚海阑干百丈冰，愁云惨淡万里凝。______，______",
                 "answer": "中军置酒饮归客，胡琴琵琶与羌笛"
               },
               "pinyinInfo": {
@@ -3191,7 +2658,7 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，______",
+                "content": "中军置酒饮归客，胡琴琵琶与羌笛。______，______",
                 "answer": "纷纷暮雪下辕门，风掣红旗冻不翻"
               },
               "pinyinInfo": {
@@ -3223,7 +2690,7 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，______",
+                "content": "纷纷暮雪下辕门，风掣红旗冻不翻。______，______",
                 "answer": "轮台东门送君去，去时雪满天山路"
               },
               "pinyinInfo": {
@@ -3255,7 +2722,7 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______，______",
+                "content": "轮台东门送君去，去时雪满天山路。______，______",
                 "answer": "山回路转不见君，雪上空留马行处"
               },
               "pinyinInfo": {
@@ -3267,15 +2734,20 @@
               "type": "spell",
               "covered": [
                 [
-                  1,
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  9,
                   1
                 ]
               ],
-              "highlighted": [],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "______",
-                "answer": "北风卷地白草折"
+                "content": "山回路转不见君，______",
+                "answer": "雪上空留马行处"
               },
               "pinyinInfo": {
                 "show": false
@@ -3490,6 +2962,10 @@
               "type": "spell",
               "covered": [
                 [
+                  1,
+                  2
+                ],
+                [
                   2,
                   1
                 ],
@@ -3574,6 +3050,14 @@
               "type": "spell",
               "covered": [
                 [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
                   3,
                   1
                 ],
@@ -3650,6 +3134,18 @@
               "type": "spell",
               "covered": [
                 [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
                   4,
                   1
                 ],
@@ -3708,6 +3204,706 @@
               "otherInfo": {
                 "content": "",
                 "answer": "千树万树梨花开"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q6",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "散入珠帘湿罗幕"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q7",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "狐裘不暖锦衾薄"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q8",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "将军角弓不得控"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q9",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "都护铁衣冷难着"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q10",
+              "type": "spell",
+              "covered": [
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  5,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "瀚海阑干百丈冰"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q11",
+              "type": "spell",
+              "covered": [
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  5,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "愁云惨淡万里凝"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q12",
+              "type": "spell",
+              "covered": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  6,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "中军置酒饮归客"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q13",
+              "type": "spell",
+              "covered": [
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  6,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "胡琴琵琶与羌笛"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q14",
+              "type": "spell",
+              "covered": [
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  7,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "纷纷暮雪下辕门"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q15",
+              "type": "spell",
+              "covered": [
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  7,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "风掣红旗冻不翻"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q16",
+              "type": "spell",
+              "covered": [
+                [
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  8,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "轮台东门送君去"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q17",
+              "type": "spell",
+              "covered": [
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  8,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "去时雪满天山路"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q18",
+              "type": "spell",
+              "covered": [
+                [
+                  9,
+                  1
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  9,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "山回路转不见君"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q19",
+              "type": "spell",
+              "covered": [
+                [
+                  9,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  9,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "雪上空留马行处"
               },
               "pinyinInfo": {
                 "show": false

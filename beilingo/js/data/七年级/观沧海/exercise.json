@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "感知",
+          "name": "朗读感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -282,7 +282,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "理解",
+          "name": "选词义",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -300,10 +300,10 @@
               "otherInfo": {
                 "content": "“临”的意思是？",
                 "options": [
-                  "登上",
-                  "靠近",
-                  "面对",
-                  "降临"
+                  "到达，登上",
+                  "靠近，临近",
+                  "面对，对着",
+                  "从高处往下看"
                 ]
               },
               "pinyinInfo": {
@@ -325,9 +325,9 @@
                 "content": "“澹澹”的意思是？",
                 "options": [
                   "水波荡漾的样子",
-                  "水势浩大的样子",
-                  "水色清澈的样子",
-                  "水流湍急的样子"
+                  "水面平静无波",
+                  "水色清澈透明",
+                  "水流湍急奔腾"
                 ]
               },
               "pinyinInfo": {
@@ -349,9 +349,9 @@
                 "content": "“竦峙”的意思是？",
                 "options": [
                   "高高地挺立",
-                  "陡峭地耸立",
-                  "静静地矗立",
-                  "孤独地伫立"
+                  "低矮地伏卧",
+                  "连绵地起伏",
+                  "倾斜地倒塌"
                 ]
               },
               "pinyinInfo": {
@@ -373,9 +373,9 @@
                 "content": "“萧瑟”的意思是？",
                 "options": [
                   "形容风吹树木的声音",
-                  "形容秋景的凄凉",
-                  "形容草木的凋零",
-                  "形容天气的寒冷"
+                  "形容天气寒冷刺骨",
+                  "形容景色荒凉冷落",
+                  "形容心情寂寞惆怅"
                 ]
               },
               "pinyinInfo": {
@@ -397,9 +397,33 @@
                 "content": "“星汉”的意思是？",
                 "options": [
                   "银河",
-                  "星辰",
-                  "星光",
-                  "天河"
+                  "星星和月亮",
+                  "星光灿烂的夜空",
+                  "天上的星辰"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l1q6",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  7,
+                  1
+                ]
+              ],
+              "prompt": "选词义",
+              "otherInfo": {
+                "content": "“幸甚至哉”中“幸”的意思是？",
+                "options": [
+                  "庆幸，幸运",
+                  "幸福，美满",
+                  "希望，盼望",
+                  "侥幸，偶然"
                 ]
               },
               "pinyinInfo": {
@@ -409,7 +433,7 @@
           ]
         },
         {
-          "name": "理解",
+          "name": "给意思选诗句",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -417,20 +441,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  1
-                ]
-              ],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“登上碣石山”对应的诗句是？",
+                "content": "下列哪一句描写了海水荡漾、山岛挺立的景象？",
                 "options": [
-                  "东临碣石",
-                  "以观沧海",
-                  "水何澹澹",
-                  "山岛竦峙"
+                  "水何澹澹，山岛竦峙",
+                  "树木丛生，百草丰茂",
+                  "秋风萧瑟，洪波涌起",
+                  "日月之行，若出其中"
                 ]
               },
               "pinyinInfo": {
@@ -441,20 +460,15 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "content": "“以观沧海”的意思是？",
+                "content": "下列哪一句描写了岛上草木繁茂的景象？",
                 "options": [
-                  "来观赏大海",
-                  "来观看沧海",
-                  "以便看海",
-                  "用来观海"
+                  "树木丛生，百草丰茂",
+                  "水何澹澹，山岛竦峙",
+                  "洪波涌起，秋风萧瑟",
+                  "星汉灿烂，若出其里"
                 ]
               },
               "pinyinInfo": {
@@ -465,20 +479,15 @@
               "id": "s2l2q3",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  1
-                ]
-              ],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“水波荡漾的样子”对应的诗句是？",
+                "content": "下列哪一句描写了秋风吹动、巨浪翻涌的景象？",
                 "options": [
-                  "水何澹澹",
-                  "山岛竦峙",
-                  "树木丛生",
-                  "百草丰茂"
+                  "秋风萧瑟，洪波涌起",
+                  "树木丛生，百草丰茂",
+                  "水何澹澹，山岛竦峙",
+                  "日月之行，若出其中"
                 ]
               },
               "pinyinInfo": {
@@ -489,20 +498,15 @@
               "id": "s2l2q4",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "content": "“山岛竦峙”的意思是？",
+                "content": "下列哪一句想象太阳和月亮仿佛从大海中升起？",
                 "options": [
-                  "山岛高高地挺立",
-                  "山岛陡峭地耸立",
-                  "山岛静静地矗立",
-                  "山岛孤独地伫立"
+                  "日月之行，若出其中",
+                  "星汉灿烂，若出其里",
+                  "秋风萧瑟，洪波涌起",
+                  "水何澹澹，山岛竦峙"
                 ]
               },
               "pinyinInfo": {
@@ -513,20 +517,15 @@
               "id": "s2l2q5",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ]
-              ],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“树木茂盛地生长”对应的诗句是？",
+                "content": "下列哪一句想象银河仿佛从大海中升起？",
                 "options": [
-                  "树木丛生",
-                  "百草丰茂",
-                  "秋风萧瑟",
-                  "洪波涌起"
+                  "星汉灿烂，若出其里",
+                  "日月之行，若出其中",
+                  "洪波涌起，秋风萧瑟",
+                  "树木丛生，百草丰茂"
                 ]
               },
               "pinyinInfo": {
@@ -537,44 +536,46 @@
               "id": "s2l2q6",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
+              "highlighted": [],
+              "prompt": "选诗句",
               "otherInfo": {
-                "content": "“百草丰茂”的意思是？",
+                "content": "下列哪一句表达了诗人庆幸并用诗歌抒发志向的心情？",
                 "options": [
-                  "各种草长得茂盛",
-                  "百种草很丰美",
-                  "许多草很茂密",
-                  "各种草很丰盛"
+                  "幸甚至哉，歌以咏志",
+                  "日月之行，若出其中",
+                  "星汉灿烂，若出其里",
+                  "东临碣石，以观沧海"
                 ]
               },
               "pinyinInfo": {
                 "show": false
               }
-            },
+            }
+          ]
+        },
+        {
+          "name": "给诗句选意思",
+          "id": "s2l3",
+          "shuffle": true,
+          "questions": [
             {
-              "id": "s2l2q7",
+              "id": "s2l3q1",
               "type": "option",
               "covered": [],
               "highlighted": [
                 [
-                  4,
+                  1,
                   1
                 ]
               ],
-              "prompt": "选诗句",
+              "prompt": "选意思",
               "otherInfo": {
-                "content": "“形容风吹树木的声音”对应的诗句是？",
+                "content": "“东临碣石”的意思是？",
                 "options": [
-                  "秋风萧瑟",
-                  "洪波涌起",
-                  "日月之行",
-                  "若出其中"
+                  "向东登上碣石山",
+                  "向东靠近碣石山",
+                  "从东面眺望碣石山",
+                  "在东边经过碣石山"
                 ]
               },
               "pinyinInfo": {
@@ -582,7 +583,55 @@
               }
             },
             {
-              "id": "s2l2q8",
+              "id": "s2l3q2",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“水何澹澹”的意思是？",
+                "options": [
+                  "海水多么荡漾啊",
+                  "海水多么平静啊",
+                  "海水多么清澈啊",
+                  "海水多么湍急啊"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q3",
+              "type": "option",
+              "covered": [],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "选意思",
+              "otherInfo": {
+                "content": "“树木丛生”的意思是？",
+                "options": [
+                  "树木聚集在一起生长",
+                  "树木稀疏地散布着",
+                  "树木整齐地排列着",
+                  "树木高大而挺拔"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s2l3q4",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -595,10 +644,10 @@
               "otherInfo": {
                 "content": "“洪波涌起”的意思是？",
                 "options": [
-                  "巨大的波浪涌起",
-                  "洪水波涛涌起",
-                  "洪大的波涛涌起",
-                  "洪水的波浪涌起"
+                  "巨大的波浪翻涌而起",
+                  "洪水汹涌地冲过来",
+                  "波浪缓缓地涌向岸边",
+                  "水面泛起细小的波纹"
                 ]
               },
               "pinyinInfo": {
@@ -606,47 +655,23 @@
               }
             },
             {
-              "id": "s2l2q9",
+              "id": "s2l3q5",
               "type": "option",
               "covered": [],
               "highlighted": [
                 [
                   5,
                   1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“太阳和月亮的运行”对应的诗句是？",
-                "options": [
-                  "日月之行",
-                  "若出其中",
-                  "星汉灿烂",
-                  "若出其里"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q10",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  5,
-                  2
                 ]
               ],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“若出其中”的意思是？",
+                "content": "“日月之行”的意思是？",
                 "options": [
-                  "好像从大海中升起",
-                  "好像从其中出来",
-                  "好像出现在其中",
-                  "好像从里面出来"
+                  "太阳和月亮的运行",
+                  "太阳和月亮的光辉",
+                  "太阳和月亮的升起",
+                  "太阳和月亮的落下"
                 ]
               },
               "pinyinInfo": {
@@ -654,31 +679,7 @@
               }
             },
             {
-              "id": "s2l2q11",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  6,
-                  1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“银河光辉灿烂”对应的诗句是？",
-                "options": [
-                  "星汉灿烂",
-                  "若出其里",
-                  "幸甚至哉",
-                  "歌以咏志"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q12",
+              "id": "s2l3q6",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -691,58 +692,10 @@
               "otherInfo": {
                 "content": "“若出其里”的意思是？",
                 "options": [
-                  "好像从大海里升起",
-                  "好像从其中出来",
-                  "好像出现在里面",
-                  "好像从里面出来"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q13",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  7,
-                  1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“幸运得很啊”对应的诗句是？",
-                "options": [
-                  "幸甚至哉",
-                  "歌以咏志",
-                  "东临碣石",
-                  "以观沧海"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q14",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  7,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“歌以咏志”的意思是？",
-                "options": [
-                  "用诗歌来抒发志向",
-                  "唱歌来表达志向",
-                  "用歌声来咏志",
-                  "唱歌来咏志"
+                  "好像从大海里面出来",
+                  "好像出现在大海外面",
+                  "好像隐藏在大海深处",
+                  "好像漂浮在大海上面"
                 ]
               },
               "pinyinInfo": {
@@ -757,7 +710,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -778,16 +731,41 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "东临碣__",
-                "answer": "东临碣石"
+                "content": "东临__石",
+                "answer": "碣"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "shí"
+                "pinyin": "jié"
               }
             },
             {
               "id": "s3l1q2",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "以观__海",
+                "answer": "沧"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "cāng"
+              }
+            },
+            {
+              "id": "s3l1q3",
               "type": "spell",
               "covered": [
                 [
@@ -804,7 +782,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "水何__澹",
-                "answer": "水何澹澹"
+                "answer": "澹"
               },
               "pinyinInfo": {
                 "show": true,
@@ -812,7 +790,7 @@
               }
             },
             {
-              "id": "s3l1q3",
+              "id": "s3l1q4",
               "type": "spell",
               "covered": [
                 [
@@ -828,16 +806,16 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "山岛竦__",
-                "answer": "山岛竦峙"
+                "content": "山岛__峙",
+                "answer": "竦"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "zhì"
+                "pinyin": "sǒng"
               }
             },
             {
-              "id": "s3l1q4",
+              "id": "s3l1q5",
               "type": "spell",
               "covered": [
                 [
@@ -854,7 +832,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "树木__生",
-                "answer": "树木丛生"
+                "answer": "丛"
               },
               "pinyinInfo": {
                 "show": true,
@@ -862,7 +840,7 @@
               }
             },
             {
-              "id": "s3l1q5",
+              "id": "s3l1q6",
               "type": "spell",
               "covered": [
                 [
@@ -879,7 +857,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "百草丰__",
-                "answer": "百草丰茂"
+                "answer": "茂"
               },
               "pinyinInfo": {
                 "show": true,
@@ -887,7 +865,7 @@
               }
             },
             {
-              "id": "s3l1q6",
+              "id": "s3l1q7",
               "type": "spell",
               "covered": [
                 [
@@ -903,16 +881,16 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "秋风萧__",
-                "answer": "秋风萧瑟"
+                "content": "秋风__瑟",
+                "answer": "萧"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "sè"
+                "pinyin": "xiāo"
               }
             },
             {
-              "id": "s3l1q7",
+              "id": "s3l1q8",
               "type": "spell",
               "covered": [
                 [
@@ -929,7 +907,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "洪波__起",
-                "answer": "洪波涌起"
+                "answer": "涌"
               },
               "pinyinInfo": {
                 "show": true,
@@ -937,7 +915,7 @@
               }
             },
             {
-              "id": "s3l1q8",
+              "id": "s3l1q9",
               "type": "spell",
               "covered": [
                 [
@@ -954,7 +932,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "日月之__",
-                "answer": "日月之行"
+                "answer": "行"
               },
               "pinyinInfo": {
                 "show": true,
@@ -962,35 +940,85 @@
               }
             },
             {
-              "id": "s3l1q9",
-              "type": "spell",
-              "covered": [
-                [
-                  6,
-                  1
-                ]
-              ],
-              "highlighted": [
-                [
-                  6,
-                  1
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "星汉灿__",
-                "answer": "星汉灿烂"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "làn"
-              }
-            },
-            {
               "id": "s3l1q10",
               "type": "spell",
               "covered": [
                 [
+                  5,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  5,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "若出其__",
+                "answer": "中"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "zhōng"
+              }
+            },
+            {
+              "id": "s3l1q11",
+              "type": "spell",
+              "covered": [
+                [
+                  6,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  6,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "星汉__烂",
+                "answer": "灿"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "càn"
+              }
+            },
+            {
+              "id": "s3l1q12",
+              "type": "spell",
+              "covered": [
+                [
+                  6,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  6,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "若出其__",
+                "answer": "里"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "lǐ"
+              }
+            },
+            {
+              "id": "s3l1q13",
+              "type": "spell",
+              "covered": [
+                [
                   7,
                   1
                 ]
@@ -1003,12 +1031,37 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "幸甚至__",
-                "answer": "幸甚至哉"
+                "content": "幸__至哉",
+                "answer": "甚"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "zāi"
+                "pinyin": "shèn"
+              }
+            },
+            {
+              "id": "s3l1q14",
+              "type": "spell",
+              "covered": [
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  7,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "歌以__志",
+                "answer": "咏"
+              },
+              "pinyinInfo": {
+                "show": true,
+                "pinyin": "yǒng"
               }
             }
           ]
@@ -1019,7 +1072,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "默写",
+          "name": "上下句填空",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -1418,7 +1471,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "滑动窗口排序",
           "id": "s4l2",
           "shuffle": false,
           "questions": [
@@ -1750,7 +1803,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "整联填空与查缺补漏",
           "id": "s4l3",
           "shuffle": true,
           "questions": [
@@ -1981,7 +2034,7 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "综合排序与渐进挖空",
           "id": "s4l4",
           "shuffle": false,
           "questions": [
@@ -2072,7 +2125,7 @@
             },
             {
               "id": "s4l4q2",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
                   1,
@@ -2121,25 +2174,26 @@
                 [
                   6,
                   2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "东临碣石",
-                  "以观沧海",
-                  "水何澹澹",
-                  "山岛竦峙",
-                  "树木丛生",
-                  "百草丰茂",
-                  "秋风萧瑟",
-                  "洪波涌起",
-                  "日月之行",
-                  "若出其中",
-                  "星汉灿烂",
-                  "若出其里"
+              "highlighted": [
+                [
+                  1,
+                  1
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "东临碣石"
               },
               "pinyinInfo": {
                 "show": false
@@ -2147,12 +2201,8 @@
             },
             {
               "id": "s4l4q3",
-              "type": "order",
+              "type": "spell",
               "covered": [
-                [
-                  1,
-                  1
-                ],
                 [
                   1,
                   2
@@ -2184,22 +2234,38 @@
                 [
                   5,
                   1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "东临碣石",
-                  "以观沧海",
-                  "水何澹澹",
-                  "山岛竦峙",
-                  "树木丛生",
-                  "百草丰茂",
-                  "秋风萧瑟",
-                  "洪波涌起",
-                  "日月之行"
+              "highlighted": [
+                [
+                  1,
+                  2
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "以观沧海"
               },
               "pinyinInfo": {
                 "show": false
@@ -2207,17 +2273,9 @@
             },
             {
               "id": "s4l4q4",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
                   2,
                   1
                 ],
@@ -2231,20 +2289,51 @@
                 ],
                 [
                   3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
                   2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "东临碣石",
-                  "以观沧海",
-                  "水何澹澹",
-                  "山岛竦峙",
-                  "树木丛生",
-                  "百草丰茂"
+              "highlighted": [
+                [
+                  2,
+                  1
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "水何澹澹"
               },
               "pinyinInfo": {
                 "show": false
@@ -2252,29 +2341,483 @@
             },
             {
               "id": "s4l4q5",
-              "type": "order",
+              "type": "spell",
               "covered": [
                 [
-                  1,
-                  1
-                ],
-                [
-                  1,
+                  2,
                   2
                 ],
                 [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
                   2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "山岛竦峙"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q6",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
                   1
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
+              "prompt": "填写句子",
               "otherInfo": {
-                "lines": [
-                  "东临碣石",
-                  "以观沧海",
-                  "水何澹澹"
+                "content": "",
+                "answer": "树木丛生"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q7",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
                 ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "百草丰茂"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q8",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "秋风萧瑟"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q9",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "洪波涌起"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q10",
+              "type": "spell",
+              "covered": [
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  5,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "日月之行"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q11",
+              "type": "spell",
+              "covered": [
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  5,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "若出其中"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q12",
+              "type": "spell",
+              "covered": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  6,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "星汉灿烂"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q13",
+              "type": "spell",
+              "covered": [
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  6,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "若出其里"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q14",
+              "type": "spell",
+              "covered": [
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  7,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "幸甚至哉"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q15",
+              "type": "spell",
+              "covered": [
+                [
+                  7,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  7,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "歌以咏志"
               },
               "pinyinInfo": {
                 "show": false

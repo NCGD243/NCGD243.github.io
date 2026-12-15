@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "朗读感知",
+          "name": "感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -138,7 +138,7 @@
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "xiāo guān féng hòu qí"
+                "pinyin": "xiāo guān féng hòu jì"
               }
             },
             {
@@ -168,7 +168,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "选词义",
+          "name": "理解",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -188,8 +188,8 @@
                 "options": [
                   "慰问、探望",
                   "询问、打听",
-                  "追究、责问",
-                  "过问、干预"
+                  "过问、干预",
+                  "问罪、追究"
                 ]
               },
               "pinyinInfo": {
@@ -210,10 +210,10 @@
               "otherInfo": {
                 "content": "“属国过居延”中“属国”的意思是？",
                 "options": [
-                  "附属国，这里指吐蕃等少数民族政权",
-                  "附属的国家",
-                  "古代官名，指典属国",
-                  "归属中原王朝的边地"
+                  "附属国，此处指使臣身份",
+                  "归属的国家",
+                  "少数民族地区",
+                  "下属的官员"
                 ]
               },
               "pinyinInfo": {
@@ -234,10 +234,10 @@
               "otherInfo": {
                 "content": "“征蓬出汉塞”中“征蓬”的意思是？",
                 "options": [
-                  "随风飘飞的蓬草，比喻远行之人",
-                  "出征的蓬草",
-                  "征伐蓬草之地",
-                  "蓬草编成的战旗"
+                  "随风飘飞的蓬草，比喻漂泊的旅人",
+                  "出征的军队",
+                  "远行的车马",
+                  "征召的文书"
                 ]
               },
               "pinyinInfo": {
@@ -250,30 +250,6 @@
               "covered": [],
               "highlighted": [
                 [
-                  2,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“归雁入胡天”中“胡天”的意思是？",
-                "options": [
-                  "胡人地区的天空，泛指北方边塞",
-                  "胡人的天空",
-                  "胡地的天气",
-                  "胡人祭祀的天"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q5",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
                   3,
                   1
                 ]
@@ -282,10 +258,10 @@
               "otherInfo": {
                 "content": "“大漠孤烟直”中“孤烟”的意思是？",
                 "options": [
-                  "烽烟，古代边防报警的烟火",
+                  "烽火台燃起的浓烟",
                   "孤独的炊烟",
-                  "孤单的烟雾",
-                  "孤零零的烟囱"
+                  "沙漠中的旋风",
+                  "远处的云雾"
                 ]
               },
               "pinyinInfo": {
@@ -293,31 +269,7 @@
               }
             },
             {
-              "id": "s2l1q6",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“长河落日圆”中“长河”的意思是？",
-                "options": [
-                  "黄河",
-                  "长长的河流",
-                  "银河",
-                  "漫长的河道"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q7",
+              "id": "s2l1q5",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -331,9 +283,9 @@
                 "content": "“萧关逢候骑”中“候骑”的意思是？",
                 "options": [
                   "负责侦察、通讯的骑兵",
-                  "等候的骑兵",
+                  "等候的骑士",
                   "候补的骑兵",
-                  "诸侯的骑兵"
+                  "巡逻的卫兵"
                 ]
               },
               "pinyinInfo": {
@@ -341,7 +293,7 @@
               }
             },
             {
-              "id": "s2l1q8",
+              "id": "s2l1q6",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -354,10 +306,10 @@
               "otherInfo": {
                 "content": "“都护在燕然”中“燕然”的意思是？",
                 "options": [
-                  "燕然山，代指边塞前线",
-                  "燕然山，这里指燕然州",
+                  "燕然山，代指前线",
                   "燕子的样子",
-                  "燕然，人名"
+                  "宴饮安然",
+                  "燕国之地"
                 ]
               },
               "pinyinInfo": {
@@ -367,7 +319,7 @@
           ]
         },
         {
-          "name": "给意思选诗句",
+          "name": "理解",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -383,7 +335,7 @@
               ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“我轻车简从，将要去慰问边关”对应的诗句是？",
+                "content": "“慰问、探望边关”对应本诗哪一句？",
                 "options": [
                   "单车欲问边",
                   "属国过居延",
@@ -401,18 +353,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  1,
-                  2
+                  2,
+                  1
                 ]
               ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“途中经过属国居延”对应的诗句是？",
+                "content": "“像随风飘飞的蓬草出了汉家边塞”对应本诗哪一句？",
                 "options": [
-                  "属国过居延",
-                  "单车欲问边",
+                  "征蓬出汉塞",
                   "归雁入胡天",
-                  "都护在燕然"
+                  "单车欲问边",
+                  "大漠孤烟直"
                 ]
               },
               "pinyinInfo": {
@@ -425,18 +377,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  2,
+                  3,
                   1
                 ]
               ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“像随风飘飞的蓬草出了汉家边塞”对应的诗句是？",
+                "content": "“浩瀚沙漠中一缕烽烟笔直升起”对应本诗哪一句？",
                 "options": [
-                  "征蓬出汉塞",
-                  "归雁入胡天",
                   "大漠孤烟直",
-                  "长河落日圆"
+                  "长河落日圆",
+                  "征蓬出汉塞",
+                  "归雁入胡天"
                 ]
               },
               "pinyinInfo": {
@@ -449,16 +401,16 @@
               "covered": [],
               "highlighted": [
                 [
-                  2,
+                  3,
                   2
                 ]
               ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“像北归的大雁飞入胡人的天空”对应的诗句是？",
+                "content": "“黄河尽头一轮落日浑圆”对应本诗哪一句？",
                 "options": [
-                  "归雁入胡天",
-                  "征蓬出汉塞",
+                  "长河落日圆",
+                  "大漠孤烟直",
                   "萧关逢候骑",
                   "都护在燕然"
                 ]
@@ -473,18 +425,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  3,
+                  4,
                   1
                 ]
               ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“浩瀚沙漠中一缕烽烟笔直升起”对应的诗句是？",
+                "content": "“在萧关遇到侦察骑兵”对应本诗哪一句？",
                 "options": [
-                  "大漠孤烟直",
-                  "长河落日圆",
-                  "征蓬出汉塞",
-                  "归雁入胡天"
+                  "萧关逢候骑",
+                  "都护在燕然",
+                  "单车欲问边",
+                  "属国过居延"
                 ]
               },
               "pinyinInfo": {
@@ -497,66 +449,18 @@
               "covered": [],
               "highlighted": [
                 [
-                  3,
+                  4,
                   2
                 ]
               ],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“长长的黄河上落日正圆”对应的诗句是？",
+                "content": "“都护正在燕然前线”对应本诗哪一句？",
                 "options": [
+                  "都护在燕然",
+                  "萧关逢候骑",
                   "长河落日圆",
-                  "大漠孤烟直",
-                  "单车欲问边",
-                  "属国过居延"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q7",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“在萧关遇到侦察骑兵”对应的诗句是？",
-                "options": [
-                  "萧关逢候骑",
-                  "都护在燕然",
-                  "征蓬出汉塞",
-                  "归雁入胡天"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q8",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“得知都护正在燕然前线”对应的诗句是？",
-                "options": [
-                  "都护在燕然",
-                  "萧关逢候骑",
-                  "单车欲问边",
-                  "属国过居延"
+                  "大漠孤烟直"
                 ]
               },
               "pinyinInfo": {
@@ -566,7 +470,7 @@
           ]
         },
         {
-          "name": "给诗句选意思",
+          "name": "理解",
           "id": "s2l3",
           "shuffle": true,
           "questions": [
@@ -584,10 +488,10 @@
               "otherInfo": {
                 "content": "“单车欲问边”的意思是？",
                 "options": [
-                  "我轻车简从，将要去慰问边关",
-                  "我独自骑着单车，想要询问边关",
-                  "我乘坐一辆车，想要过问边关事务",
-                  "我驾着单车，想要探问边疆"
+                  "轻车简从要前往边关慰问",
+                  "独自一人骑马去边关询问",
+                  "一辆车想要问路边的情况",
+                  "单车出行想要探问边境消息"
                 ]
               },
               "pinyinInfo": {
@@ -608,10 +512,10 @@
               "otherInfo": {
                 "content": "“属国过居延”的意思是？",
                 "options": [
-                  "途中经过属国居延",
+                  "以属国身份经过居延",
                   "附属国越过了居延",
-                  "属国已经过了居延",
-                  "归属的边地过了居延"
+                  "下属的国度经过居延",
+                  "归属之地超过了居延"
                 ]
               },
               "pinyinInfo": {
@@ -632,10 +536,10 @@
               "otherInfo": {
                 "content": "“征蓬出汉塞”的意思是？",
                 "options": [
-                  "像随风飘飞的蓬草出了汉家边塞",
-                  "出征的蓬草出了汉家边塞",
-                  "征伐蓬草之地出了汉塞",
-                  "蓬草编成的战旗出了汉塞"
+                  "像飘飞的蓬草出了汉家边塞",
+                  "出征的蓬草长出了汉塞",
+                  "征召的军队开出了汉塞",
+                  "远行的车马走出了汉塞"
                 ]
               },
               "pinyinInfo": {
@@ -656,10 +560,10 @@
               "otherInfo": {
                 "content": "“归雁入胡天”的意思是？",
                 "options": [
-                  "像北归的大雁飞入胡人的天空",
-                  "归来的大雁进入胡人的天空",
-                  "归雁飞入了胡人的天气",
-                  "归雁进入了胡人祭祀的天"
+                  "北归的大雁飞入胡人的天空",
+                  "归来的大雁进入了胡人的天地",
+                  "回归的雁群飞入胡地",
+                  "归巢的大雁飞上胡天"
                 ]
               },
               "pinyinInfo": {
@@ -681,9 +585,9 @@
                 "content": "“大漠孤烟直”的意思是？",
                 "options": [
                   "浩瀚沙漠中一缕烽烟笔直升起",
-                  "大沙漠中孤独的炊烟直直上升",
-                  "大漠中孤单的烟雾直直飘散",
-                  "大漠里孤零零的烟囱笔直矗立"
+                  "大漠中孤独的烟囱直立着",
+                  "广阔的沙漠里只有一道烟",
+                  "沙漠中孤单的烟雾直直飘散"
                 ]
               },
               "pinyinInfo": {
@@ -704,58 +608,10 @@
               "otherInfo": {
                 "content": "“长河落日圆”的意思是？",
                 "options": [
-                  "长长的黄河上落日正圆",
-                  "长长的河流上落日正圆",
-                  "银河上落日正圆",
-                  "漫长的河道上落日正圆"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q7",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“萧关逢候骑”的意思是？",
-                "options": [
-                  "在萧关遇到负责侦察的骑兵",
-                  "在萧关遇到等候的骑兵",
-                  "在萧关遇到候补的骑兵",
-                  "在萧关遇到诸侯的骑兵"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l3q8",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“都护在燕然”的意思是？",
-                "options": [
-                  "得知都护正在燕然前线",
-                  "都护正在燕然山",
-                  "都护正在燕然州",
-                  "都护正在燕然这个人那里"
+                  "黄河尽头一轮落日浑圆",
+                  "长长的河上落日很圆",
+                  "长河边上太阳圆圆的",
+                  "黄河上空的落日又大又圆"
                 ]
               },
               "pinyinInfo": {
@@ -770,7 +626,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形填空",
+          "name": "字形",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -866,12 +722,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "归雁入__天",
-                "answer": "胡"
+                "content": "归__入胡天",
+                "answer": "雁"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "hú"
+                "pinyin": "yàn"
               }
             },
             {
@@ -891,12 +747,12 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "大漠__烟直",
-                "answer": "孤"
+                "content": "大漠孤__直",
+                "answer": "烟"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "gū"
+                "pinyin": "yān"
               }
             },
             {
@@ -982,7 +838,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "上下句填空",
+          "name": "默写",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -1213,7 +1069,7 @@
           ]
         },
         {
-          "name": "滑动窗口排序",
+          "name": "默写",
           "id": "s4l2",
           "shuffle": false,
           "questions": [
@@ -1395,7 +1251,7 @@
           ]
         },
         {
-          "name": "整联填空与查缺补漏",
+          "name": "默写",
           "id": "s4l3",
           "shuffle": true,
           "questions": [
@@ -1526,7 +1382,7 @@
           ]
         },
         {
-          "name": "综合排序与渐进挖空",
+          "name": "默写",
           "id": "s4l4",
           "shuffle": false,
           "questions": [
@@ -1764,6 +1620,126 @@
               "otherInfo": {
                 "content": "",
                 "answer": "归雁入胡天"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q6",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "大漠孤烟直"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q7",
+              "type": "spell",
+              "covered": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "长河落日圆"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q8",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "萧关逢候骑"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q9",
+              "type": "spell",
+              "covered": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  4,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "都护在燕然"
               },
               "pinyinInfo": {
                 "show": false

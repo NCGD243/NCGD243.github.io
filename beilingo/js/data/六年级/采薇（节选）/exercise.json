@@ -4,7 +4,7 @@
       "name": "感知",
       "lessons": [
         {
-          "name": "感知",
+          "name": "朗读感知",
           "id": "s1l1",
           "shuffle": false,
           "questions": [
@@ -83,82 +83,6 @@
                 "show": true,
                 "pinyin": "yù xuě fēi fēi"
               }
-            },
-            {
-              "id": "s1l1q5",
-              "type": "read",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ]
-              ],
-              "prompt": "朗读",
-              "otherInfo": {
-                "line": "行道迟迟"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "xíng dào chí chí"
-              }
-            },
-            {
-              "id": "s1l1q6",
-              "type": "read",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "朗读",
-              "otherInfo": {
-                "line": "载渴载饥"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "zài kě zài jī"
-              }
-            },
-            {
-              "id": "s1l1q7",
-              "type": "read",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "朗读",
-              "otherInfo": {
-                "line": "我心伤悲"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "wǒ xīn shāng bēi"
-              }
-            },
-            {
-              "id": "s1l1q8",
-              "type": "read",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "朗读",
-              "otherInfo": {
-                "line": "莫知我哀"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "mò zhī wǒ āi"
-              }
             }
           ]
         }
@@ -168,7 +92,7 @@
       "name": "理解",
       "lessons": [
         {
-          "name": "理解",
+          "name": "选词义",
           "id": "s2l1",
           "shuffle": true,
           "questions": [
@@ -184,12 +108,12 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“昔”的意思是？",
+                "content": "“昔我往矣”中“往”的意思是？",
                 "options": [
-                  "从前",
-                  "傍晚",
-                  "珍惜",
-                  "错误"
+                  "去，前往",
+                  "过去，从前",
+                  "交往，来往",
+                  "往常，习惯"
                 ]
               },
               "pinyinInfo": {
@@ -208,12 +132,12 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“依依”的意思是？",
+                "content": "“杨柳依依”中“依依”的意思是？",
                 "options": [
                   "柳枝柔弱随风摇曳的样子",
-                  "依依不舍的样子",
-                  "依靠别人的样子",
-                  "隐约不清的样子"
+                  "依依不舍，不忍分离",
+                  "隐约可见，模糊不清",
+                  "依傍依靠，相互依存"
                 ]
               },
               "pinyinInfo": {
@@ -232,12 +156,12 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“思”的意思是？",
+                "content": "“今我来思”中“思”的意思是？",
                 "options": [
-                  "语气助词，无实义",
-                  "思念",
-                  "思考",
-                  "思绪"
+                  "句末语气词，无实义",
+                  "思念，想念",
+                  "思考，思索",
+                  "思绪，心情"
                 ]
               },
               "pinyinInfo": {
@@ -256,108 +180,12 @@
               ],
               "prompt": "选词义",
               "otherInfo": {
-                "content": "“雨雪”的意思是？",
+                "content": "“雨雪霏霏”中“雨”的意思是？",
                 "options": [
-                  "下雪",
-                  "雨水和雪花",
-                  "雨夹雪",
-                  "雪水"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q5",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“迟迟”的意思是？",
-                "options": [
-                  "缓慢的样子",
-                  "迟到的样子",
-                  "犹豫的样子",
-                  "长久的样子"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q6",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“载”的意思是？",
-                "options": [
-                  "又……又……",
-                  "装载",
-                  "记载",
-                  "年"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q7",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“伤悲”的意思是？",
-                "options": [
-                  "悲伤",
-                  "受伤",
-                  "悲痛欲绝",
-                  "伤感"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l1q8",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "选词义",
-              "otherInfo": {
-                "content": "“莫”的意思是？",
-                "options": [
-                  "没有人",
-                  "不要",
-                  "莫非",
-                  "不要这样"
+                  "动词，下（雪）",
+                  "名词，雨水",
+                  "名词，雨和雪",
+                  "动词，降落（雨）"
                 ]
               },
               "pinyinInfo": {
@@ -367,7 +195,7 @@
           ]
         },
         {
-          "name": "理解",
+          "name": "给意思选诗句",
           "id": "s2l2",
           "shuffle": true,
           "questions": [
@@ -375,20 +203,15 @@
               "id": "s2l2q1",
               "type": "option",
               "covered": [],
-              "highlighted": [
-                [
-                  1,
-                  1
-                ]
-              ],
+              "highlighted": [],
               "prompt": "选诗句",
               "otherInfo": {
-                "content": "“从前我离开的时候”对应的诗句是？",
+                "content": "下列诗句中，表达“回想当初出征时，杨柳依依随风吹”之意的是？",
                 "options": [
-                  "昔我往矣",
-                  "今我来思",
-                  "杨柳依依",
-                  "行道迟迟"
+                  "昔我往矣，杨柳依依",
+                  "今我来思，雨雪霏霏",
+                  "昔我往矣，雨雪霏霏",
+                  "今我来思，杨柳依依"
                 ]
               },
               "pinyinInfo": {
@@ -399,20 +222,46 @@
               "id": "s2l2q2",
               "type": "option",
               "covered": [],
+              "highlighted": [],
+              "prompt": "选诗句",
+              "otherInfo": {
+                "content": "下列诗句中，表达“如今归来途中，大雪纷纷满天飞”之意的是？",
+                "options": [
+                  "今我来思，雨雪霏霏",
+                  "昔我往矣，杨柳依依",
+                  "今我来思，杨柳依依",
+                  "昔我往矣，雨雪霏霏"
+                ]
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "给诗句选意思",
+          "id": "s2l3",
+          "shuffle": true,
+          "questions": [
+            {
+              "id": "s2l3q1",
+              "type": "option",
+              "covered": [],
               "highlighted": [
                 [
                   1,
-                  2
+                  1
                 ]
               ],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“杨柳依依”的意思是？",
+                "content": "“昔我往矣，杨柳依依”的意思是？",
                 "options": [
-                  "柳枝柔弱随风摇曳的样子",
-                  "杨柳树排列整齐",
-                  "杨柳依依不舍",
-                  "杨柳已经枯萎"
+                  "回想当初出征时，杨柳依依随风吹",
+                  "回想当初出征时，大雪纷纷满天飞",
+                  "如今归来途中，杨柳依依随风吹",
+                  "如今归来途中，大雪纷纷满天飞"
                 ]
               },
               "pinyinInfo": {
@@ -420,7 +269,7 @@
               }
             },
             {
-              "id": "s2l2q3",
+              "id": "s2l3q2",
               "type": "option",
               "covered": [],
               "highlighted": [
@@ -429,134 +278,14 @@
                   1
                 ]
               ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“如今我回来的时候”对应的诗句是？",
-                "options": [
-                  "今我来思",
-                  "昔我往矣",
-                  "我心伤悲",
-                  "莫知我哀"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q4",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  2,
-                  2
-                ]
-              ],
               "prompt": "选意思",
               "otherInfo": {
-                "content": "“雨雪霏霏”的意思是？",
+                "content": "“今我来思，雨雪霏霏”的意思是？",
                 "options": [
-                  "雪花纷纷飘落",
-                  "雨雪交加",
-                  "雨雪停止",
-                  "大雪纷飞"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q5",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“行走缓慢”对应的诗句是？",
-                "options": [
-                  "行道迟迟",
-                  "载渴载饥",
-                  "杨柳依依",
-                  "雨雪霏霏"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q6",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“载渴载饥”的意思是？",
-                "options": [
-                  "又渴又饿",
-                  "载着渴和饥",
-                  "口渴饥饿",
-                  "忍受饥渴"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q7",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "选诗句",
-              "otherInfo": {
-                "content": "“我的心里很悲伤”对应的诗句是？",
-                "options": [
-                  "我心伤悲",
-                  "莫知我哀",
-                  "行道迟迟",
-                  "今我来思"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s2l2q8",
-              "type": "option",
-              "covered": [],
-              "highlighted": [
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "选意思",
-              "otherInfo": {
-                "content": "“莫知我哀”的意思是？",
-                "options": [
-                  "没有人知道我的哀伤",
-                  "不要知道我的哀伤",
-                  "不知道我的哀伤",
-                  "没有人知道我"
+                  "如今归来途中，大雪纷纷满天飞",
+                  "如今归来途中，杨柳依依随风吹",
+                  "回想当初出征时，大雪纷纷满天飞",
+                  "回想当初出征时，杨柳依依随风吹"
                 ]
               },
               "pinyinInfo": {
@@ -571,7 +300,7 @@
       "name": "字形",
       "lessons": [
         {
-          "name": "字形",
+          "name": "字形填空",
           "id": "s3l1",
           "shuffle": true,
           "questions": [
@@ -593,7 +322,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "__我往矣",
-                "answer": "昔我往矣"
+                "answer": "昔"
               },
               "pinyinInfo": {
                 "show": true,
@@ -618,11 +347,11 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "杨柳__ __",
-                "answer": "杨柳依依"
+                "answer": "依依"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "yī"
+                "pinyin": "yī yī"
               }
             },
             {
@@ -643,7 +372,7 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "今我来__",
-                "answer": "今我来思"
+                "answer": "思"
               },
               "pinyinInfo": {
                 "show": true,
@@ -668,111 +397,11 @@
               "prompt": "填写句子",
               "otherInfo": {
                 "content": "雨雪__ __",
-                "answer": "雨雪霏霏"
+                "answer": "霏霏"
               },
               "pinyinInfo": {
                 "show": true,
-                "pinyin": "fēi"
-              }
-            },
-            {
-              "id": "s3l1q5",
-              "type": "spell",
-              "covered": [
-                [
-                  3,
-                  1
-                ]
-              ],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "行道__ __",
-                "answer": "行道迟迟"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "chí"
-              }
-            },
-            {
-              "id": "s3l1q6",
-              "type": "spell",
-              "covered": [
-                [
-                  3,
-                  2
-                ]
-              ],
-              "highlighted": [
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "载__载饥",
-                "answer": "载渴载饥"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "kě"
-              }
-            },
-            {
-              "id": "s3l1q7",
-              "type": "spell",
-              "covered": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "我心__ __",
-                "answer": "我心伤悲"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "shāng"
-              }
-            },
-            {
-              "id": "s3l1q8",
-              "type": "spell",
-              "covered": [
-                [
-                  4,
-                  2
-                ]
-              ],
-              "highlighted": [
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "莫__我哀",
-                "answer": "莫知我哀"
-              },
-              "pinyinInfo": {
-                "show": true,
-                "pinyin": "zhī"
+                "pinyin": "fēi fēi"
               }
             }
           ]
@@ -783,7 +412,7 @@
       "name": "默写",
       "lessons": [
         {
-          "name": "默写",
+          "name": "上下句填空",
           "id": "s4l1",
           "shuffle": true,
           "questions": [
@@ -898,123 +527,11 @@
               "pinyinInfo": {
                 "show": false
               }
-            },
-            {
-              "id": "s4l1q5",
-              "type": "spell",
-              "covered": [
-                [
-                  3,
-                  1
-                ]
-              ],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "______，载渴载饥",
-                "answer": "行道迟迟"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l1q6",
-              "type": "spell",
-              "covered": [
-                [
-                  3,
-                  2
-                ]
-              ],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "行道迟迟，______",
-                "answer": "载渴载饥"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l1q7",
-              "type": "spell",
-              "covered": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "______，莫知我哀",
-                "answer": "我心伤悲"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l1q8",
-              "type": "spell",
-              "covered": [
-                [
-                  4,
-                  2
-                ]
-              ],
-              "highlighted": [
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "我心伤悲，______",
-                "answer": "莫知我哀"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
             }
           ]
         },
         {
-          "name": "默写",
+          "name": "滑动窗口排序",
           "id": "s4l2",
           "shuffle": false,
           "questions": [
@@ -1092,111 +609,11 @@
               "pinyinInfo": {
                 "show": false
               }
-            },
-            {
-              "id": "s4l2q4",
-              "type": "order",
-              "covered": [
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ]
-              ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "雨雪霏霏",
-                  "行道迟迟"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l2q5",
-              "type": "order",
-              "covered": [
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ]
-              ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "行道迟迟",
-                  "载渴载饥"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l2q6",
-              "type": "order",
-              "covered": [
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ]
-              ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "载渴载饥",
-                  "我心伤悲"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l2q7",
-              "type": "order",
-              "covered": [
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "我心伤悲",
-                  "莫知我哀"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
             }
           ]
         },
         {
-          "name": "默写",
+          "name": "整联填空与查缺补漏",
           "id": "s4l3",
           "shuffle": true,
           "questions": [
@@ -1237,11 +654,11 @@
               "type": "spell",
               "covered": [
                 [
-                  3,
+                  1,
                   1
                 ],
                 [
-                  3,
+                  1,
                   2
                 ]
               ],
@@ -1257,72 +674,8 @@
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "今我来思，雨雪霏霏。______，______",
-                "answer": "行道迟迟，载渴载饥"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l3q3",
-              "type": "spell",
-              "covered": [
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "行道迟迟，载渴载饥。______，______",
-                "answer": "我心伤悲，莫知我哀"
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l3q4",
-              "type": "spell",
-              "covered": [
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "highlighted": [
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ]
-              ],
-              "prompt": "填写句子",
-              "otherInfo": {
-                "content": "行道迟迟，载渴载饥。______，______",
-                "answer": "我心伤悲，莫知我哀"
+                "content": "______，______。今我来思，雨雪霏霏",
+                "answer": "昔我往矣，杨柳依依"
               },
               "pinyinInfo": {
                 "show": false
@@ -1331,157 +684,12 @@
           ]
         },
         {
-          "name": "默写",
+          "name": "综合排序与渐进挖空",
           "id": "s4l4",
           "shuffle": false,
           "questions": [
             {
               "id": "s4l4q1",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  4,
-                  2
-                ]
-              ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "昔我往矣",
-                  "杨柳依依",
-                  "今我来思",
-                  "雨雪霏霏",
-                  "行道迟迟",
-                  "载渴载饥",
-                  "我心伤悲",
-                  "莫知我哀"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l4q2",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  3,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ]
-              ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "昔我往矣",
-                  "杨柳依依",
-                  "今我来思",
-                  "雨雪霏霏",
-                  "行道迟迟",
-                  "载渴载饥",
-                  "我心伤悲"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l4q3",
-              "type": "order",
-              "covered": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  2,
-                  2
-                ],
-                [
-                  3,
-                  1
-                ]
-              ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "昔我往矣",
-                  "杨柳依依",
-                  "今我来思",
-                  "雨雪霏霏",
-                  "行道迟迟"
-                ]
-              },
-              "pinyinInfo": {
-                "show": false
-              }
-            },
-            {
-              "id": "s4l4q4",
               "type": "order",
               "covered": [
                 [
@@ -1516,8 +724,8 @@
               }
             },
             {
-              "id": "s4l4q5",
-              "type": "order",
+              "id": "s4l4q2",
+              "type": "spell",
               "covered": [
                 [
                   1,
@@ -1526,15 +734,110 @@
                 [
                   1,
                   2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
                 ]
               ],
-              "highlighted": [],
-              "prompt": "排序",
-              "otherInfo": {
-                "lines": [
-                  "昔我往矣",
-                  "杨柳依依"
+              "highlighted": [
+                [
+                  1,
+                  1
                 ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "昔我往矣"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q3",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "杨柳依依"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q4",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "今我来思"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l4q5",
+              "type": "spell",
+              "covered": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "",
+                "answer": "雨雪霏霏"
               },
               "pinyinInfo": {
                 "show": false

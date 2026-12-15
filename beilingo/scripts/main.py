@@ -8,7 +8,13 @@ import time
 import unicodedata
 from datetime import datetime
 from pathlib import Path
-import requests
+
+# requests 只在调用 AI 接口时才需要；延迟导入，这样离线跑
+# 阶段三（索引）/ 阶段四（音频）时不必装它，也不会因为缺依赖直接崩在 import。
+try:
+    import requests
+except ImportError:  # noqa: N816 缺依赖时留空，用到再报错
+    requests = None
 
 # ============ 全局配置 ============
 API_KEY = os.environ.get("DEEPSEEK_API_KEY")
@@ -40,6 +46,9 @@ GRADE_ORDER = {
     "六年级": 6, "七年级": 7, "八年级": 8, "九年级": 9,
     "未分类": 99,
 }
+
+# 诗长限制：句数超过这个值的诗不自动生成，要人工介入（见 _prompt_manual_long_poem）
+LONG_POEM_LINE_LIMIT = 20
 
 if not API_KEY:
     # 只有 AI 阶段（poem / exercise）需要 Key；--audio-only 不调用接口，允许没有 Key
@@ -192,6 +201,8 @@ def strip_all_punct(line: str) -> str:
 
 
 def call_deepseek(prompt: str, max_retries: int = 5) -> str:
+    if requests is None:
+        raise RuntimeError("缺少 requests 依赖，无法调用 AI 接口。请先 pip install -r scripts/requirements.txt")
     headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
     accumulated = ""
     messages = [{"role": "user", "content": prompt}]
@@ -239,6 +250,7 @@ def extract_text(raw: str) -> str:
     raw = raw.strip()
     text = re.sub(r"^```[a-zA-Z]*\s*", "", raw)
     text = re.sub(r"\s*```$", "", text)
+    print(text)
 
     try:
         data = json.loads(text)
@@ -279,11 +291,91 @@ def load_poems_txt(path: Path) -> list[tuple[str, str, str, str, str]]:
     return items
 
 
+# ============ 诗长限制：超过 20 句要人工处理 ============
+def _count_poem_lines(poem_data: dict) -> int:
+    """一首诗共有多少句（couplets 里每联的句数之和）。"""
+    couplets = poem_data.get("couplets") or []
+    return sum(len(pair) for pair in couplets if isinstance(pair, list))
+
+
+def _ask_manual_long_poem(poem: str, grade: str, line_count: int,
+                          stage: str, limit: int = LONG_POEM_LINE_LIMIT) -> bool:
+    """
+    遇到超长诗时问一句：要不要继续自动生成？
+
+    返回 True 表示「继续」，False 表示「跳过、留给你手动处理」。
+    stage 用来说明卡在哪一步（诗句 / 题库），日志和提示里能看出是哪个阶段在问。
+
+    直接回车 = 跳过（保守默认，避免手滑把长诗交给 AI 写坏）；
+    终端不是交互环境（重定向、CI）时不能等输入，也当作跳过。
+    """
+    if not sys.stdin.isatty():
+        log("警告", f"《{poem}》共 {line_count} 句，超过 {limit} 句上限（{stage}）；"
+                   f"非交互环境，已跳过，请手动处理。")
+        return False
+
+    log("警告", f"《{poem}》共 {line_count} 句，超过 {limit} 句上限（{stage}）——自动生成容易出错，建议手动编辑。")
+    log("提示", f"  先去手动改 {DATA_DIR / grade / poem / 'poem.json'}（或 exercise.json），改完再跑一次即可。")
+    try:
+        answer = input(f"  要继续自动生成《{poem}》的{stage}吗？[Y/n] ").strip().lower()
+    except EOFError:
+        answer = ""
+    return answer in ("y", "yes")
+
+
+def _prompt_manual_long_poem(poem: str, grade: str, stage: str,
+                             poem_path: Path | None = None,
+                             limit: int = LONG_POEM_LINE_LIMIT) -> bool:
+    """
+    阶段一的预检：还没调 AI，先看磁盘上有没有现成的 poem.json。
+    已有 poem.json —— 说明诗句已经就绪（常见于人工写好的长诗），直接放行；
+        句数超限只打一条提示，不拦，也不重新调 AI 去覆盖它。
+    没有 poem.json：只有 poems.txt 里登记成「古文/文言」的类型能被提前识别，
+        这种句子按逗号算必然远超 20 句，直接让用户手动准备，不调 AI。
+    诗词类没有 poem.json 时只能等 AI 写完再按真实句数判断（见 generate_poems 里的 _ask_manual_long_poem）。
+    """
+    poem_data = None
+    if poem_path is not None and poem_path.is_file():
+        try:
+            poem_data = json.loads(poem_path.read_text(encoding="utf-8"))
+        except Exception:
+            poem_data = None
+
+    if isinstance(poem_data, dict) and poem_data.get("couplets"):
+        line_count = _count_poem_lines(poem_data)
+        if line_count > limit:
+            log("信息", f"《{poem}》已有人工准备的 poem.json（{line_count} 句），句数超限但由你手动维护，继续处理。")
+        return True
+
+    # 没有现成 poem.json：只能凭 poems.txt 里登记的「古文/文言」类型先拦一道，
+    # 古文的句子按逗号算会远多于 20，本就不该走自动分联。
+    for name, _, typ, _, _ in load_poems_txt(POEMS_TXT):
+        if name == poem and any(k in typ for k in ("古文", "文言")):
+            log("警告", f"《{poem}》是古文/文言长诗，句子普遍超过 {limit} 句，"
+                       f"未自动生成诗句——请手动编写 {DATA_DIR / grade / poem / 'poem.json'}，再运行本脚本继续。")
+            return False
+    return True
+
+
 # ============ 阶段一：生成 poem.json ============
-def generate_poems():
+def generate_poems(only: str | None = None):
     log("信息", "=" * 30 + " 阶段一：生成 poem.json " + "=" * 30)
     template = PROMPT_POEM_PATH.read_text(encoding="utf-8")
     poems = load_poems_txt(POEMS_TXT)
+
+    if only:
+        # 单诗模式：poems.txt 里有就用它的元信息，没有就让 AI 自己写、年级从磁盘推断
+        picked = [p for p in poems if p[0] == only]
+        if picked:
+            poems = picked
+        else:
+            level = _level_of_poem(only)
+            if level is None:
+                log("信息", f"《{only}》不在 poems.txt 里，也用不着生成 poem.json —— "
+                            f"按「只处理这一首」继续，若磁盘上已有 poem.json 会直接用于题库生成。")
+                return 0, []
+            poems = [(only, level, "诗词", "", "")]
+        log("信息", f"单诗模式：只处理《{only}》")
 
     ok, failed = 0, []
 
@@ -292,6 +384,11 @@ def generate_poems():
         out_path = out_dir / "poem.json"
 
         log("信息", f"[{idx}/{len(poems)}] 正在生成《{poem}》的诗句...")
+
+        if not _prompt_manual_long_poem(poem, grade, "诗句", out_path):
+            failed.append(poem)
+            continue
+
         prompt = template.replace("{{诗名}}", poem)
 
         try:
@@ -325,10 +422,19 @@ def generate_poems():
                 poem_data["author"] = [dynasty, author]
                 poem_data["couplets"] = couplets
 
+                total_lines = sum(len(c) for c in couplets)
+                # 写完 poem.json 之后才发现太长：不替用户保存，问一句；
+                # 默认跳过——磁盘上的旧 poem.json 保持不动。
+                if total_lines > LONG_POEM_LINE_LIMIT and not _ask_manual_long_poem(
+                        poem, grade, total_lines, "诗句", LONG_POEM_LINE_LIMIT):
+                    log("警告", f"《{poem}》AI 写出的诗句有 {total_lines} 句（超过 {LONG_POEM_LINE_LIMIT} 句），"
+                               f"已跳过保存——请手动编写 {out_path}，写完再跑一次。")
+                    failed.append(poem)
+                    continue
+
                 out_dir.mkdir(parents=True, exist_ok=True)
                 out_path.write_text(json.dumps(poem_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-                total_lines = sum(len(c) for c in couplets)
                 log("成功", f"已更新 {out_path}（{len(couplets)} 联，{total_lines} 句）")
                 ok += 1
             else:
@@ -344,10 +450,20 @@ def generate_poems():
 
 
 # ============ 阶段二：基于 poem.json 生成 exercise.json ============
-def generate_exercises():
+def generate_exercises(only: str | None = None):
     log("信息", "=" * 30 + " 阶段二：生成 exercise.json " + "=" * 30)
     template = PROMPT_EXERCISE_PATH.read_text(encoding="utf-8")
     poems = load_poems_txt(POEMS_TXT)
+
+    if only:
+        picked = [p for p in poems if p[0] == only]
+        if picked:
+            poems = picked
+        else:
+            level = _level_of_poem(only)
+            if level is not None:
+                poems = [(only, level, "诗词", "", "")]
+        log("信息", f"单诗模式：只处理《{only}》")
 
     ok, failed = 0, []
 
@@ -364,6 +480,13 @@ def generate_exercises():
         try:
             poem_data = json.loads(poem_path.read_text(encoding="utf-8"))
             couplets = poem_data.get("couplets", [])
+            line_count = sum(len(c) for c in couplets)
+            if line_count > LONG_POEM_LINE_LIMIT and not _ask_manual_long_poem(
+                    poem, grade, line_count, "题库", LONG_POEM_LINE_LIMIT):
+                log("警告", f"《{poem}》共 {line_count} 句（超过 {LONG_POEM_LINE_LIMIT} 句），"
+                           f"已跳过自动生成题库——请手动编写 {exercise_path}，写完再跑一次。")
+                failed.append(poem)
+                continue
             # poem.json 里的诗句带标点（"床前明月光，"），题库与朗读只认纯汉字，
             # 所以送去生成题库的诗句先去掉末尾标点。
             # 题库只认纯汉字：句内逗号（"鹅，鹅，鹅，曲项向天歌。"）也要去掉
@@ -381,6 +504,7 @@ def generate_exercises():
 
             cleaned = re.sub(r"^```(?:json)?\s*", "", raw.strip())
             cleaned = re.sub(r"\s*```$", "", cleaned).strip()
+            print(f"[DEBUG] 清理后的 JSON 文本：\n{cleaned[:100]}\n")
 
             data = None
             try:
@@ -424,59 +548,109 @@ def generate_exercises():
 
 
 # ============ 阶段三：生成索引 poems.json ============
-def generate_index():
+def _guess_poem_type(poem_dir: Path) -> str:
+    """判断是「诗词」还是「古文」：先看 poems.txt 里的登记，再看诗句长度。"""
+    for name, _, typ, _, _ in load_poems_txt(POEMS_TXT):
+        if name == poem_dir.name:
+            return "古文" if any(k in typ for k in ("古文", "文言")) else "诗词"
+    # 没登记过：古文句子普遍偏长，诗词一般 ≤ 9 字
+    try:
+        data = json.loads((poem_dir / "poem.json").read_text(encoding="utf-8"))
+        lengths = [len(strip_all_punct(line))
+                   for couplet in data.get("couplets") or [] for line in couplet]
+        if lengths and sum(lengths) / len(lengths) > 10:
+            return "古文"
+    except Exception:
+        pass
+    return "诗词"
+
+
+def generate_index(only: str | None = None) -> None:
+    """
+    重建索引 poems.json。
+
+    only=None：按 poems.txt 全量重建（原有的全量行为，适合批量新增诗篇后一次性刷新）。
+    only="诗名"：**只把这一首加进去/更新它**，其余条目一律原样保留 —— 单项调试用。
+                 不会因为 poems.txt 只登记了部分诗而把其它诗刷掉。
+
+    为什么不按磁盘全量重建：js/data 下有不少诗是手工补的、从未登记进 poems.txt
+    （一次扫描就会多出 45 首）。索引代表「对外发布的诗单」，不该被调试动作改变规模。
+    """
     log("信息", "=" * 30 + " 阶段三：生成索引 poems.json " + "=" * 30)
-    groups = {}
-    poems = load_poems_txt(POEMS_TXT)
 
-    for name, grade, typ, _, _ in poems:
-        norm_type = "古文" if any(k in typ for k in ("古文", "文言")) else "诗词"
-        groups.setdefault(grade, []).append({"name": name, "type": norm_type})
+    # 1) 读旧索引 —— 它是「其他诗的索引」的唯一来源，单项模式下原样保留
+    existing: dict[str, dict[str, dict]] = {}
+    if INDEX_FILE.is_file():
+        try:
+            for group in json.loads(INDEX_FILE.read_text(encoding="utf-8")):
+                for entry in group.get("poem") or []:
+                    existing.setdefault(group["level"], {})[entry["name"]] = entry
+        except Exception as e:  # noqa: BLE001 索引坏了不该阻断生成
+            log("警告", f"旧索引读取失败，将按 poems.txt 重建：{e}")
 
+    if only is None:
+        # 全量模式：以 poems.txt 为准（和改动前行为一致）
+        merged: dict[str, dict[str, dict]] = {}
+        for name, grade, typ, _, _ in load_poems_txt(POEMS_TXT):
+            norm = "古文" if any(k in typ for k in ("古文", "文言")) else "诗词"
+            merged.setdefault(grade, {})[name] = {"name": name, "type": norm}
+        if existing:
+            log("信息", f"全量模式：按 poems.txt 重建（旧索引 {sum(len(v) for v in existing.values())} 篇）")
+    else:
+        # 单项模式：只碰这一首
+        merged = {level: dict(names) for level, names in existing.items()}
+        level = _level_of_poem(only)
+        if level is None:
+            log("错误", f"找不到《{only}》：js/data/<年级>/{only}/ 下需要 poem.json 与 exercise.json，索引未改动。")
+            return
+        poem_type = _guess_poem_type(DATA_DIR / level / only)
+
+        # 如果它已经在别的年级下登记过，先摘掉（防止换年级后出现两份）
+        moved = [lv for lv, names in merged.items() if only in names and lv != level]
+        for lv in moved:
+            del merged[lv][only]
+            if not merged[lv]:
+                del merged[lv]
+        if moved:
+            log("信息", f"《{only}》从「{'、'.join(moved)}」移到「{level}」")
+
+        is_new = only not in merged.get(level, {})
+        merged.setdefault(level, {})[only] = {"name": only, "type": poem_type}
+        others = sum(len(v) for v in existing.values())
+        log("信息", f"单项模式：{'新增' if is_new else '更新'}《{only}》（{level}，{poem_type}），"
+                   f"其余 {others} 篇原样保留")
+
+    # 2) 排序输出
     result = {}
-    for grade in sorted(groups, key=lambda g: (GRADE_ORDER.get(g, 50), g)):
-        seen = set()
-        uniq = []
-        for p in sorted(groups[grade], key=lambda x: x["name"]):
-            if p["name"] not in seen:
-                seen.add(p["name"])
-                uniq.append(p)
-        result[grade] = uniq
+    for level in sorted(merged, key=lambda g: (GRADE_ORDER.get(g, 50), g)):
+        uniq = [{"name": name, "type": merged[level][name].get("type", "诗词")}
+                for name in sorted(merged[level])]
+        if uniq:
+            result[level] = uniq
 
     payload = [{"level": g, "poem": p} for g, p in result.items()]
+    before = sum(len(v) for v in existing.values())
     INDEX_FILE.parent.mkdir(parents=True, exist_ok=True)
     INDEX_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     total = sum(len(v) for v in result.values())
     log("成功", f"已写入索引文件 {INDEX_FILE}")
-    log("完成", f"共收录 {len(payload)} 个年级、{total} 篇。")
+    if only:
+        log("完成", f"本次只更新《{only}》；索引共 {len(payload)} 个年级、{total} 篇（改动前 {before} 篇）。")
+    else:
+        log("完成", f"共收录 {len(payload)} 个年级、{total} 篇（改动前 {before} 篇）。")
 
 
-# ============ 阶段四：生成单字音频 ============
-# 最小单位是「一个字」，不是「一个音节」：每个汉字读一次，前端按字序缝合成整句。
-#   例：「鹅鹅鹅」= e2.mp3 × 3；「床前明月光」= 5 个字的音频依次播放。
-# 每个汉字可能有多音（重 chóng / zhòng，燕 yān / yàn），一个读音一个文件，
-# 由拼音（含声调）决定用哪个，所以多音字不会读错。
-#
-# 输出：src/audio/chars/{声调 1-5}/{无声调拼音}.mp3
-#   声调用拼音里的声调符号判断，5 为轻声。
-#   文件名去掉声调符号并把 ü 写成 v（lǜ → 4/lv.mp3），全 ASCII，避免路径问题。
-#   不含汉字本身：同一个读音的字（「时」「实」都是 shí）共用一个文件，省空间。
-# 另外写一份索引：src/audio/chars/index.json
-#   { "汉字": { "拼音": "4/zhong.mp3" } }，供前端按字查表。
-
-CHAR_DIR = AUDIO_DIR / "chars"
-CHAR_INDEX = CHAR_DIR / "index.json"
-
-# 带声调元音 → (无声调字母, 声调)
-_TONE_MAP = {
-    "ā": ("a", 1), "á": ("a", 2), "ǎ": ("a", 3), "à": ("a", 4),
-    "ē": ("e", 1), "é": ("e", 2), "ě": ("e", 3), "è": ("e", 4),
-    "ī": ("i", 1), "í": ("i", 2), "ǐ": ("i", 3), "ì": ("i", 4),
-    "ō": ("o", 1), "ó": ("o", 2), "ǒ": ("o", 3), "ò": ("o", 4),
-    "ū": ("u", 1), "ú": ("u", 2), "ǔ": ("u", 3), "ù": ("u", 4),
-    "ǖ": ("v", 1), "ǘ": ("v", 2), "ǚ": ("v", 3), "ǜ": ("v", 4), "ü": ("v", 0),
-}
+def _level_of_poem(name: str) -> str | None:
+    """在磁盘上找这首诗属于哪个年级目录。"""
+    if not DATA_DIR.is_dir():
+        return None
+    for level_dir in sorted(DATA_DIR.iterdir()):
+        if not level_dir.is_dir() or level_dir.name == "src":
+            continue
+        if (level_dir / name / "poem.json").is_file():
+            return level_dir.name
+    return None
 
 
 def _clean_pinyin(pinyin: str) -> str:
@@ -484,29 +658,6 @@ def _clean_pinyin(pinyin: str) -> str:
     text = unicodedata.normalize("NFC", pinyin)
     text = re.sub(r"\s+", " ", text).strip()
     return text
-
-
-def split_syllable(pinyin: str) -> tuple[int, str]:
-    """
-    带声调拼音 → (声调 1-5, 无声调文件名)。这是「一个字」的发音标识。
-    é → (2, "e")；zhòng → (4, "zhong")；lǜ → (4, "lv")；轻声 → 5。
-    """
-    text = unicodedata.normalize("NFD", pinyin.strip())
-    tone = 5
-    base: list[str] = []
-    for ch in text:
-        if ch == "\u0304":   # ˉ 第一声
-            tone = 1
-        elif ch == "\u0301":  # ´ 第二声
-            tone = 2
-        elif ch == "\u030c":  # ˇ 第三声
-            tone = 3
-        elif ch == "\u0300":  # ` 第四声
-            tone = 4
-        else:
-            base.append(ch)
-    plain = unicodedata.normalize("NFC", "".join(base)).replace("ü", "v")
-    return tone, plain
 
 
 def _poem_lines(poem_path: Path) -> list[str]:
@@ -575,58 +726,6 @@ def collect_audio_lines(exercise_path: Path, poem_path: Path | None = None) -> l
     return items
 
 
-def collect_char_audio() -> tuple[dict[str, dict[str, str]], list[str]]:
-    """
-    扫描所有诗的 s1 read 题，把每个汉字对齐到它的拼音（一个字一个读音），
-    汇总成 {汉字: {带声调拼音: "声调/文件名.mp3"}}。
-    返回 (索引, 对齐失败的报告)。
-
-    遍历的是磁盘上所有齐备的诗（poem.json + exercise.json），
-    而不是 poems.txt —— poems.txt 只是生成源，手工补进目录的诗不会出现在里面。
-    """
-    poems = list_poem_directories()
-    index: dict[str, dict[str, str]] = {}
-    reports: list[str] = []
-
-    for level, poem in poems:
-        exercise_path = DATA_DIR / level / poem / "exercise.json"
-        poem_path = DATA_DIR / level / poem / "poem.json"
-        if not exercise_path.exists():
-            reports.append(f"《{poem}》：exercise.json 不存在，跳过")
-            continue
-        try:
-            lines = collect_audio_lines(exercise_path, poem_path)
-        except Exception as e:  # noqa: BLE001
-            reports.append(f"《{poem}》：读取 exercise.json 失败：{e}")
-            continue
-        if not lines:
-            reports.append(f"《{poem}》：{AUDIO_SECTION_ID} 中没有 read 题，没有可生成的字")
-            continue
-
-        for item in lines:
-            pinyin = item["text"]
-            line = strip_all_punct(item["line"])
-            if not line or not pinyin:
-                reports.append(f"《{poem}》{item['id']}：缺少汉字或拼音，跳过")
-                continue
-            syllables = pinyin.split()
-            if len(syllables) != len(line):
-                # 字数与音节数对不上，宁可跳过也不生成错音
-                reports.append(
-                    f"《{poem}》{item['id']}：{len(line)} 字 vs {len(syllables)} 音节，跳过对齐"
-                )
-                continue
-            # 一字一个音频：第 i 个字用第 i 个拼音音节
-            for char, syllable in zip(line, syllables):
-                tone, plain = split_syllable(syllable)
-                if not plain:
-                    reports.append(f"《{poem}》{item['id']}：「{char}」拼音无法解析：{syllable}")
-                    continue
-                index.setdefault(char, {})[syllable] = f"{tone}/{plain}.mp3"
-
-    return index, reports
-
-
 def list_poem_directories() -> list[tuple[str, str]]:
     """
     返回 [(年级, 诗名)]：磁盘上所有「同时具备 poem.json 和 exercise.json」的诗。
@@ -677,13 +776,19 @@ async def _synthesize_with_retry(text: str, path: Path, label: str) -> bool:
     return False
 
 
-def generate_audio(force: bool = False) -> tuple[int, list[str]]:
+def generate_audio(force: bool = False,
+                   only: list[tuple[str, str]] | None = None) -> tuple[int, list[str]]:
     """
-    阶段四：为所有诗里出现的字生成单字 mp3（一字一个音频）。
-    返回 (成功字数, 失败报告列表)。
-    force=False 时跳过已存在且非空的 mp3，只补新增的字/读音。
+    阶段四：逐句生成朗读音频，一个诗句一个文件。
+        输出 src/audio/{诗名}/{序号}.mp3
+        序号 = 该句在 s1 中是第几个 read 题，从 0 开始（与前端 audioIndex 对齐）
+    整句合成比逐字拼接自然得多：有语调、不顿挫，多音字由该句拼音决定。
+
+    返回 (成功句数, 失败报告列表)。
+    force=False 时跳过已存在且非空的 mp3，只补新增的句子；
+    only 给定时只处理这些 (年级, 诗名)，不扫描全站。
     """
-    log("信息", "=" * 30 + " 阶段四：生成单字音频 " + "=" * 30)
+    log("信息", "=" * 30 + " 阶段四：生成朗读音频 " + "=" * 30)
 
     try:
         import edge_tts  # noqa: F401
@@ -691,67 +796,73 @@ def generate_audio(force: bool = False) -> tuple[int, list[str]]:
         log("警告", "未安装 edge-tts，已跳过音频生成。安装后重跑：pip install -r scripts/requirements.txt")
         return 0, []
 
-    index, reports = collect_char_audio()
-    for report in reports:
-        log("警告", report)
+    targets = only if only is not None else list_poem_directories()
+    jobs: list[tuple[str, dict, Path]] = []
+    failed_poems: list[str] = []
 
-    if not index:
-        log("警告", "没有可生成的字。")
-        return 0, reports
+    for idx, (level, poem) in enumerate(targets, start=1):
+        exercise_path = DATA_DIR / level / poem / "exercise.json"
+        poem_path = DATA_DIR / level / poem / "poem.json"
+        if not exercise_path.exists():
+            log("警告", f"[{idx}/{len(targets)}] 《{poem}》的 exercise.json 不存在，跳过音频")
+            if poem not in failed_poems:
+                failed_poems.append(poem)
+            continue
+        try:
+            lines = collect_audio_lines(exercise_path, poem_path)
+        except Exception as e:  # noqa: BLE001 坏文件不该中断整批
+            log("错误", f"《{poem}》读取 exercise.json 失败，跳过音频：{e}")
+            if poem not in failed_poems:
+                failed_poems.append(poem)
+            continue
+        if not lines:
+            log("警告", f"《{poem}》的 {AUDIO_SECTION_ID} 中没有 read 题，跳过音频")
+            continue
+        log("信息", f"[{idx}/{len(targets)}] 《{poem}》共 {len(lines)} 句待检查")
+        for item in lines:
+            jobs.append((poem, item, AUDIO_DIR / poem / f"{item['index']}.mp3"))
 
-    # 读音相同的字（「时」「实」都是 shí）共用一个文件，只合成一次
-    jobs: dict[Path, str] = {}
-    for char, readings in index.items():
-        for pinyin, relative in readings.items():
-            jobs.setdefault(CHAR_DIR / relative, pinyin)
+    if not jobs:
+        log("警告", "没有可生成的朗读句子。")
+        return 0, failed_poems
 
-    todo = [(path, text) for path, text in sorted(jobs.items())
-            if force or not path.is_file() or path.stat().st_size == 0]
-    skipped = len(jobs) - len(todo)
-    log("信息", f"共 {len(index)} 个汉字、{len(jobs)} 个独立读音（一字一音频）；"
-               f"本次需生成 {len(todo)} 个，跳过已存在 {skipped} 个。"
-               f"音色 {VOICE}，语速 {AUDIO_RATE}")
     if force:
-        log("信息", "已指定 --audio-force：全部重新生成并覆盖。")
+        todo = jobs
+        log("信息", f"共 {len(jobs)} 句，已指定 --audio-force：全部重新生成并覆盖。"
+                   f"音色 {VOICE}，语速 {AUDIO_RATE}")
+    else:
+        todo = [(poem, item, path) for poem, item, path in jobs
+                if not path.is_file() or path.stat().st_size == 0]
+        log("信息", f"共 {len(jobs)} 句，本次需生成 {len(todo)} 句，"
+                   f"跳过已存在 {len(jobs) - len(todo)} 句。音色 {VOICE}，语速 {AUDIO_RATE}")
 
     async def run() -> tuple[int, list[str]]:
         ok = 0
         failed: list[str] = []
-        for position, (path, text) in enumerate(todo, start=1):
-            label = f"[{position}/{len(todo)}] {path.parent.name}/{path.name}"
-            if await _synthesize_with_retry(text, path, label):
+        for position, (poem, item, path) in enumerate(todo, start=1):
+            label = f"[{position}/{len(todo)}] {poem}/{item['index']}.mp3"
+            if not item["text"]:
+                log("警告", f"{label} 没有可朗读文本，跳过")
+                if poem not in failed:
+                    failed.append(poem)
+                continue
+            if item["source"] == "汉字原文（缺拼音）":
+                log("警告", f"{label} 缺少拼音，退回汉字原文：{item['text']}")
+            elif item["source"] == "pypinyin 补注音":
+                log("警告", f"{label} 题库缺少拼音，已用 pypinyin 补注音：{item['text']}")
+            if await _synthesize_with_retry(item["text"], path, label):
+                log("信息", f"{label}  {item['text']}")
                 ok += 1
-            else:
-                failed.append(f"{path.parent.name}/{path.name}（{text}）")
-            if position % 25 == 0 or position == len(todo):
-                log("信息", f"进度 {position}/{len(todo)}")
+            elif poem not in failed:
+                failed.append(poem)
         return ok, failed
 
-    ok, failed = asyncio.run(run())
-
-    # 重建索引前确认每个读音的文件都真实存在，避免前端拿到 404
-    valid_index: dict[str, dict[str, str]] = {}
-    missing = 0
-    for char, readings in sorted(index.items()):
-        kept = {}
-        for pinyin, relative in sorted(readings.items()):
-            if (CHAR_DIR / relative).is_file():
-                kept[pinyin] = relative
-            else:
-                missing += 1
-        if kept:
-            valid_index[char] = kept
-    if missing:
-        log("警告", f"有 {missing} 个读音的音频缺失，已从索引中剔除（对应字朗读时会降级）。")
-
-    CHAR_DIR.mkdir(parents=True, exist_ok=True)
-    CHAR_INDEX.write_text(
-        json.dumps(valid_index, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    log("成功", f"已写入单字索引 {CHAR_INDEX}（{len(valid_index)} 个汉字）")
-    log("完成", f"单字音频：成功 {ok} 个，失败 {len(failed)} 个。输出目录 {CHAR_DIR}")
-    return ok, failed + reports
+    ok, audio_failed = asyncio.run(run())
+    for poem in audio_failed:
+        if poem not in failed_poems:
+            failed_poems.append(poem)
+    log("完成", f"朗读音频：成功 {ok} 句，失败 {len(todo) - ok} 句。输出目录 {AUDIO_DIR}")
+    return ok, failed_poems
 
 
 # ============ 主控流水线 ============
@@ -761,46 +872,63 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(
         description="背诗网站数据流水线：poem.json → exercise.json → poems.json → 朗读音频"
     )
+    parser.add_argument("--poem", metavar="诗名",
+                        help="只处理这一首诗（不修改 poems.txt），索引只增量更新这一首。"
+                             "可配合 --skip-audio 跳过音频。需先有该诗的 poem.json 或 poems.txt 登记。")
     parser.add_argument("--skip-audio", action="store_true",
                         help="跳过阶段四（不生成朗读音频）")
     parser.add_argument("--audio-only", action="store_true",
-                        help="只生成单字音频，不调用 AI 接口")
+                        help="只生成朗读音频，不调用 AI 接口（配合 --poem 可只补一首）")
     parser.add_argument("--audio-force", action="store_true",
-                        help="单字音频全部重新生成（默认只补缺失的）")
+                        help="朗读音频全部重新生成（默认只补缺失的句子）")
     args = parser.parse_args(argv)
 
     start_time = time.time()
+    only = (args.poem or "").strip() or None
 
     if args.audio_only:
-        a_ok, a_fail = generate_audio(force=args.audio_force)
+        targets = None
+        if only:
+            level = _level_of_poem(only)
+            if level is None:
+                log("错误", f"找不到《{only}》：js/data/<年级>/{only}/ 下需要 poem.json 与 exercise.json")
+                return 1
+            targets = [(level, only)]
+        a_ok, a_fail = generate_audio(force=args.audio_force, only=targets)
         elapsed = time.time() - start_time
-        log("总完成", f"耗时 {elapsed:.1f} 秒。Audio: 成功 {a_ok} 个字 问题 {len(a_fail)} 条")
+        log("总完成", f"耗时 {elapsed:.1f} 秒。Audio: 成功 {a_ok} 句 失败 {len(a_fail)} 首")
         if a_fail:
-            log("列表", "Audio 问题：" + "，".join(a_fail))
+            log("列表", "Audio 失败诗目：" + "，".join(a_fail))
         return 0 if not a_fail else 1
 
-    p_ok, p_fail = generate_poems()
+    p_ok, p_fail = generate_poems(only)
     print("\n")
 
-    e_ok, e_fail = generate_exercises()
+    e_ok, e_fail = generate_exercises(only)
     print("\n")
 
-    generate_index()
+    generate_index(only)
     print("\n")
 
     a_ok, a_fail = 0, []
     if args.skip_audio:
-        log("信息", "已跳过阶段四：单字音频生成（--skip-audio）")
+        log("信息", "已跳过阶段四：朗读音频生成（--skip-audio）")
     else:
-        a_ok, a_fail = generate_audio(force=args.audio_force)
+        targets = None
+        if only:
+            level = _level_of_poem(only)
+            targets = [(level, only)] if level else []
+            if not targets:
+                log("警告", f"《{only}》没有落到磁盘上，跳过音频")
+        a_ok, a_fail = generate_audio(force=args.audio_force, only=targets)
         print("\n")
 
     elapsed = time.time() - start_time
     log("总完成", f"耗时 {elapsed:.1f} 秒。Poem: 成功 {p_ok} 失败 {len(p_fail)} | "
-                  f"Exercise: 成功 {e_ok} 失败 {len(e_fail)} | Audio: 成功 {a_ok} 个字 问题 {len(a_fail)}")
+                  f"Exercise: 成功 {e_ok} 失败 {len(e_fail)} | Audio: 成功 {a_ok} 句 失败 {len(a_fail)}")
     if p_fail: log("列表", "Poem 失败诗目：" + "，".join(p_fail))
     if e_fail: log("列表", "Exercise 失败诗目：" + "，".join(e_fail))
-    if a_fail: log("列表", "Audio 问题：" + "，".join(a_fail))
+    if a_fail: log("列表", "Audio 失败诗目：" + "，".join(a_fail))
     return 0
 
 
