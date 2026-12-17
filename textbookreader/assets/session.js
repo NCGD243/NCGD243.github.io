@@ -104,7 +104,7 @@
     };
 
     if (S.awaitingStart) {
-      mk(isLast() ? '▶ 开始最后一句' : '▶ 开始第一句', 'seal', () => playCurrent(), 'Space');
+      mk(isLast() ? '▶ 开始最后一句' : '▶', 'seal', () => playCurrent(), 'Space');
       mk('调整参数', '', () => document.getElementById('btnTune').click());
       spacer();
       mk('结束', '', () => finish(false), 'Esc');
@@ -117,7 +117,7 @@
     const fwdBtn = () => mk(isLast() ? '完成' : '下一句', isLast() ? 'seal' : '', () => skip(), '→',
       S.extra > 0);
     if (!S.running) {
-      mk('▶ 继续', 'seal', () => resume(), 'Space');
+      mk('▶', 'seal', () => resume(), 'Space');
       mk('上一句', '', () => prev(), '←', !canPrev());
       repeatBtn();
       fwdBtn();

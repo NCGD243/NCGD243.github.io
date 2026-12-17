@@ -8,6 +8,7 @@ import { LessonView } from "./ui/LessonView.js";
 import { LoginDialog } from "./ui/LoginDialog.js";
 import { EditorView } from "./ui/EditorView.js";
 import { loadSession, clearSession, IS_LOCAL, checkLocalServer } from "./editor/github.js";
+import { escapeHtml } from "./utils/html.js";
 
 const root = document.getElementById("app");
 if (!root) throw new Error("Missing #app application root");
@@ -205,12 +206,6 @@ function setPoemTitleWidth(poemPanel) {
 }
 
 renderHome();
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
-}
 
 // poem.json 里每句都带标点（"床前明月光，"）。标点单独渲染但放在高亮 span 里面，
 // 这样高亮/遮罩时标点跟着诗句一起变色，不会留在外面突兀地露出来。

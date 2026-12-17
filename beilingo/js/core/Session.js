@@ -4,11 +4,10 @@ import { MAX_RETRY_PER_LESSON } from "../config.js";
 
 export class Session {
   constructor(userState, sectionId, lessonIndex, exercises) {
-    this.user = userState;
     this.sectionId = sectionId;
     this.lessonIndex = lessonIndex;
     this.scheduler = new Scheduler(userState);
-    this.queue = new Picker(userState, exercises).pick(lessonIndex);
+    this.queue = new Picker(exercises).pick(lessonIndex);
     this.retryCount = {};
     this.answeredCount = 0;
     this.current = null;

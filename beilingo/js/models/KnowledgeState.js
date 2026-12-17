@@ -6,10 +6,6 @@ export class KnowledgeState {
     this.lastResult = null;
   }
 
-  isDue(globalCounter) {
-    return this.due_at <= globalCounter;
-  }
-
   toJSON() {
     return { id: this.id, step: this.step, due_at: this.due_at, lastResult: this.lastResult };
   }

@@ -32,33 +32,23 @@ export const QUESTION_TYPES = [
   }
 ];
 
-export const PUNCT_RE = /[。！？；!?;，,、：:…—·\s]+/gu;
+const PUNCT_RE = /[。！？；!?;，,、：:…—·\s]+/gu;
 
-export function stripPunct(text) {
+function stripPunct(text) {
   return String(text ?? "").replace(PUNCT_RE, "");
 }
 
-export function countChars(text) {
+function countChars(text) {
   return Array.from(stripPunct(text)).length;
 }
 
-export function countSyllables(pinyin) {
+function countSyllables(pinyin) {
   return String(pinyin ?? "").trim().split(/\s+/).filter(Boolean).length;
 }
 
 /* ------------------------------------------------------------------ */
 /* 坐标                                                                */
 /* ------------------------------------------------------------------ */
-
-/**
- * 把坐标列表渲染成 "1-1、1-2" 这样的可读文本。
- */
-export function formatCoordinates(list) {
-  return (list ?? [])
-    .filter(coordinate => Array.isArray(coordinate) && coordinate.length === 2)
-    .map(([couplet, line]) => `${couplet}-${line}`)
-    .join("、");
-}
 
 /**
  * 生成坐标下拉选项：每句一个，值形如 "1,1"。
@@ -86,7 +76,7 @@ export function parseCoordinate(value) {
 /**
  * 校验一个坐标数组是否都落在诗句范围内。
  */
-export function validateCoordinates(list, poem, fieldName) {
+function validateCoordinates(list, poem, fieldName) {
   const errors = [];
   const coupletCount = poem.couplets?.length ?? 0;
   (list ?? []).forEach((coordinate, index) => {
@@ -163,21 +153,6 @@ export function createQuestion(type, poem) {
         pinyinInfo: { show: false, pinyin: "" }
       };
   }
-}
-
-/**
- * 把加载出来的 exercise（扁平结构）还原成编辑用的原始结构。
- */
-export function fromLoadedExercise(exercise) {
-  return {
-    id: exercise.id,
-    type: exercise.type,
-    covered: cloneData(exercise.covered ?? []),
-    highlighted: cloneData(exercise.highlight ?? exercise.highlighted ?? []),
-    prompt: exercise.prompt,
-    otherInfo: cloneData(exercise.otherInfo ?? {}),
-    pinyinInfo: cloneData(exercise.pinyinInfo ?? { show: false })
-  };
 }
 
 /* ------------------------------------------------------------------ */
@@ -307,27 +282,17 @@ export function cloneData(value) {
  * 新增或删除时一律重排，不要保留空洞。
  */
 
-/** 生成阶段顺序的 id 列表（s1, s2, ...），保持原有顺序 */
-function orderedSectionIds(sections) {
-  return Object.keys(sections ?? {});
-}
-
-/** 第 index 个阶段应有的 id */
-function sectionIdAt(index) {
-  return `s${index + 1}`;
-}
-
 /** 第 index 个阶段/课程的默认名称（新建时用） */
-export function defaultSectionName(index) {
+function defaultSectionName(index) {
   return `阶段 ${index + 1}`;
 }
 
-export function defaultLessonName(index) {
+function defaultLessonName(index) {
   return `新课程 ${index + 1}`;
 }
 
 /** 取某种题型在某个阶段里的「标准课程名」，新建课程时给个好起点 */
-export function suggestLessonName(sectionId) {
+function suggestLessonName(sectionId) {
   return { s1: "朗读感知", s2: "理解练习", s3: "字形拼写", s4: "默写" }[sectionId] ?? "";
 }
 
@@ -348,7 +313,7 @@ export function createLesson(sectionId, index) {
 
 /** 新建一个阶段，默认带一个空课程（空阶段在页面上点进去是死路） */
 export function createSection(index) {
-  const id = sectionIdAt(index);
+  const id = `s${index + 1}`;
   return {
     name: defaultSectionName(index),
     lessons: [createLesson(id, 0)]
@@ -369,7 +334,7 @@ export function normalizeSections(sections) {
   const result = {};
   (sections instanceof Map ? [...sections.entries()] : Object.entries(sections ?? {}))
     .forEach(([, section], index) => {
-      const id = sectionIdAt(index);
+      const id = `s${index + 1}`;
       const lessons = (section.lessons ?? []).map((lesson, lessonIndex) => ({
         ...lesson,
         id: `${id}l${lessonIndex + 1}`
@@ -378,14 +343,6 @@ export function normalizeSections(sections) {
     });
   renumberQuestions(result);
   return result;
-}
-
-/**
- * id → 位置。为了删阶段时能先把对象按当前顺序摊平，
- * 这里把 sections 转成数组，键名由改造者决定。
- */
-export function sectionsToEntries(sections) {
-  return orderedSectionIds(sections).map(id => [id, sections[id]]);
 }
 
 /**

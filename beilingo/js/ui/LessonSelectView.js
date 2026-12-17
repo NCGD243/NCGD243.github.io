@@ -1,3 +1,5 @@
+import { escapeHtml } from "../utils/html.js";
+
 export class LessonSelectView {
   constructor(root, userState, sectionId, onOpenLesson, onHome, onNextSection) {
     this.root = root;
@@ -45,10 +47,4 @@ export class LessonSelectView {
       this.onNextSection(nextSection.id);
     });
   }
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
 }

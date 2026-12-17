@@ -63,7 +63,7 @@ function toneIndex(syllable) {
  * @param {string} syllable 不含数字的音节，如 "chuang"、"lv"
  * @param {number} tone 0–4，0 表示轻声
  */
-export function applyTone(syllable, tone) {
+function applyTone(syllable, tone) {
   if (!tone || tone < 1 || tone > 4 || !syllable) return syllable;
   const normalized = normalizeUmlaut(syllable);
   const index = toneIndex(normalized);
@@ -117,9 +117,4 @@ export function convertInputInPlace(input) {
   const pos = prefix.length;
   input.setSelectionRange(pos, pos);
   return pos;
-}
-
-/** 判断一段拼音里是否还有未转换的数字声调 */
-export function hasNumberTone(text) {
-  return /[a-zA-Zü:]+[1-5](\s|$)/.test(text ?? "");
 }

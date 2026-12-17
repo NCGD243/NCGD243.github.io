@@ -63,12 +63,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid #c97c69; outline-
   background-color: rgb(199 130 112 / 6%);
 }
 
-.poem-covered-blank.is-poem-order-target {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .poem-covered-blank.is-poem-order-target.is-filled {
   border-color: #b06a58;
   background-color: rgb(199 130 112 / 12%);
@@ -84,6 +78,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #c97c69; outline-
 
 /* 字库里的块 */
 .poem-order-block {
+  margin: 0;
   min-height: 36px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -95,20 +90,16 @@ button:focus-visible, input:focus-visible { outline: 3px solid #c97c69; outline-
   cursor: pointer;
 }
 
-.poem-order-block.is-selected {
-  border-color: #bd7c6c;
-  background: #f6dfd4;
-}
-
 /* 放入目标格后的块：保留块的边框/背景/内边距，不超出虚线框 */
 .poem-covered-blank.is-poem-order-target .poem-order-block {
-  min-height: 0;
+  min-height: 0px;
   max-width: 100%;
+  min-width: 100%;
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 2px 8px;
   background: #faf8f2;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.4;
   white-space: nowrap;
   cursor: pointer;
@@ -118,8 +109,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid #c97c69; outline-
   background: #fbf3eb;
 }
 
-.poem-character-blank { display: inline-block; width: 1em; height: 1em; margin: 0 .04em; vertical-align: -.08em; border-bottom: 2px solid currentColor; }
-.poem-line-blank { display: inline-block; width: 4em; height: 1.85em; vertical-align: middle; border-bottom: 1px dashed currentColor; }
 .app-shell { min-width: 0; width: 100%; margin: 0; }
 .site-header, .page-heading { text-align: center; }
 .site-header { margin: 10px auto 34px; max-width: 720px; }
@@ -169,6 +158,31 @@ h1, h2, p { margin-top: 0; }
 .grade-filter-button.is-active { color: var(--red-dark); background: #f6dfd4; font-weight: 700; }
 .grade-filter-count { color: var(--muted); font-size: 13px; font-weight: 400; }
 .home-content { min-width: 0; }
+.poem-search-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.poem-search-field, .poem-completion-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.poem-search-input, .poem-completion-filter {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--card);
+  font-size: 16px;
+}
 .poem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
 .poem-card {
   position: relative;
@@ -251,8 +265,6 @@ h1, h2, p { margin-top: 0; }
 .section-card .primary-button { width: 100%; }
 .locked-note { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
 .section-progress { margin-top: 12px; }
-.exercise-summary { margin: 4px 0 0; color: var(--muted); font-size: 14px; text-align: right; }
-.site-footer { margin: 28px 0 0; color: var(--muted); font-size: 14px; text-align: center; }
 .text-button { border: 0; background: transparent; color: var(--red); font-size: 16px; }
 .back-button { display: block; margin: 0 0 12px; padding: 8px 0; }
 .page-heading { margin: 8px 0 30px; }
@@ -284,18 +296,6 @@ h1, h2, p { margin-top: 0; }
 .lesson-card:disabled { cursor: not-allowed; opacity: .58; }
 .lesson-icon { font-size: 24px; }
 .next-stage-button { display: block; margin: 24px auto 0; }
-.complete-note { margin: 24px 0; color: var(--muted); text-align: center; }
-.section-panel {
-  height: calc(100vh - 84px);
-  height: calc(100dvh - 84px);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: clamp(18px, 3vw, 30px);
-  background: var(--card);
-  box-shadow: 0 8px 26px rgb(58 48 31 / 5%);
-}
-.section-panel .back-button { position: sticky; top: 0; z-index: 1; }
 .lesson-panel {
   display: flex;
   height: calc(100vh + 100px);
@@ -308,10 +308,6 @@ h1, h2, p { margin-top: 0; }
   overscroll-behavior: contain;
   border-radius: 0;
 }
-.lesson-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.lesson-topbar .eyebrow { margin-bottom: 4px; }
-.lesson-topbar h1 { margin: 0; font-size: 24px; }
-.lesson-topbar h1 span { color: var(--muted); font-size: 16px; font-weight: 400; }
 .close-button {
   width: 48px;
   color: var(--muted);
@@ -319,7 +315,6 @@ h1, h2, p { margin-top: 0; }
   background-color: transparent;
   font-size: 28px;
 }
-.progress-label { display: flex; justify-content: space-between; margin: 10px 0 8px; color: var(--muted); font-size: 14px; }
 .progress-track { height: 12px; overflow: hidden; border-radius: 8px; background: #ebe5d8; }
 .progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--red); transition: width .2s ease; }
 .question-area { flex: 0 0 auto; }
@@ -339,14 +334,6 @@ h1, h2, p { margin-top: 0; }
   font-weight: 700;
   letter-spacing: .08em;
 }
-.question-subtle {
-  margin: -8px 0 18px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
-}
-.sequence-progress { margin: 0; color: var(--muted); font-size: 14px; }
-.sequence-next { width: 100%; margin-top: 14px; }
 .listen-character-grid { display: flex; justify-content: center; gap: 8px; margin: 0 auto 20px; }
 .listen-character-cell { display: grid; width: clamp(54px, 14vw, 76px); justify-items: center; gap: 8px; }
 .listen-pinyin { min-height: 1.5em; color: var(--red); font-size: clamp(15px, 4vw, 20px); }
@@ -358,22 +345,8 @@ h1, h2, p { margin-top: 0; }
 .poem-line { margin: 22px 0; font-family: "Songti SC", "SimSun", serif; font-size: clamp(42px, 7vw, 54px); letter-spacing: .30em; }
 .play-button { margin: 6px auto; border: 1px solid var(--line); color: var(--ink); background: #f5efe2; }
 .question-prompt { margin: 0 auto 0; font-family: "Songti SC", "SimSun", serif; font-size: clamp(24px, 5vw, 34px); line-height: 1.7; }
-.context-line { color: var(--muted); font-size: 17px; }
 .pinyin { margin: 24px 0 8px; color: var(--red); font-size: clamp(30px, 9vw, 42px); font-weight: 700; letter-spacing: .06em; }
 .options { display: grid; width: 100%; gap: 10px; margin: 0 auto; }
-.order-source { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px auto; padding: 0; list-style: none; text-align: center; }
-.order-answer { display: grid; gap: 8px; margin: 22px 0; padding: 0; list-style: none; }
-.order-bank-slot { display: flex; width: auto; min-height: 1.85em; }
-.order-bank-slot.is-empty { border: 1px dashed var(--line); border-radius: 6px; background: rgb(228 221 205 / 20%); }
-.poem-order-target { min-height: 180px; padding: 0; background: #fbf8f1; }
-.poem-order-slot { display: inline-flex; min-width: 4em; min-height: 1.85em; align-items: center; justify-content: center; vertical-align: middle; border: 1px dashed #c78270; border-radius: 6px; }
-.poem-order-target .order-item { width: 100%; height: 100%; }
-.order-item { display: inline-flex; width: auto; min-width: 4em; min-height: 1.85em; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; background: #faf8f2; font-family: "Songti SC", "SimSun", serif; font-size: 15px; line-height: 1.85; cursor: pointer;  }
-.order-item:disabled { color: var(--ink); opacity: 1; cursor: default; }
-.order-text { white-space: nowrap; }
-.option-button.is-selected { border-color: #bd7c6c; background: #f6dfd4; }
-.order-list-hint { border: 1px dashed var(--line); border-radius: 10px; padding: 16px 10px; color: var(--muted); text-align: center; }
-.question .order-submit { width: fit-content; align-self: flex-end; margin: 14px 0 0 auto; }
 .option-button {
   width: 100%;
   min-height: 54px;
@@ -395,7 +368,7 @@ h1, h2, p { margin-top: 0; }
 .recite-selected-character { min-height: 40px; min-width: 36px; border: 0; border-radius: 6px; padding: 2px 6px; background: #f6dfd4; font-family: "Songti SC", "SimSun", serif; font-size: 22px; }
 .character-sea { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin: 14px auto; }
 .character-tile { min-width: 0; min-height: 0; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #faf8f2; font-family: "Songti SC", "SimSun", serif; font-size: 20px; }
-.character-tile:disabled { color: var(--muted); background: #eee9df; opacity: .55; cursor: default; }
+.character-tile:disabled { visibility: hidden; }
 .recite-clear { width: fit-content; flex: 0 0 auto; align-self: center; padding: 8px 12px; white-space: nowrap; }
 .feedback { margin: 18px 0 0; padding: 13px; border-radius: 12px; line-height: 1.6; }
 .feedback.is-correct { color: #285f39; background: #edf6eb; }
@@ -411,13 +384,13 @@ h1, h2, p { margin-top: 0; }
 .finish-mark { color: var(--red); font-size: 54px; }
 .finish-card h1 { margin: 10px 0; font-family: "Songti SC", "SimSun", serif; font-size: 34px; }
 .finish-card > p:not(.eyebrow) { margin: 0 auto 24px; color: var(--muted); line-height: 1.8; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 
 @media (max-width: 760px) {
   .learning-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .learning-layout.is-home .app-shell { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .grade-sidebar { position: static; margin-top: 0; padding: 12px; }
   .grade-sidebar-title { margin-bottom: 8px; }
+  .poem-search-controls { grid-template-columns: minmax(0, 1fr); }
   .grade-filter-list {
     display: flex;
     overflow-x: auto;
@@ -447,7 +420,6 @@ h1, h2, p { margin-top: 0; }
 
 @media (max-width: 560px) {
   body { padding: 20px 14px 36px; }
-  .section-panel { height: calc(100vh - 56px); height: calc(100dvh - 56px); padding: 16px; }
   .lesson-panel { height: calc(100vh - 70px); height: calc(100dvh - 70px); }
   .learning-layout:not(.is-home):not(.is-lesson) .poem-panel { padding: 24px 10px 14px; }
   .section-grid { grid-template-columns: 1fr; gap: 12px; }

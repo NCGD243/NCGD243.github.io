@@ -5,11 +5,11 @@ import {
   saveSession,
   clearSession,
   saveRepoConfig,
-  clearRepoConfig,
   resetRepoConfig,
   verifyToken,
   checkRepoAccess
 } from "../editor/github.js";
+import { escapeHtml } from "../utils/html.js";
 
 /**
  * 登录弹窗：粘贴 GitHub Personal Access Token，校验通过后记住它，
@@ -173,7 +173,6 @@ export class LoginDialog {
       this.remember.checked = true;
     }
 
-    this.host.querySelector("form")?.addEventListener("submit", event => event.preventDefault());
     this.input.addEventListener("keydown", event => {
       if (event.key === "Enter") {
         event.preventDefault();
@@ -313,10 +312,4 @@ function normalizeExpiration(value) {
   if (/no expiration/i.test(value)) return null;
   const parsed = Date.parse(value);
   return Number.isNaN(parsed) ? null : new Date(parsed).toISOString();
-}
-
-export function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
 }

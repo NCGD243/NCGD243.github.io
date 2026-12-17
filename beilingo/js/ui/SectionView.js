@@ -1,5 +1,6 @@
 import { SectionUnlocker } from "../core/SectionUnlocker.js";
 import { createCompletionDialog } from "./CompletionDialog.js";
+import { escapeHtml } from "../utils/html.js";
 
 export class SectionView {
   constructor(root, userState, onOpenSection, onHome) {
@@ -61,10 +62,4 @@ function sectionDescription(id) {
     s3: "根据拼音辨认字形",
     s4: "根据提示默写诗句"
   }[id];
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
 }

@@ -1,9 +1,13 @@
-import poemIndex from "./poems.json" with { type: "json" };
+const indexResponse = await fetch(new URL("./poems.json", import.meta.url));
+if (!indexResponse.ok) {
+  throw new Error(`Failed to load poem index: ${indexResponse.status}`);
+}
+const poemIndex = await indexResponse.json();
 
 const poemLoads = new Map();
 
 export const POEMS = poemIndex.flatMap(({ level, poem }) =>
-  poem.map(({ name }) => ({ level, name }))
+  poem.map(({ name, type }) => ({ level, name, type }))
 );
 
 /**

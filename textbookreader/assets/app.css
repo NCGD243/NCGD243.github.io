@@ -1086,10 +1086,10 @@ input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
   /* full-page columns on a phone: normal top spacing, nothing to centre */
   .summary { padding: 28px 20px 40px; min-height: calc(100vh - 140px); min-height: calc(100svh - 140px); }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  /* Five buttons now (▶继续 / 上一句 / 重复读 / 下一句 / 结束) and a phone is
+  /* Five buttons now (▶ / 上一句 / 重复读 / 下一句 / 结束) and a phone is
      narrower than all of them side by side. Let every label stay on one line
      and give the steppers a share of the row: the old plain flex row shrank
-     ▶继续 to 40px -- narrower than its own glyph -- and wrapped 结束 onto a
+     ▶ to 40px -- narrower than its own glyph -- and wrapped 结束 onto a
      second line. The row below grows to hold whatever still does not fit. */
   .controls { gap: 6px; padding: 10px 12px max(14px, env(safe-area-inset-bottom)); }
   .ctrl { padding: 0 10px; white-space: nowrap; }

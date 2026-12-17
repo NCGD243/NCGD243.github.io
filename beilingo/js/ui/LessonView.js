@@ -3,6 +3,7 @@ import { Storage } from "../storage/Storage.js";
 import { QuestionRenderer } from "./QuestionRenderer.js";
 import { QuitDialog } from "./QuitDialog.js";
 import { createCompletionDialog } from "./CompletionDialog.js";
+import { escapeHtml } from "../utils/html.js";
 
 export class LessonView {
   constructor(root, userState, sectionId, lessonIndex, onExit) {
@@ -37,9 +38,6 @@ export class LessonView {
       return;
     }
     const exercise = this.session.next();
-    const lessonCount = this.user.curriculum.sectionLessons[this.sectionId].length;
-    const sectionName = this.user.curriculum.sections.find(section =>
-      section.id === this.sectionId)?.name ?? "";
     const count = this.session.answeredCount + 1;
     const total = Math.max(count, this.session.totalCount);
     this.root.innerHTML = `
@@ -120,10 +118,4 @@ export class LessonView {
     this.layout.classList.remove("is-lesson", "is-poem-open");
     document.body.classList.remove("is-lesson");
   }
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
 }

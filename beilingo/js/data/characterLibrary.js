@@ -1,3 +1,5 @@
+import { shuffle } from "../utils/shuffle.js";
+
 const libraryUrl = new URL("./src/characterinfo/common_characters.txt", import.meta.url);
 let characterLibrary;
 
@@ -23,11 +25,3 @@ export async function getCharacterSea(answer) {
 }
 
 const pinyinCollator = new Intl.Collator("zh-CN-u-co-pinyin");
-
-function shuffle(items) {
-  for (let index = items.length - 1; index > 0; index--) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [items[index], items[other]] = [items[other], items[index]];
-  }
-  return items;
-}

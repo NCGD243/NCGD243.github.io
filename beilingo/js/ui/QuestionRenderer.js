@@ -2,6 +2,8 @@ import { speak, stopSpeaking } from "../utils/speech.js";
 import { AUTO_PLAY_DELAY_MS, POEM_BLOCK_MOVE_DURATION_MS } from "../config.js";
 import { getCharacterSea } from "../data/characterLibrary.js";
 import { poemAudioUrl } from "../data/poem.js";
+import { escapeHtml } from "../utils/html.js";
+import { shuffle } from "../utils/shuffle.js";
 const correctAnswerAudio = new Audio(new URL("../data/src/soundeffects/correct.wav", import.meta.url));
 const incorrectAnswerAudio = new Audio(new URL("../data/src/soundeffects/incorrect.wav", import.meta.url));
 
@@ -175,7 +177,7 @@ export class QuestionRenderer {
       if (activeElement?.matches("input, textarea, [contenteditable]")) return;
 
       const action = question.querySelector(".continue-button:not(:disabled)") ??
-          question.querySelector(".answer-button:not(:disabled), .order-submit:not(:disabled)");
+          question.querySelector(".answer-button:not(:disabled)");
       if (!action) return;
 
       event.preventDefault();
@@ -269,7 +271,7 @@ export class QuestionRenderer {
   }
 
   renderOption(container, exercise, onAnswer) {
-    const choices = shuffleItems(exercise.options.map((option, index) => ({ option, index })));
+    const choices = shuffle(exercise.options.map((option, index) => ({ option, index })));
     const correctIndex = choices.findIndex(choice => choice.index === 0);
     container.innerHTML = `
       <p class="question-prompt">${escapeHtml(exercise.prompt)}</p>
@@ -303,7 +305,7 @@ export class QuestionRenderer {
       target.setAttribute("aria-label", "诗句排序位置");
       return target;
     });
-    const blocks = shuffleItems(exercise.lines.map((line, index) => ({ line, index })));
+    const blocks = shuffle(exercise.lines.map((line, index) => ({ line, index })));
     let submitted = false;
     container.innerHTML = `
       <div class="poem-order-block-bank" aria-label="可选诗句">
@@ -330,7 +332,6 @@ export class QuestionRenderer {
       if (submitted || !target || target.querySelector(".poem-order-block")) return;
       const startRect = block.getBoundingClientRect();
       target.replaceChildren(block);
-      block.classList.remove("is-selected");
       target.classList.add("is-filled");
       animateMove(block, startRect);
       updateSubmit();
@@ -494,7 +495,7 @@ export class QuestionRenderer {
       console.warn("无法播放答错音效。", error);
     });
     const continueButton = document.createElement("button");
-    const actionButton = container.querySelector(".answer-button, .order-submit");
+    const actionButton = container.querySelector(".answer-button");
     continueButton.className = actionButton
       ? `${actionButton.className} continue-button`
       : "primary-button continue-button is-fallback";
@@ -514,12 +515,6 @@ export class QuestionRenderer {
     feedback.textContent = correct ? "✓ 正确" : `✗ ${wrongMessage}`;
     container.append(feedback);
   }
-
-  orderItemMarkup(line, index) {
-    return `<li class="order-bank-slot"><button class="order-item" type="button" data-line="${index}">
-      <span class="order-text">${escapeHtml(line)}</span>
-    </button></li>`;
-  }
 }
 
 function optionsMarkup(options) {
@@ -530,20 +525,6 @@ function optionsMarkup(options) {
 
 function normalize(value) {
   return value.replace(/[，。！？、\s]/g, "");
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
-}
-
-function shuffleItems(items) {
-  for (let index = items.length - 1; index > 0; index--) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [items[index], items[other]] = [items[other], items[index]];
-  }
-  return items;
 }
 
 function animateMove(element, startRect) {

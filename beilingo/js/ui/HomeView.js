@@ -1,5 +1,6 @@
 import { Storage } from "../storage/Storage.js";
 import { POEMS, loadPoem } from "../data/poem.js";
+import { escapeHtml } from "../utils/html.js";
 
 export class HomeView {
   constructor(root, onSelectPoem, { onEdit, session = null } = {}) {
@@ -9,6 +10,11 @@ export class HomeView {
     this.session = session;
     this.poemInfoRequests = new Map();
     this.selectedLevel = "all";
+    this.completionFilter = "all";
+    this.authorIndexPromise = null;
+    this.authorIndexLoaded = false;
+    this.searchInput = null;
+    this.authorLoadFailures = 0;
   }
 
   render() {
@@ -34,10 +40,27 @@ export class HomeView {
             <h1>选择一首诗</h1>
             <p class="home-intro">选一首诗，开始分阶段学习与练习。</p>
           </header>
+          <div class="poem-search-controls">
+            <label class="poem-search-field">
+              <span>搜索诗名、作者、年级或类型</span>
+              <input class="poem-search-input" type="search" placeholder="例如：赤壁、杜牧、八年级、诗词"
+                autocomplete="off">
+            </label>
+            <label class="poem-completion-field">
+              <span>学习状态</span>
+              <select class="poem-completion-filter">
+                <option value="all">全部状态</option>
+                <option value="completed">已完成</option>
+                <option value="incomplete">未完成</option>
+              </select>
+            </label>
+          </div>
           <section class="poem-grid" aria-label="可学习的诗篇">
-            ${POEMS.length ? POEMS.map(({ level, name }) => `
+            ${POEMS.length ? POEMS.map(({ level, name, type }) => `
               <button class="poem-card" type="button" data-level="${escapeHtml(level)}"
-                data-poem="${escapeHtml(name)}" aria-label="${escapeHtml(name)}">
+                data-poem="${escapeHtml(name)}" data-type="${escapeHtml(type ?? "")}"
+                data-completed="${Storage.isPoemMarkedComplete({ level, name })}"
+                data-author="" aria-label="${escapeHtml(name)}">
                 <span class="poem-card-level">${escapeHtml(level)}</span>
                 <span class="poem-card-title">《${escapeHtml(name)}》</span>
                 ${Storage.isPoemMarkedComplete({ level, name })
@@ -56,6 +79,15 @@ export class HomeView {
     this.root.querySelectorAll(".grade-filter-button").forEach(button => {
       button.addEventListener("click", () => this.filterByLevel(button.dataset.level));
     });
+    this.searchInput = this.root.querySelector(".poem-search-input");
+    this.searchInput.addEventListener("input", () => {
+      this.filterPoems();
+      if (this.searchInput.value.trim()) this.loadAuthorIndex();
+    });
+    this.root.querySelector(".poem-completion-filter").addEventListener("change", event => {
+      this.completionFilter = event.currentTarget.value;
+      this.filterPoems();
+    });
     this.root.querySelectorAll(".poem-card").forEach(button => {
       const poemEntry = { level: button.dataset.level, name: button.dataset.poem };
       button.addEventListener("pointerenter", () => this.loadPoemInfo(button, poemEntry));
@@ -65,7 +97,7 @@ export class HomeView {
     this.root.querySelector(".home-edit-button")?.addEventListener("click", () => {
       this.onEdit?.();
     });
-    this.updateFilterStatus();
+    this.filterPoems();
   }
 
   renderGradeFilters() {
@@ -94,19 +126,82 @@ export class HomeView {
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
     });
-    this.root.querySelectorAll(".poem-card").forEach(card => {
-      card.hidden = level !== "all" && card.dataset.level !== level;
-    });
-    this.updateFilterStatus();
+    this.filterPoems();
   }
 
-  updateFilterStatus() {
-    const count = this.selectedLevel === "all"
-      ? POEMS.length
-      : POEMS.filter(poem => poem.level === this.selectedLevel).length;
-    const label = this.selectedLevel === "all" ? "全部年级" : this.selectedLevel;
-    this.root.querySelector(".home-filter-status").textContent =
-      `当前显示${label}的 ${count} 首诗篇`;
+  matchesCard(card, includeLevel = true) {
+    if (includeLevel && this.selectedLevel !== "all" && card.dataset.level !== this.selectedLevel) {
+      return false;
+    }
+    if (this.completionFilter === "completed" && card.dataset.completed !== "true") return false;
+    if (this.completionFilter === "incomplete" && card.dataset.completed === "true") return false;
+
+    const query = this.searchInput?.value.trim().toLocaleLowerCase();
+    if (!query) return true;
+    return [
+      card.dataset.poem,
+      card.dataset.level,
+      card.dataset.type,
+      card.dataset.author
+    ].some(value => value.toLocaleLowerCase().includes(query));
+  }
+
+  filterPoems() {
+    const cards = [...this.root.querySelectorAll(".poem-card")];
+    let visibleCount = 0;
+    cards.forEach(card => {
+      card.hidden = !this.matchesCard(card);
+      if (!card.hidden) visibleCount += 1;
+    });
+
+    this.root.querySelectorAll(".grade-filter-button").forEach(button => {
+      const count = cards.filter(card =>
+        (button.dataset.level === "all" || card.dataset.level === button.dataset.level) &&
+        this.matchesCard(card, false)
+      ).length;
+      button.querySelector(".grade-filter-count").textContent = String(count);
+    });
+
+    const status = this.root.querySelector(".home-filter-status");
+    const searchingAuthors = Boolean(this.searchInput?.value.trim() &&
+      this.authorIndexPromise && !this.authorIndexLoaded);
+    status.textContent = searchingAuthors
+      ? `正在检索作者信息… 当前显示 ${visibleCount} 首`
+      : `找到 ${visibleCount} 首诗篇${this.authorLoadFailures
+        ? `（${this.authorLoadFailures} 首作者信息暂不可用）`
+        : ""}`;
+    this.root.querySelector(".home-empty")?.remove();
+    if (visibleCount === 0) {
+      const empty = document.createElement("p");
+      empty.className = "home-empty";
+      empty.textContent = "没有找到符合条件的诗篇，请调整搜索或筛选条件。";
+      this.root.querySelector(".poem-grid").append(empty);
+    }
+  }
+
+  loadAuthorIndex() {
+    if (this.authorIndexPromise) return this.authorIndexPromise;
+    const cardsByPoem = new Map([...this.root.querySelectorAll(".poem-card")].map(card => [
+      JSON.stringify([card.dataset.level, card.dataset.poem]),
+      card
+    ]));
+    this.authorIndexPromise = Promise.allSettled(POEMS.map(async poemEntry => {
+      const poem = await loadPoem(poemEntry);
+      const author = poem.author.join(" ");
+      const card = cardsByPoem.get(JSON.stringify([poemEntry.level, poemEntry.name]));
+      if (card?.isConnected) card.dataset.author = author;
+    })).then(results => {
+      this.authorLoadFailures = results.filter(result => result.status === "rejected").length;
+      results.forEach((result, index) => {
+        if (result.status === "rejected") {
+          console.error(`搜索《${POEMS[index].name}》作者信息失败。`, result.reason);
+        }
+      });
+      this.authorIndexLoaded = true;
+      if (this.searchInput?.isConnected) this.filterPoems();
+    });
+    this.filterPoems();
+    return this.authorIndexPromise;
   }
 
   loadPoemInfo(card, poemEntry) {
@@ -147,10 +242,4 @@ export class HomeView {
       card.focus();
     });
   }
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
 }

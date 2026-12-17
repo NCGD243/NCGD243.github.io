@@ -137,8 +137,7 @@ function detectHostKind() {
   return "remote";
 }
 
-export const HOST_KIND = detectHostKind();
-export const IS_LOCAL = HOST_KIND === "local";
+export const IS_LOCAL = detectHostKind() === "local";
 
 /** 本地服务地址：默认同源（dev_server.py 同时提供静态文件和 API） */
 const LOCAL_API = "";
@@ -157,11 +156,6 @@ export async function checkLocalServer() {
         `python scripts/helper programs/dev_server.py，然后打开 http://localhost:8866/beilingo/index.html`
     };
   }
-}
-
-/** 仓库相对路径 → 本地 API 用的路径（本地模式只需要这个） */
-function localPath(poemEntry, fileName) {
-  return entryPath(poemEntry, fileName);
 }
 
 async function localRequest(url, options = {}) {
@@ -196,9 +190,9 @@ export async function loadJsonFile(token, poemEntry, fileName) {
   if (IS_LOCAL) {
     const payload = await localRequest("/__editor__/read", {
       method: "POST",
-      body: JSON.stringify({ path: localPath(poemEntry, fileName) })
+      body: JSON.stringify({ path: entryPath(poemEntry, fileName) })
     });
-    return { data: payload.data, sha: null, path: localPath(poemEntry, fileName), mode: "local" };
+    return { data: payload.data, sha: null, path: entryPath(poemEntry, fileName), mode: "local" };
   }
   const result = await readJsonFile(token, poemEntry, fileName);
   return { ...result, mode: "remote" };
@@ -212,7 +206,7 @@ export async function saveJsonFile(token, poemEntry, fileName, data, sha, messag
   if (IS_LOCAL) {
     const payload = await localRequest("/__editor__/write", {
       method: "POST",
-      body: JSON.stringify({ path: localPath(poemEntry, fileName), data })
+      body: JSON.stringify({ path: entryPath(poemEntry, fileName), data })
     });
     return {
       mode: "local",
@@ -243,10 +237,6 @@ export function saveRepoConfig({ owner, repo, branch, repoDir }) {
     dataPath: [normalized.repoDir, "js/data"].filter(Boolean).join("/")
   });
   return REPO;
-}
-
-export function clearRepoConfig() {
-  localStorage.removeItem(REPO_KEY);
 }
 
 /**
@@ -483,7 +473,7 @@ function entryPath(poemEntry, fileName) {
 /**
  * 读取仓库里的文件。返回 { data, sha }；文件不存在时抛 not-found。
  */
-export async function readJsonFile(token, poemEntry, fileName) {
+async function readJsonFile(token, poemEntry, fileName) {
   const path = entryPath(poemEntry, fileName);
   const payload = await request(
     token,
@@ -508,7 +498,7 @@ export async function readJsonFile(token, poemEntry, fileName) {
  * 写回文件（生成一次 commit）。sha 为空表示新建文件。
  * 返回 { sha, commitUrl }。
  */
-export async function writeJsonFile(token, poemEntry, fileName, data, sha, message) {
+async function writeJsonFile(token, poemEntry, fileName, data, sha, message) {
   const path = entryPath(poemEntry, fileName);
   const content = `${JSON.stringify(data, null, 2)}\n`;
   const body = {

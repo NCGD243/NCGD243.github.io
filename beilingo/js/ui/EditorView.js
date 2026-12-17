@@ -7,15 +7,13 @@ import {
   parseCoordinate,
   validateQuestion,
   renumberQuestions,
-  formatCoordinates,
-  stripPunct,
   cloneData,
   normalizeSections,
   createSection,
   createLesson,
   validateLessons
 } from "../editor/editorData.js";
-import { escapeHtml } from "./LoginDialog.js";
+import { escapeHtml } from "../utils/html.js";
 import { numbersToTone, convertInputInPlace } from "../editor/pinyin.js";
 import { bindShortcuts, SHORTCUTS, isEditingField } from "../editor/shortcuts.js";
 

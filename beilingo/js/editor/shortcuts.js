@@ -8,12 +8,12 @@
  */
 
 /** 是否 macOS */
-export const IS_MAC = /mac|iphone|ipad|ipod/i.test(
+const IS_MAC = /mac|iphone|ipad|ipod/i.test(
   (typeof navigator !== "undefined" && (navigator.platform || navigator.userAgent)) || ""
 );
 
 /** 用于界面上显示的组合键前缀，例如 "⌘S" / "Ctrl+S" */
-export const MOD_LABEL = IS_MAC ? "⌘" : "Ctrl";
+const MOD_LABEL = IS_MAC ? "⌘" : "Ctrl";
 
 /**
  * 快捷键表。
@@ -53,11 +53,6 @@ export function isEditingField(element) {
   const tag = element.tagName;
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
   return Boolean(element.isContentEditable);
-}
-
-/** 把一条快捷键渲染成界面上显示的文字 */
-export function shortcutLabelOf(run) {
-  return SHORTCUTS.filter(s => s.run === run).map(s => s.label);
 }
 
 /**
