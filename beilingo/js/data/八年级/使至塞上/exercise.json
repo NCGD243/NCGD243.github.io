@@ -1460,23 +1460,32 @@
               "type": "spell",
               "covered": [
                 [
-                  4,
+                  1,
+                  1
+                ],
+                [
+                  1,
                   2
                 ]
               ],
               "highlighted": [
                 [
-                  4,
+                  2,
                   1
+                ],
+                [
+                  2,
+                  2
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "萧关逢候骑，______",
-                "answer": "都护在燕然"
+                "content": "______，______征蓬出汉塞，归雁入胡天。",
+                "answer": "单车欲问边，属国过居延"
               },
               "pinyinInfo": {
-                "show": false
+                "show": false,
+                "pinyin": ""
               }
             }
           ]
