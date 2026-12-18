@@ -295,7 +295,7 @@ h1, h2, p { margin-top: 0; }
 .lesson-card.is-complete { border-color: #9bb8a1; color: var(--green); background: #f4f8f2; }
 .lesson-card:disabled { cursor: not-allowed; opacity: .58; }
 .lesson-icon { font-size: 24px; }
-.next-stage-button { display: block; margin: 24px auto 0; }
+.next-stage-button { display: block; margin: 24px 0 0 auto; }
 .lesson-panel {
   display: flex;
   height: calc(100vh + 100px);
@@ -358,7 +358,6 @@ h1, h2, p { margin-top: 0; }
 }
 .continue-button { display: block; width: 100%; margin-top: 12px; }
 .question .continue-button { width: fit-content; align-self: flex-end; margin: 14px 0 0 auto; }
-.question .continue-button.is-fallback { align-self: flex-start; margin: 14px auto 0 0; }
 .option-button:hover:not(:disabled) { border-color: #bd7c6c; background: #fbf3eb; }
 .option-button.is-correct { border-color: #85a78a; color: #285f39; background: #edf6eb; }
 .option-button.is-wrong { border-color: #c78478; color: #8f3329; background: #fbeeea; }
@@ -381,6 +380,7 @@ h1, h2, p { margin-top: 0; }
 .dialog-actions { display: grid; gap: 10px; }
 .secondary-button { color: var(--muted); background: #eee9df; }
 .finish-card { max-width: 580px; margin: 40px auto; padding: 42px 24px; text-align: center; }
+.finish-card .return-button { display: block; margin-left: auto; }
 .finish-mark { color: var(--red); font-size: 54px; }
 .finish-card h1 { margin: 10px 0; font-family: "Songti SC", "SimSun", serif; font-size: 34px; }
 .finish-card > p:not(.eyebrow) { margin: 0 auto 24px; color: var(--muted); line-height: 1.8; }
@@ -800,6 +800,13 @@ body.is-editor .learning-layout.is-home .app-shell {
   background: var(--card);
 }
 .editor-sidebar-title { margin: 0 6px 2px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+.editor-poem-sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.editor-poem-sidebar-head .text-button { min-height: 34px; padding: 4px 7px; font-size: 12px; }
+.editor-poem-search { display: grid; gap: 4px; margin: 2px 4px 0; }
+.editor-poem-search .editor-input { width: 100%; min-height: 38px; padding: 7px 9px; }
+.editor-remove-poem { min-height: 34px; align-self: flex-start; margin: 0 4px; padding: 4px 7px; color: var(--muted); font-size: 12px; }
+.editor-remove-poem:not(:disabled):hover { color: var(--red-dark); }
+.editor-remove-poem:disabled { opacity: .45; cursor: not-allowed; }
 .editor-poem-group { display: grid; gap: 2px; }
 .editor-poem-group + .editor-poem-group { margin-top: 8px; }
 .editor-poem-group-title { margin: 0 6px 2px; color: var(--muted); font-size: 12px; }

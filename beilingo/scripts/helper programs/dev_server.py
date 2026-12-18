@@ -129,7 +129,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         route = self.path.split("?")[0]
-        if route not in ("/__editor__/read", "/__editor__/write"):
+        if route not in ("/__editor__/read", "/__editor__/write", "/__editor__/delete"):
             self._json(404, {"error": "未知的接口"})
             return
 
@@ -145,6 +145,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
         if route == "/__editor__/read":
             self._handle_read(target)
+        elif route == "/__editor__/delete":
+            self._handle_delete(target)
         else:
             self._handle_write(target, body)
 
@@ -186,6 +188,24 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             "staged": staged,
             "mtime": target.stat().st_mtime,
         })
+
+    def _handle_delete(self, target: Path) -> None:
+        if not target.exists():
+            self._json(404, {"error": f"文件不存在：{target.name}", "code": "not-found"})
+            return
+        try:
+            target.unlink()
+            parent = target.parent
+            try:
+                parent.rmdir()
+            except OSError:
+                pass
+            rel = target.relative_to(self.repo_root.resolve()).as_posix()
+            staged = self._git_add(rel)
+        except OSError as exc:
+            self._json(500, {"error": f"删除失败：{exc}"})
+            return
+        self._json(200, {"path": rel, "deleted": True, "staged": staged})
 
     def _git_add(self, rel: str) -> bool:
         """把改动放进暂存区；失败不影响保存本身。"""

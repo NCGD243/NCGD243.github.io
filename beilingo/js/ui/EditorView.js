@@ -1,5 +1,15 @@
 import { POEMS, loadPoem } from "../data/poem.js";
-import { REPO, IS_LOCAL, GitHubError, loadJsonFile, saveJsonFile, fileUrl } from "../editor/github.js";
+import {
+  REPO,
+  IS_LOCAL,
+  GitHubError,
+  loadJsonFile,
+  saveJsonFile,
+  loadPoemIndex,
+  savePoemIndex,
+  deletePoemData,
+  fileUrl
+} from "../editor/github.js";
 import {
   QUESTION_TYPES,
   createQuestion,
@@ -31,7 +41,8 @@ export class EditorView {
     this.onExit = onExit;
     this.onSessionLost = onSessionLost;
 
-    this.poemEntries = POEMS;
+    this.poemEntries = [...POEMS];
+    this.poemQuery = "";
     this.selected = POEMS[0] ?? null;
 
     /** { entry, poem, sha, sections, dirty, path } */
@@ -180,7 +191,17 @@ export class EditorView {
         </header>
         <div class="editor-body">
           <nav class="editor-sidebar" aria-label="选择要编辑的诗">
-            <h2 class="editor-sidebar-title">选择诗篇</h2>
+            <div class="editor-poem-sidebar-head">
+              <h2 class="editor-sidebar-title">选择诗篇</h2>
+              <button class="text-button editor-add-poem" type="button" title="新增诗篇">＋ 新增诗</button>
+            </div>
+            <label class="editor-poem-search">
+              <span class="editor-field-hint">搜索诗名、年级或类型</span>
+              <input class="editor-input editor-poem-search-input" type="search"
+                value="${escapeHtml(this.poemQuery)}" placeholder="例如：静夜思、唐诗、一年级" autocomplete="off">
+            </label>
+            <button class="text-button editor-remove-poem" type="button"
+              ${this.selected ? "" : "disabled"}>删除当前诗</button>
             <div class="editor-poem-list">
               ${this.renderPoemList()}
             </div>
@@ -205,11 +226,15 @@ export class EditorView {
   }
 
   renderPoemList() {
-    if (!this.poemEntries.length) {
-      return `<p class="editor-empty">还没有可用诗篇。</p>`;
+    const query = String(this.poemQuery ?? "").trim().toLowerCase();
+    const entries = this.poemEntries.filter(entry => !query ||
+      [entry.name, entry.level, entry.type].some(text =>
+        String(text ?? "").toLowerCase().includes(query)));
+    if (!entries.length) {
+      return `<p class="editor-empty">没有匹配的诗篇。</p>`;
     }
     const groups = new Map();
-    this.poemEntries.forEach(entry => {
+    entries.forEach(entry => {
       if (!groups.has(entry.level)) groups.set(entry.level, []);
       groups.get(entry.level).push(entry);
     });
@@ -981,8 +1006,134 @@ export class EditorView {
   }
 
   /* ---------------------------------------------------------------- */
-  /* 数据：加载 / 提交                                                  */
+  /* 数据：增减诗 / 加载 / 提交                                        */
   /* ---------------------------------------------------------------- */
+
+  buildPoemIndex() {
+    const groups = new Map();
+    this.poemEntries.forEach(entry => {
+      if (!groups.has(entry.level)) groups.set(entry.level, []);
+      groups.get(entry.level).push({ name: entry.name, type: entry.type || "诗词" });
+    });
+    return [...groups.entries()].map(([level, poem]) => ({ level, poem }));
+  }
+
+  fallbackPoemId(entry) {
+    let hash = 0;
+    const seed = `${entry.level}/${entry.name}`;
+    for (let i = 0; i < seed.length; i += 1) {
+      hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;
+    }
+    return `poem_${Math.abs(hash).toString(16).padStart(8, "0")}`;
+  }
+
+  async addPoem() {
+    const level = window.prompt("年级（例如：一年级）", this.selected?.level || "一年级");
+    if (level == null) return;
+    const name = window.prompt("诗名");
+    if (name == null) return;
+    const type = window.prompt("类型（诗词 / 文言文 / 古诗）", "诗词");
+    if (type == null) return;
+    const authorText = window.prompt("作者（可留空）", "佚名");
+    if (authorText == null) return;
+    const text = window.prompt("诗句：每行输入一句诗，可用换行分成相邻两句或多联");
+    if (text == null) return;
+
+    const cleanLevel = level.trim();
+    const cleanName = name.trim();
+    if (!cleanLevel || !cleanName) {
+      this.toast = { tone: "error", text: "年级和诗名不能为空。" };
+      this.paint();
+      this.renderToast();
+      return;
+    }
+    if (this.poemEntries.some(entry => entry.level === cleanLevel && entry.name === cleanName)) {
+      this.toast = { tone: "error", text: `《${cleanName}》已经存在于 ${cleanLevel}。` };
+      this.paint();
+      this.renderToast();
+      return;
+    }
+    const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    if (!lines.length) {
+      this.toast = { tone: "error", text: "至少需要输入一句诗。" };
+      this.paint();
+      this.renderToast();
+      return;
+    }
+
+    const entry = { level: cleanLevel, name: cleanName, type: type.trim() || "诗词" };
+    const couplets = [];
+    for (let i = 0; i < lines.length; i += 2) couplets.push(lines.slice(i, i + 2));
+    const authorParts = authorText.trim() ? authorText.trim().split(/[·\s]+/).filter(Boolean) : ["佚名"];
+    const poem = {
+      id: this.fallbackPoemId(entry),
+      title: cleanName,
+      author: authorParts,
+      couplets
+    };
+    const sections = {};
+    for (let i = 0; i < 4; i += 1) sections[`s${i + 1}`] = createSection(i);
+
+    try {
+      await Promise.all([
+        saveJsonFile(this.session?.token, entry, "poem.json", poem, null,
+          `feat(题库): 新增《${cleanName}》诗文`),
+        saveJsonFile(this.session?.token, entry, "exercise.json", { sections }, null,
+          `feat(题库): 新增《${cleanName}》题库框架`)
+      ]);
+      const index = await loadPoemIndex(this.session?.token);
+      await savePoemIndex(this.session?.token, this.buildPoemIndexAfterAdd(entry), index.sha,
+        `feat(题库): 收录《${cleanName}》`);
+      this.poemEntries.push(entry);
+      this.selected = entry;
+      this.poemQuery = "";
+      this.render();
+      this.toast = { tone: "success", text: `已新增《${cleanName}》，请继续编辑题目。` };
+      this.renderToast();
+    } catch (error) {
+      this.toast = { tone: "error", text: error?.message || "新增诗失败，请重试。" };
+      this.paint();
+      this.renderToast();
+    }
+  }
+
+  buildPoemIndexAfterAdd(entry) {
+    const entries = [...this.poemEntries, entry];
+    const groups = new Map();
+    entries.forEach(item => {
+      if (!groups.has(item.level)) groups.set(item.level, []);
+      groups.get(item.level).push({ name: item.name, type: item.type || "诗词" });
+    });
+    return [...groups.entries()].map(([level, poem]) => ({ level, poem }));
+  }
+
+  async removePoem() {
+    if (!this.selected) return;
+    const entry = this.selected;
+    if (this.draft?.dirty && !confirm("当前诗篇还有未提交的修改，确定删除？")) return;
+    if (!confirm(`确定删除《${entry.name}》及其全部题目吗？此操作不可撤销。`)) return;
+
+    try {
+      await deletePoemData(this.session?.token, entry);
+      const index = await loadPoemIndex(this.session?.token);
+      const entries = this.poemEntries.filter(item =>
+        !(item.level === entry.level && item.name === entry.name));
+      this.poemEntries = entries;
+      await savePoemIndex(this.session?.token, this.buildPoemIndex(), index.sha,
+        `chore(题库): 删除《${entry.name}》`);
+      this.poemEntries = entries;
+      this.selected = entries[0] ?? null;
+      this.draft = null;
+      this.poemQuery = "";
+      this.render();
+      this.toast = { tone: "success", text: `已删除《${entry.name}》。` };
+      this.renderToast();
+    } catch (error) {
+      this.toast = { tone: "error", text: error?.message || "删除诗失败，请重试。" };
+      this.paint();
+      this.renderToast();
+    }
+  }
 
   async loadSelected() {
     if (!this.selected) return;
@@ -1169,11 +1320,61 @@ export class EditorView {
       this.onSessionLost?.("已退出登录。");
     });
 
+    this.root.querySelector(".editor-poem-search-input")
+      ?.addEventListener("input", event => {
+        this.poemQuery = event.target.value;
+        const list = this.root.querySelector(".editor-poem-list");
+        if (list) list.innerHTML = this.renderPoemList();
+        this.bindPoemItemEvents();
+      });
+    this.root.querySelector(".editor-add-poem")
+      ?.addEventListener("click", () => this.addPoem());
+    this.root.querySelector(".editor-remove-poem")
+      ?.addEventListener("click", () => this.removePoem());
+
+    this.bindPoemItemEvents();
+
+    this.root.querySelector(".editor-shell")
+      ?.addEventListener("click", event => this.handleClick(event));
+    this.root.addEventListener("contextmenu", event => this.handleContextMenu(event));
+    this.root.addEventListener("mousedown", event => {
+      if (!this.menu) return;
+      if (event.target.closest("[data-menu]")) return;
+      this.closeMenu();
+    }, true);
+
+    this.unbindMenuKeys?.();
+    const onMenuKey = event => {
+      if (!this.menu) return;
+      if (this.handleMenuKeydown(event)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    window.addEventListener("keydown", onMenuKey, true);
+    this.unbindMenuKeys = () => window.removeEventListener("keydown", onMenuKey, true);
+
+    this.unbindMenuBlur?.();
+    const onBlur = () => { if (this.menu) this.closeMenu(); };
+    window.addEventListener("blur", onBlur);
+    this.unbindMenuBlur = () => window.removeEventListener("blur", onBlur);
+
+    const main = this.root.querySelector(".editor-main");
+    main?.addEventListener("change", event => this.handleChange(event));
+    main?.addEventListener("input", event => this.handleMainInput(event));
+    main?.addEventListener("paste", event => this.handleMainPaste(event));
+
+    this.bindKeyboard();
+  }
+
+  bindPoemItemEvents() {
     this.root.querySelectorAll(".editor-poem-item").forEach(button => {
       button.addEventListener("click", () => {
         const entry = {
           level: button.dataset.level,
-          name: button.dataset.poem
+          name: button.dataset.poem,
+          type: button.dataset.type || this.poemEntries.find(item =>
+            item.level === button.dataset.level && item.name === button.dataset.poem)?.type
         };
         if (this.selected && this.selected.level === entry.level &&
             this.selected.name === entry.name) return;
@@ -1187,55 +1388,6 @@ export class EditorView {
         this.loadSelected();
       });
     });
-
-    // 点击统一挂在 .editor-shell 上：左栏在 .editor-main 内部、右键菜单在它外面，
-    // 挂 root 或 shell 能一次覆盖两者。
-    // 注意别同时对 .editor-main 和它的后代（.editor-lesson-list）各挂一个监听，
-    // 那会让同一次点击被处理两遍（之前删课程一次删两门就是这么来的）。
-    this.root.querySelector(".editor-shell")
-      ?.addEventListener("click", event => this.handleClick(event));
-
-    // 右键：阶段标签 / 课程标题上弹出操作菜单
-    this.root.addEventListener("contextmenu", event => this.handleContextMenu(event));
-    // 菜单开着时按到别处（包括遮罩空白）就关掉
-    this.root.addEventListener("mousedown", event => {
-      if (!this.menu) return;
-      if (event.target.closest("[data-menu]")) return;
-      this.closeMenu();
-    }, true);
-    /**
-     * 菜单的键盘处理挂在 window 上、用捕获阶段。
-     * 为什么不用 this.root：快捷键模块在 document 上做了捕获监听，
-     * 某些按键会 stopPropagation，事件到不了 #app，Esc 就永远不会被我们收到。
-     * window 是最先拿到事件的，不会被截断。
-     * render() 会反复调用，所以先解绑上一轮的，避免监听器越堆越多。
-     */
-    this.unbindMenuKeys?.();
-    const onMenuKey = event => {
-      if (!this.menu) return;
-      // 菜单里没有输入框，任何按键都只服务菜单导航
-      if (this.handleMenuKeydown(event)) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    };
-    window.addEventListener("keydown", onMenuKey, true);
-    this.unbindMenuKeys = () => window.removeEventListener("keydown", onMenuKey, true);
-
-    // 窗口失焦（切换标签页等）时把菜单收掉，避免回来还挂着一个
-    this.unbindMenuBlur?.();
-    const onBlur = () => { if (this.menu) this.closeMenu(); };
-    window.addEventListener("blur", onBlur);
-    this.unbindMenuBlur = () => window.removeEventListener("blur", onBlur);
-
-    // 输入类事件只关心详情区表单
-    const main = this.root.querySelector(".editor-main");
-    main.addEventListener("change", event => this.handleChange(event));
-    main.addEventListener("input", event => this.handleMainInput(event));
-    // 粘贴整串拼音时也自动转声调（粘贴不一定先触发 input 的完整内容）
-    main.addEventListener("paste", event => this.handleMainPaste(event));
-
-    this.bindKeyboard();
   }
 
   /** 挂快捷键。render() 会被反复调用，所以先解绑旧的，避免叠加。 */

@@ -1,7 +1,7 @@
 import { speak, stopSpeaking } from "../utils/speech.js";
 import { AUTO_PLAY_DELAY_MS, POEM_BLOCK_MOVE_DURATION_MS } from "../config.js";
 import { getCharacterSea } from "../data/characterLibrary.js";
-import { poemAudioUrl } from "../data/poem.js";
+import { poemAudioUrl, stripLinePunct } from "../data/poem.js";
 import { escapeHtml } from "../utils/html.js";
 import { shuffle } from "../utils/shuffle.js";
 const correctAnswerAudio = new Audio(new URL("../data/src/soundeffects/correct.wav", import.meta.url));
@@ -305,6 +305,9 @@ export class QuestionRenderer {
       target.setAttribute("aria-label", "诗句排序位置");
       return target;
     });
+    // 按诗句文本判分，而不是按块的下标：像《关雎》里「窈窕淑女」「参差荇菜」
+    // 多次出现，同一文本的块互换位置后视觉顺序是对的，下标却对不上，会误判。
+    const expectedLines = exercise.lines.map(stripLinePunct);
     const blocks = shuffle(exercise.lines.map((line, index) => ({ line, index })));
     let submitted = false;
     container.innerHTML = `
@@ -369,8 +372,11 @@ export class QuestionRenderer {
       bank.querySelectorAll(".poem-order-block").forEach(block => {
         block.disabled = true;
       });
-      const correct = targets.every((target, index) =>
-          Number(target.querySelector(".poem-order-block")?.dataset.blockIndex) === index);
+      const correct = targets.every((target, index) => {
+        const placedLine = target.querySelector(".poem-order-block")?.textContent;
+        return placedLine !== undefined &&
+            stripLinePunct(placedLine) === expectedLines[index];
+      });
       this.showAnswerFeedback(container, correct, `正确顺序：${exercise.lines.join("，")}`, onAnswer);
     });
   }

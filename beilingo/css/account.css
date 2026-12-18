@@ -1,0 +1,238 @@
+/* ==================================================================
+   账号系统（增量样式，独立于 style.css）
+   ================================================================== */
+
+/* ---------- 账号引导弹层 ---------- */
+.account-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 24px 16px;
+  background: rgb(32 29 24 / 55%);
+  backdrop-filter: blur(6px);
+}
+
+.account-gate-card {
+  position: relative;
+  width: min(100%, 420px);
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 30px 30px 26px;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 24px 70px rgb(32 29 24 / 22%);
+}
+
+.account-gate-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  min-height: 36px;
+  border: 0;
+  padding: 0 8px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+}
+.account-gate-close:hover { color: var(--ink); }
+
+.account-gate-brand {
+  margin: 0 0 8px;
+  color: var(--red-dark);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.account-gate-title {
+  margin: 0 0 8px;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 27px;
+  letter-spacing: .04em;
+}
+.account-gate-subtitle {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.account-tab {
+  min-height: 42px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  background: transparent;
+  font-size: 15px;
+  font-weight: 650;
+}
+.account-tab.is-active {
+  border-bottom-color: var(--red);
+  color: var(--red-dark);
+}
+
+.account-form { display: grid; gap: 14px; }
+.account-field { display: grid; gap: 6px; }
+.account-field > span { font-size: 13px; font-weight: 650; }
+.account-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 15px;
+}
+.account-field input::placeholder { color: #aaa49a; }
+.account-field input:focus { border-color: #c78270; outline: none; box-shadow: 0 0 0 3px rgb(199 130 112 / 18%); }
+.account-display-field[hidden] { display: none; }
+
+.account-error {
+  margin: -2px 0 0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #8a2f24;
+  background: #fbe9e5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.account-error[hidden] { display: none; }
+
+.account-submit,
+.account-guest-button {
+  min-height: 46px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 650;
+  transition: transform .1s ease, background-color .15s ease, border-color .15s ease;
+}
+.account-submit {
+  border: 1px solid var(--red-dark);
+  color: #fff;
+  background: var(--red);
+}
+.account-submit:hover:not(:disabled) { background: var(--red-dark); }
+.account-submit:disabled { cursor: default; opacity: .65; }
+.account-guest-button {
+  width: 100%;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: #faf8f2;
+}
+.account-guest-button:hover { border-color: #c78270; background: #fbf3eb; }
+.account-submit:active:not(:disabled),
+.account-guest-button:active { transform: scale(.99); }
+
+.account-gate-divider {
+  position: relative;
+  margin: 18px 0;
+  height: 1px;
+  background: var(--line);
+  text-align: center;
+}
+.account-gate-divider span {
+  position: relative;
+  top: -9px;
+  padding: 0 10px;
+  color: var(--muted);
+  background: var(--card);
+  font-size: 12px;
+}
+.account-gate-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ---------- 常驻账号入口 ---------- */
+.account-chip {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  border: 1px solid var(--red-dark);
+  border-radius: 50%;
+  color: #fff;
+  background: var(--red);
+  box-shadow: 0 4px 14px rgb(32 29 24 / 18%);
+  font-size: 16px;
+  font-weight: 700;
+}
+.account-chip:hover { background: var(--red-dark); }
+.account-chip.is-guest {
+  border-color: var(--line);
+  color: var(--muted);
+  background: var(--card);
+}
+.account-chip.is-guest:hover { color: var(--ink); border-color: #c78270; }
+
+.account-menu {
+  position: fixed;
+  top: 58px;
+  right: 14px;
+  z-index: 1000;
+  width: 230px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--card);
+  box-shadow: 0 12px 34px rgb(32 29 24 / 18%);
+}
+.account-menu-head { display: grid; gap: 3px; margin-bottom: 10px; }
+.account-menu-head strong { font-size: 15px; overflow-wrap: anywhere; }
+.account-menu-head span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.account-menu-progress {
+  margin: 4px 0 12px;
+  border-radius: 7px;
+  padding: 7px 9px;
+  color: var(--green);
+  background: #eef4ef;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.account-menu-actions { display: grid; gap: 8px; }
+.account-menu-button {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: var(--ink);
+  background: #faf8f2;
+  font-size: 14px;
+  font-weight: 600;
+}
+.account-menu-button:hover { border-color: #c78270; background: #fbf3eb; }
+.account-menu-button.is-primary {
+  border-color: var(--red-dark);
+  color: #fff;
+  background: var(--red);
+}
+.account-menu-button.is-primary:hover { background: var(--red-dark); }
+
+@media (max-width: 520px) {
+  .account-gate-card { padding: 26px 20px 22px; }
+  .account-gate-title { font-size: 24px; }
+  .account-chip { top: 8px; right: 8px; width: 36px; height: 36px; min-height: 36px; font-size: 14px; }
+  .account-menu { top: 50px; right: 8px; width: min(230px, calc(100vw - 16px)); }
+}

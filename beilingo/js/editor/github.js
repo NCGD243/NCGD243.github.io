@@ -220,6 +220,97 @@ export async function saveJsonFile(token, poemEntry, fileName, data, sha, messag
   return { ...result, mode: "remote", path: entryPath(poemEntry, fileName) };
 }
 
+/** 读取题库索引 poems.json。 */
+export async function loadPoemIndex(token) {
+  const path = `${REPO.dataPath}/poems.json`;
+  if (IS_LOCAL) {
+    const payload = await localRequest("/__editor__/read", {
+      method: "POST",
+      body: JSON.stringify({ path })
+    });
+    return { data: payload.data, sha: null, path };
+  }
+  const payload = await request(token, `${repoBase()}/contents/${encodeURI(path)}?ref=${REPO.branch}`);
+  if (payload.encoding !== "base64" || typeof payload.content !== "string") {
+    throw new GitHubError("poems.json 内容编码异常，无法编辑。", { code: "encoding" });
+  }
+  let data;
+  try { data = JSON.parse(decodeBase64(payload.content)); }
+  catch { throw new GitHubError("poems.json 不是合法的 JSON。", { code: "bad-json" }); }
+  return { data, sha: payload.sha, path };
+}
+
+/** 保存题库索引 poems.json（新增/删除诗时使用）。 */
+export async function savePoemIndex(token, data, sha, message) {
+  const path = `${REPO.dataPath}/poems.json`;
+  if (IS_LOCAL) {
+    const payload = await localRequest("/__editor__/write", {
+      method: "POST",
+      body: JSON.stringify({ path, data })
+    });
+    return { mode: "local", ...payload };
+  }
+  const content = `${JSON.stringify(data, null, 2)}\n`;
+  const body = { message, content: encodeBase64(content), branch: REPO.branch };
+  if (sha) body.sha = sha;
+  const payload = await request(token, `${repoBase()}/contents/${encodeURI(path)}`, {
+    method: "PUT",
+    body
+  });
+  return {
+    mode: "remote",
+    path,
+    sha: payload?.content?.sha ?? null,
+    commitUrl: payload?.commit?.html_url ?? null
+  };
+}
+
+/** 删除一首诗的 poem.json / exercise.json。本地模式也删除空目录。 */
+export async function deletePoemData(token, poemEntry) {
+  if (IS_LOCAL) {
+    const results = [];
+    for (const fileName of ["poem.json", "exercise.json"]) {
+      const path = entryPath(poemEntry, fileName);
+      try {
+        results.push(await localRequest("/__editor__/delete", {
+          method: "POST",
+          body: JSON.stringify({ path })
+        }));
+      } catch (error) {
+        // 找不到文件本身就等于已删除：继续处理另一份文件，并最终移除索引。
+        if (error?.code === "not-found") {
+          results.push({ path, deleted: false, missing: true });
+          continue;
+        }
+        throw error;
+      }
+    }
+    return { mode: "local", results };
+  }
+  const results = [];
+  for (const fileName of ["poem.json", "exercise.json"]) {
+    const path = entryPath(poemEntry, fileName);
+    let current;
+    try {
+      current = await request(token, `${repoBase()}/contents/${encodeURI(path)}?ref=${REPO.branch}`);
+    } catch (error) {
+      if (error?.code === "not-found") continue;
+      throw error;
+    }
+    if (!current?.sha) continue;
+    await request(token, `${repoBase()}/contents/${encodeURI(path)}`, {
+      method: "DELETE",
+      body: {
+        message: `chore(题库): 删除《${poemEntry.name}》数据`,
+        sha: current.sha,
+        branch: REPO.branch
+      }
+    });
+    results.push(path);
+  }
+  return { mode: "remote", results };
+}
+
 /** 让用户手动指定/纠正仓库，存进 localStorage 后下次自动沿用 */
 export function saveRepoConfig({ owner, repo, branch, repoDir }) {
   const normalized = {
