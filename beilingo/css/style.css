@@ -207,6 +207,7 @@ h1, h2, p { margin-top: 0; }
 .poem-card-level { color: var(--muted); font-size: 14px; letter-spacing: .08em; }
 .poem-card-title { font-family: "Songti SC", "SimSun", serif; font-size: 32px; }
 .poem-card-complete { border-radius: 999px; padding: 4px 10px; color: #285f39; background: #edf6eb; font-size: 13px; font-weight: 700; }
+.poem-card-in-progress { border-radius: 999px; padding: 4px 10px; color: #8a5a18; background: #fbf0d7; font-size: 13px; font-weight: 700; }
 .poem-card-info {
   position: absolute;
   z-index: 2;
@@ -233,6 +234,81 @@ h1, h2, p { margin-top: 0; }
 .poem-card-author { color: var(--muted); }
 .poem-card-lines { max-height: 180px; overflow: auto; white-space: pre-line; }
 .poem-card-action { margin-top: 8px; color: var(--red); font-weight: 700; }
+
+/* ---------- 记忆衰减：标签右侧渐变色带 / 了无痕 / 警告小人 ---------- */
+.poem-card-status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.decay-strip-track {
+  display: inline-flex;
+  align-items: center;
+  width: 108px;
+  height: 12px;
+  border: 1px solid rgb(58 48 31 / 16%);
+  border-radius: 999px;
+  background: rgb(58 48 31 / 4%);
+  overflow: hidden;
+  vertical-align: middle;
+}
+/* 左白右主题色；clip-path 从右侧削短，但渐变本身仍按原长度映射 */
+.decay-strip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffffff 0%, var(--red) 100%);
+  transition: clip-path .6s linear;
+}
+.poem-card-vanished {
+  border-radius: 999px;
+  padding: 2px 9px;
+  color: var(--muted);
+  background: rgb(119 115 106 / 10%);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+.poem-card-vanished[hidden], .m-vanished[hidden] { display: none; }
+.decay-warning-layer { position: fixed; inset: 0; z-index: 800; pointer-events: none; }
+.decay-mascot {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: auto;
+  filter: drop-shadow(0 8px 16px rgb(58 48 31 / 16%));
+}
+.decay-mascot:hover .decay-mascot-bubble { border-color: var(--red); background: #fff1d4; }
+.decay-mascot-sprite { display: inline-flex; animation: decay-mascot-float 2.4s ease-in-out infinite; }
+.decay-mascot-bubble {
+  display: grid;
+  gap: 2px;
+  border: 1.5px solid #d9a05a;
+  border-radius: 14px;
+  padding: 7px 11px;
+  color: #5a3a12;
+  background: #fff8e8;
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+}
+.decay-mascot-bubble strong { font-size: 12.5px; }
+.decay-mascot-poem { color: var(--red-dark); font-size: 11px; font-weight: 700; }
+.decay-mascot.is-pop { animation: decay-mascot-pop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes decay-mascot-pop {
+  from { opacity: 0; transform: translateY(14px) scale(.7); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes decay-mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
 .home-intro { color: var(--muted); line-height: 1.8; }
 .home-filter-status { margin: 18px 0 0; color: var(--muted); font-size: 14px; text-align: right; }
 .home-load-status { color: var(--red-dark); text-align: center; }
@@ -295,7 +371,7 @@ h1, h2, p { margin-top: 0; }
 .lesson-card.is-complete { border-color: #9bb8a1; color: var(--green); background: #f4f8f2; }
 .lesson-card:disabled { cursor: not-allowed; opacity: .58; }
 .lesson-icon { font-size: 24px; }
-.next-stage-button { display: block; margin: 24px 0 0 auto; }
+.next-stage-button { display: block; margin: 24px auto 0 auto; }
 .lesson-panel {
   display: flex;
   height: calc(100vh + 100px);
@@ -364,7 +440,12 @@ h1, h2, p { margin-top: 0; }
 .question .answer-button { width: fit-content; align-self: flex-end; margin: 14px 0 0 auto; }
 .recite-answer-row { display: flex; align-items: stretch; gap: 8px; margin: 12px 0; }
 .recite-answer { display: flex; min-width: 0; min-height: 58px; flex: 1; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; margin: 0; border: 1px solid #cfc6b4; border-radius: 12px; padding: 8px; background: white; font-size: 24px; }
-.recite-selected-character { min-height: 40px; min-width: 36px; border: 0; border-radius: 6px; padding: 2px 6px; background: #f6dfd4; font-family: "Songti SC", "SimSun", serif; font-size: 22px; }
+.recite-selected-character { min-height: 40px; min-width: 36px; border: 0; border-radius: 6px; padding: 2px 6px; background: #f6dfd4; font-family: "Songti SC", "SimSun", serif; font-size: 22px; cursor: grab; touch-action: none; }
+.recite-selected-character.is-drag-placeholder { color: transparent; background: transparent; border: 1px dashed #b8a99a; box-shadow: none; cursor: grabbing; }
+.recite-drag-ghost { position: fixed; top: 0; left: 0; z-index: 9999; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; padding: 2px 6px; background: #f6dfd4; font-family: "Songti SC", "SimSun", serif; font-size: 22px; line-height: 1; cursor: grabbing; pointer-events: none; touch-action: none; box-shadow: 0 8px 20px rgba(77, 53, 43, .28); }
+.recite-selected-character.is-drop-before { box-shadow: inset 3px 0 #a64235; }
+.recite-selected-character.is-drop-after { box-shadow: inset -3px 0 #a64235; }
+.recite-drag-hint { margin: -6px 0 8px; color: var(--muted); font-size: 13px; text-align: center; }
 .character-sea { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin: 14px auto; }
 .character-tile { min-width: 0; min-height: 0; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #faf8f2; font-family: "Songti SC", "SimSun", serif; font-size: 20px; }
 .character-tile:disabled { visibility: hidden; }
@@ -380,7 +461,7 @@ h1, h2, p { margin-top: 0; }
 .dialog-actions { display: grid; gap: 10px; }
 .secondary-button { color: var(--muted); background: #eee9df; }
 .finish-card { max-width: 580px; margin: 40px auto; padding: 42px 24px; text-align: center; }
-.finish-card .return-button { display: block; margin-left: auto; }
+.finish-card .return-button { display: block; margin: auto; }
 .finish-mark { color: var(--red); font-size: 54px; }
 .finish-card h1 { margin: 10px 0; font-family: "Songti SC", "SimSun", serif; font-size: 34px; }
 .finish-card > p:not(.eyebrow) { margin: 0 auto 24px; color: var(--muted); line-height: 1.8; }
@@ -880,6 +961,119 @@ body.is-editor .learning-layout.is-home .app-shell {
 .editor-toolbar .primary-button { padding: 6px 16px; font-size: 14px; border-radius: 10px; }
 .editor-link { display: inline-flex; align-items: center; padding: 0 4px; color: var(--muted); font-size: 13px; text-decoration: underline; }
 .editor-link:hover { color: var(--red-dark); }
+.editor-transfer-backdrop {
+  position: fixed;
+  z-index: 8;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(32 29 24 / 48%);
+}
+.editor-transfer-backdrop[hidden] { display: none; }
+.editor-transfer-dialog {
+  display: grid;
+  width: min(100%, 760px);
+  max-height: min(92vh, 92dvh);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 18px 50px rgb(32 29 24 / 28%);
+}
+.editor-transfer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 12px;
+}
+.editor-transfer-header h2 { margin: 0 0 4px; font-family: "Songti SC", "SimSun", serif; }
+.editor-transfer-header p { margin-bottom: 0; }
+.editor-transfer-header .editor-transfer-close { min-width: 40px; }
+.editor-transfer-content { display: grid; min-height: 0; gap: 12px; overflow-y: auto; padding: 8px 24px 18px; }
+.editor-transfer-content textarea.editor-input { min-height: 130px; font-family: Consolas, "Microsoft YaHei", monospace; font-size: 13px; }
+.editor-transfer-export { background: #f8f6f0 !important; }
+.editor-transfer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.editor-transfer-actions button,
+.editor-transfer-footer button { min-height: 40px; padding: 7px 12px; font-size: 13px; }
+.editor-transfer-file { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.editor-transfer-file input { max-width: 100%; }
+.editor-transfer-status { min-height: 1.4em; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.editor-transfer-status.is-error { color: #8f3329; }
+.editor-transfer-status.is-success { color: #285f39; }
+.editor-transfer-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--line); padding: 12px 24px 16px; }
+
+/* ---------- 诗篇索引（poems.json）编辑窗口 ---------- */
+.editor-index-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.editor-index-toolbar > button { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+.editor-index-file { margin-left: auto; }
+.editor-index-textarea { min-height: 280px !important; resize: vertical; line-height: 1.55; }
+.editor-index-validation {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #f8f6f0;
+  color: #285f39;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.editor-index-validation p { margin: 0; }
+.editor-index-validation ul { max-height: 120px; margin: 0; overflow-y: auto; padding-left: 20px; }
+.editor-index-validation.is-error { border-color: #e3b7ae; background: #fdf1ee; color: #8f3329; }
+
+/* ---------- 诗篇索引可视化（GUI）编辑窗口 ---------- */
+.editor-index-gui-dialog { width: min(100%, 980px); }
+.editor-index-gui-body { display: grid; gap: 12px; }
+.editor-index-gui-filter { display: flex; align-items: center; gap: 10px; }
+.editor-index-gui-filter .editor-field-label { white-space: nowrap; }
+.editor-index-gui-filter-input { flex: 1 1 auto; min-height: 38px; }
+.editor-index-gui-groups { display: grid; gap: 12px; }
+.editor-index-gui-group {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: #fdfbf6;
+}
+.editor-index-gui-group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.editor-index-gui-level-input { width: 140px; min-height: 36px; font-weight: 700; }
+.editor-index-gui-group-count { color: var(--muted); font-size: 12px; }
+.editor-index-gui-group-actions, .editor-index-gui-row-actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.editor-index-gui-group-actions .text-button,
+.editor-index-gui-row-actions .text-button { min-height: 30px; min-width: 30px; padding: 2px 6px; font-size: 12px; }
+.editor-index-gui-rows { display: grid; gap: 6px; }
+.editor-index-gui-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1.6fr) minmax(90px, 0.6fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.editor-index-gui-order { color: var(--muted); font-size: 12px; text-align: right; }
+.editor-index-gui-row .editor-input { min-height: 34px; padding: 5px 8px; font-size: 13px; }
+.editor-index-gui-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.editor-index-gui-add-row .editor-input { min-height: 34px; padding: 5px 8px; font-size: 13px; }
+.editor-index-gui-new-name { flex: 1 1 160px; }
+.editor-index-gui-new-type { width: 110px; }
+.editor-index-gui-add-level {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+.editor-index-gui-add-level .editor-input { flex: 1 1 200px; min-height: 36px; }
+.editor-index-gui-empty { margin: 10px 0; color: var(--muted); font-size: 13px; text-align: center; }
 
 .editor-workspace {
   display: grid;
@@ -1279,6 +1473,9 @@ body.is-editor .learning-layout.is-home .app-shell {
   .editor-header-actions { width: 100%; justify-content: space-between; }
   .editor-user { max-width: calc(100% - 130px); }
   .editor-header .text-button { padding: 6px 8px; }
+  .editor-index-file { margin-left: 0; }
+  .editor-index-gui-row { grid-template-columns: minmax(0, 1fr) minmax(72px, 0.5fr) auto; }
+  .editor-index-gui-order { display: none; }
   .editor-toolbar { padding: 10px 12px; }
   .editor-toolbar-actions { width: 100%; justify-content: flex-end; }
   .editor-toolbar-actions .editor-link { margin-right: auto; }
@@ -1417,3 +1614,25 @@ body.is-editor .learning-layout.is-home .app-shell {
 
 /* 弹层定位的参照物 */
 .editor-shell { position: relative; }
+
+/* ==================== XP 系统 ==================== */
+.home-topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.xp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 14px;
+  background: var(--card);
+  color: var(--red-dark);
+  font-size: 13px;
+}
+.xp-badge-label { opacity: .65; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.xp-badge-total { font-size: 17px; font-variant-numeric: tabular-nums; }
+.xp-badge-level { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.xp-badge-bar { display: block; width: 44px; height: 4px; border-radius: 99px; background: #e8dfd0; overflow: hidden; }
+.xp-badge-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--red); }
+.finish-xp { margin-top: 12px !important; color: var(--red-dark) !important; font-weight: 650; }
+.finish-xp.is-repeat { color: var(--muted) !important; font-weight: 400; }

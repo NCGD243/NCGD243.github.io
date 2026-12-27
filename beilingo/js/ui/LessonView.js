@@ -4,6 +4,8 @@ import { QuestionRenderer } from "./QuestionRenderer.js";
 import { QuitDialog } from "./QuitDialog.js";
 import { createCompletionDialog } from "./CompletionDialog.js";
 import { escapeHtml } from "../utils/html.js";
+import { awardXP } from "../xp/XPStore.js";
+import { recordPoemFinish } from "../decay/DecayStore.js";
 
 export class LessonView {
   constructor(root, userState, sectionId, lessonIndex, onExit) {
@@ -84,6 +86,7 @@ export class LessonView {
     this.renderer.restorePoemPanel();
     this.closePoemPanel();
     const section = this.user.sections[this.sectionId];
+    const poemId = this.user.poemId;
     section.markLessonComplete(this.lessonIndex);
     Storage.save(this.user);
     this.active = false;
@@ -91,6 +94,23 @@ export class LessonView {
     const poemComplete = this.user.curriculum.sections.every(({ id }) =>
       this.user.sections[id]?.allCompleted === true
     );
+
+    // 记忆衰减：首次背完开始计时；已背完的诗再做课程即视为复习，彩条回满、衰减变慢一档。
+    recordPoemFinish(this.user.poemEntry, poemComplete);
+
+    // XP 发放与展示：同一目标只奖励一次，复习不会重复获取。
+    const gains = [];
+    const lessonXP = awardXP("lesson", `${poemId}:${this.sectionId}:${this.lessonIndex}`);
+    if (lessonXP) gains.push(`本课 +${lessonXP} XP`);
+    if (complete) {
+      const sectionXP = awardXP("section", `${poemId}:${this.sectionId}`);
+      if (sectionXP) gains.push(`阶段 +${sectionXP} XP`);
+    }
+    if (poemComplete) {
+      const poemXP = awardXP("poem", poemId);
+      if (poemXP) gains.push(`全诗 +${poemXP} XP`);
+    }
+
     const completionMessage = complete
       ? poemComplete ? "太棒了！这首诗的所有课程已完成。" : "太棒了！下一阶段现已开放。"
       : "做得很好，下一课已经解锁。";
@@ -101,6 +121,9 @@ export class LessonView {
           section.id === this.sectionId)?.name ?? "")}</p>
         <h1>${complete ? "阶段全部完成！" : `第 ${this.lessonIndex + 1} 课完成！`}</h1>
         <p>${completionMessage}</p>
+        ${gains.length
+          ? `<p class="finish-xp">获得 ${escapeHtml(gains.join(" · "))}</p>`
+          : `<p class="finish-xp is-repeat">复习完成，本次无新增 XP</p>`}
         <button class="primary-button return-button" type="button">返回课程</button>
       </section>
     `;

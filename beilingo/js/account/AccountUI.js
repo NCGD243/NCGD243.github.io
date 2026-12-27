@@ -12,6 +12,7 @@ import {
   switchToGuest,
   getProgressSummary
 } from "./AccountStore.js";
+import { StatusBar } from "./StatusBar.js";
 
 const GATE_ID = "account-gate";
 const CHIP_ID = "account-chip";
@@ -34,36 +35,28 @@ class AccountUI {
   }
 
   mount() {
-    this.mountChip();
-    if (needsGate()) this.openGate(false);
-  }
-
-  /* ---------------------------------------------------------------- */
-  /* 常驻账号入口                                                      */
-  /* ---------------------------------------------------------------- */
-
-  mountChip() {
-    const chip = document.createElement("button");
-    chip.id = CHIP_ID;
-    chip.type = "button";
-    chip.className = "account-chip";
-    chip.addEventListener("click", event => {
-      event.stopPropagation();
-      this.toggleMenu();
-    });
+    this.statusBar = new StatusBar({ onAccountClick: () => this.toggleMenu() });
+    this.statusBar.mount();
+    this.chip = document.getElementById(CHIP_ID);
     document.addEventListener("click", () => this.closeMenu());
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") this.closeMenu();
     });
-    document.body.appendChild(chip);
-    this.chip = chip;
     this.updateChip();
+    if (needsGate()) this.openGate(false);
   }
 
+  /* ---------------------------------------------------------------- */
+  /* 常驻账号入口（位于上侧状态栏右侧）                                 */
+  /* ---------------------------------------------------------------- */
+
   updateChip() {
+    if (!this.chip) return;
     const isUser = this.session?.type === "user";
     const label = isUser ? (this.session.displayName || this.session.username) : "游客";
-    this.chip.textContent = [...String(label)][0]?.toUpperCase() || "游";
+    this.chip.querySelector(".account-chip-avatar").textContent =
+      [...String(label)][0]?.toUpperCase() || "游";
+    this.chip.querySelector(".account-chip-name").textContent = label;
     this.chip.title = isUser ? `${label} · 点击管理账号` : "游客模式 · 点击登录或注册";
     this.chip.setAttribute("aria-label", this.chip.title);
     this.chip.classList.toggle("is-guest", !isUser);

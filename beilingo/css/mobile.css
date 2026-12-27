@@ -1,0 +1,248 @@
+/* ==================================================================
+   移动端 UI 主题（增量层，仅 ≤600px 生效，桌面端零改动）
+   遵循 Mobile UI Design System：24 Design Tokens / 轻量 iOS 风 / 品牌朱砂
+   加载顺序：style.css → account.css → mobile.css
+   ================================================================== */
+
+@media (max-width: 600px) {
+  :root {
+    --primary: #B8503F;
+    --primary-soft: #FBEDE8;
+    --primary-deep: #963B2D;
+    --primary-grad-1: #CF705D;
+    --bg: #F4F6FB;
+    --card: #FFFFFF;
+    --text-main: #1C2333;
+    --text-sub: #8A93A6;
+    --text-light: #B4BCCB;
+    --success: #34C77B;
+    --warning: #FF9F43;
+    --danger: #FF6B6B;
+    --success-soft: #E9FAF1;
+    --warning-soft: #FFF4E5;
+    --danger-soft: #FFECEC;
+    --surface-mute: #F1F3F8;
+    --line: #F2F4F9;
+    --track: #E9EDF5;
+    --switch-off: #E3E7EF;
+    --radius: 16px;
+    --radius-sm: 12px;
+    --radius-pill: 999px;
+    --shadow: 0 6px 20px rgba(46,70,130,0.06);
+    --shadow-primary: 0 10px 26px rgba(184,80,63,0.26);
+    --font-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+
+    /* 将原站语义变量映射到新 token，保证旧样式自动继承移动端配色 */
+    --ink: var(--text-main);
+    --muted: var(--text-sub);
+    --paper: var(--bg);
+    --red: var(--primary);
+    --red-dark: var(--primary-deep);
+    --green: var(--success);
+    --status-bar-h: 48px;
+  }
+
+  body {
+    padding: calc(var(--status-bar-h) + 14px) 20px 32px;
+    background: var(--bg);
+    font-family: var(--font-ui);
+  }
+  body.is-fixed-view, body.is-lesson { padding: 0; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  /* ---------- 顶栏与首页 ---------- */
+  .status-bar {
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .status-xp { border-color: transparent; background: var(--primary-soft); color: var(--primary); }
+  .account-chip { border-color: var(--line); }
+  .account-chip.is-guest .account-chip-avatar { background: var(--surface-mute); }
+  .site-header { margin: 0 0 18px; text-align: left; }
+  .site-header h1, .page-heading h1 {
+    margin-bottom: 6px;
+    font-family: var(--font-ui);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .eyebrow { margin-bottom: 4px; color: var(--primary); font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+  .home-intro { margin-bottom: 0; font-size: 12px; color: var(--text-sub); }
+  .home-topbar { justify-content: space-between; text-align: left; }
+  .home-edit-button {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    gap: 6px;
+    border-radius: var(--radius-pill);
+    padding: 4px 12px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .home-edit-icon { font-size: 14px; }
+  .home-edit-label { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* 年级筛选：横向 chips */
+  .grade-sidebar { position: static; margin: 0 0 12px; border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; }
+  .grade-sidebar-title { display: none; }
+  .grade-filter-list { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: none; }
+  .grade-filter-list::-webkit-scrollbar { display: none; }
+  .grade-filter-button {
+    flex: 0 0 auto;
+    justify-content: center;
+    min-height: 30px;
+    border-radius: var(--radius-pill);
+    padding: 3px 12px;
+    background: var(--card);
+    color: var(--text-sub);
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .grade-filter-button:hover { background: var(--card); }
+  .grade-filter-button.is-active { background: var(--primary); color: var(--card); font-weight: 600; }
+  .grade-filter-count { margin-left: 4px; font-size: 11px; color: inherit; opacity: .7; }
+
+  /* 搜索与状态筛选 */
+  .poem-search-controls { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 14px; }
+  .poem-search-field span, .poem-completion-field span { display: none; }
+  .poem-search-input, .poem-completion-filter {
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    background: var(--surface-mute);
+    color: var(--text-main);
+    font-size: 14px;
+  }
+  .poem-search-input:focus, .poem-completion-filter:focus {
+    border-color: var(--primary);
+    background: var(--card);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+    outline: 0;
+  }
+
+  /* 诗篇卡片：主次分明、统一圆角与轻阴影 */
+  .poem-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .poem-card {
+    min-height: 0;
+    gap: 8px;
+    border: 0;
+    border-radius: var(--radius);
+    padding: 16px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .poem-card:hover { transform: none; border-color: transparent; box-shadow: var(--shadow); }
+  .poem-card:active { background: var(--bg); }
+  .poem-card-level { color: var(--text-sub); font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+  .poem-card-title { font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+  .poem-card-complete, .poem-card-in-progress {
+    border-radius: var(--radius-pill);
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .poem-card-complete { color: var(--success); background: var(--success-soft); }
+  .poem-card-in-progress { color: var(--primary); background: var(--primary-soft); }
+  .poem-card-action { color: var(--primary); font-size: 13px; font-weight: 600; }
+  .poem-card-info { display: none; }
+  .home-filter-status { margin-top: 14px; color: var(--text-sub); font-size: 12px; text-align: left; }
+  .home-empty { padding: 24px 0; color: var(--text-sub); font-size: 13px; text-align: center; }
+
+  /* ---------- 阶段 / 课程 ---------- */
+  .section-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .section-card, .lesson-panel, .finish-card { border: 0; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .section-card { min-height: 0; padding: 16px; }
+  .section-number {
+    display: inline-block;
+    border-radius: var(--radius-pill);
+    padding: 3px 8px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .section-card h2 { margin: 10px 0 4px; font-family: var(--font-ui); font-size: 18px; font-weight: 700; }
+  .section-detail { min-height: 0; margin-bottom: 10px; font-size: 12px; color: var(--text-sub); }
+  .section-status { margin-bottom: 10px; font-size: 13px; font-weight: 600; }
+  .is-complete .section-status { color: var(--success); }
+  .locked-note { margin-top: 8px; color: var(--text-sub); font-size: 12px; }
+  .section-progress { margin-top: 10px; }
+  .progress-track { height: 6px; border-radius: var(--radius-pill); background: var(--track); }
+  .progress-track span { border-radius: var(--radius-pill); background: var(--primary); }
+
+  .primary-button, .secondary-button, .play-button {
+    min-height: 48px;
+    border-radius: var(--radius-pill);
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .primary-button { background: var(--primary); box-shadow: var(--shadow-primary); }
+  .primary-button:hover:not(:disabled), .primary-button:active:not(:disabled) { background: var(--primary-deep); }
+  .primary-button[disabled] { background: var(--track); color: var(--text-light); opacity: 1; box-shadow: none; }
+  .secondary-button { background: var(--primary-soft); color: var(--primary); }
+  .text-button { color: var(--primary); font-size: 14px; font-weight: 600; }
+  .back-button { margin-bottom: 10px; padding: 6px 0; }
+  .page-heading { margin: 0 0 16px; }
+  .page-heading > p:last-child { font-size: 12px; color: var(--text-sub); }
+
+  .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lesson-card {
+    min-height: 128px;
+    gap: 6px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .lesson-card.is-unlocked { border: 1px solid var(--primary); }
+  .lesson-card.is-complete { border: 0; color: var(--success); background: var(--success-soft); }
+  .lesson-card small { font-size: 11px; }
+  .lesson-icon { font-size: 22px; }
+  .next-stage-button { margin-top: 18px; }
+
+  /* ---------- 练习题 ---------- */
+  .lesson-panel { padding: calc(var(--status-bar-h) + 16px) 20px 28px; }
+  .close-button { color: var(--text-sub); font-size: 26px; }
+  .question-instruction { font-size: 12px; color: var(--text-sub); }
+  .question-prompt { font-size: 22px; font-weight: 700; line-height: 1.6; }
+  .pinyin { margin: 16px 0 8px; color: var(--primary); font-size: 20px; }
+  .poem-line { font-size: clamp(30px, 8vw, 40px); }
+  .options { gap: 10px; }
+  .option-button {
+    min-height: 54px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .option-button:active:not(:disabled) { background: var(--primary-soft); }
+  .option-button.is-correct { border-color: var(--success); color: var(--success); background: var(--success-soft); }
+  .option-button.is-wrong { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+  .recite-answer { border-radius: var(--radius-sm); border-color: var(--track); }
+  .recite-selected-character { background: var(--primary-soft); color: var(--primary-deep); }
+  .recite-drag-ghost { background: var(--primary-soft); color: var(--primary-deep); }
+  .recite-selected-character.is-drop-before { box-shadow: inset 3px 0 var(--primary); }
+  .recite-selected-character.is-drop-after { box-shadow: inset -3px 0 var(--primary); }
+  .character-tile { border-radius: 10px; background: var(--card); }
+  .feedback { border-radius: var(--radius-sm); font-size: 13px; }
+  .feedback.is-correct { color: var(--success); background: var(--success-soft); }
+  .feedback.is-wrong { color: var(--danger); background: var(--danger-soft); }
+  .mistake-badge { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); font-size: 11px; }
+
+  /* ---------- 弹窗与完成卡 ---------- */
+  .quit-dialog { border-radius: var(--radius); box-shadow: var(--shadow); }
+  .finish-card { margin: 20px auto; padding: 28px 20px; }
+  .finish-card h1 { font-family: var(--font-ui); font-size: 24px; font-weight: 700; }
+  .finish-mark { color: var(--primary); }
+  .finish-xp { color: var(--primary); font-weight: 600; }
+}

@@ -1,6 +1,107 @@
 /* ==================================================================
-   账号系统（增量样式，独立于 style.css）
+   账号系统 + 上侧状态栏（增量样式，独立于 style.css）
    ================================================================== */
+
+:root { --status-bar-h: 52px; }
+
+/* ---------- 上侧常驻状态栏 ---------- */
+.status-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 900;
+  height: var(--status-bar-h);
+  border-bottom: 1px solid var(--line);
+  background: rgb(255 253 248 / 94%);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgb(58 48 31 / 6%);
+}
+.status-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: min(100%, 1220px);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+.status-brand { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; min-width: 0; }
+.status-brand-seal {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--red);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+.status-brand-text { display: grid; gap: 1px; }
+.status-brand-text strong { font-size: 14px; letter-spacing: .06em; line-height: 1.2; }
+.status-brand-text span { color: var(--muted); font-size: 10px; letter-spacing: .04em; line-height: 1.2; }
+.status-brand img {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  display: block;
+  object-fit: contain;
+}
+.status-metrics { display: flex; align-items: center; gap: 14px; margin-left: auto; min-width: 0; }
+.status-xp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: var(--red-dark);
+  background: #faf6ec;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.status-xp-level { font-weight: 700; }
+.status-xp-numbers { font-variant-numeric: tabular-nums; }
+.status-xp-numbers strong { font-size: 15px; }
+.status-xp-bar { display: block; width: 48px; height: 5px; border-radius: 99px; background: #e8dfd0; overflow: hidden; }
+.status-xp-fill { display: block; height: 100%; border-radius: inherit; background: var(--red); transition: width .3s ease; }
+.status-xp-next { color: var(--muted); font-size: 11px; }
+.status-divider { width: 1px; height: 20px; background: var(--line); }
+.status-progress { display: inline-flex; align-items: baseline; gap: 5px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.status-progress-value { color: var(--green); font-size: 14px; font-variant-numeric: tabular-nums; }
+.status-account-slot { flex: 0 0 auto; }
+
+/* 状态栏占据顶部后，给原有视图让出同等高度 */
+body.has-status-bar { padding-top: var(--status-bar-h); }
+/* 首页已有独立 XP 徽章时隐藏，避免与状态栏重复 */
+body.has-status-bar .home-topbar .xp-badge { display: none; }
+body.has-status-bar .learning-layout:not(.is-home),
+body.has-status-bar .learning-layout.is-lesson,
+body.has-status-bar .learning-layout.is-lesson .app-shell,
+body.has-status-bar .learning-layout.is-lesson .lesson-panel,
+body.has-status-bar .learning-layout:not(.is-home):not(.is-lesson) .app-shell,
+body.has-status-bar .learning-layout.is-lesson.is-poem-open .poem-panel,
+body.has-status-bar .learning-layout.is-lesson.is-poem-open .app-shell,
+body.has-status-bar .learning-layout.is-lesson.is-poem-open .lesson-panel,
+body.is-editor.has-status-bar .learning-layout.is-home,
+body.is-editor.has-status-bar .editor-shell {
+  height: calc(100vh - var(--status-bar-h));
+  height: calc(100dvh - var(--status-bar-h));
+}
+body.has-status-bar .learning-layout.is-lesson .lesson-panel,
+body.has-status-bar .learning-layout.is-lesson.is-poem-open .lesson-panel {
+  min-height: calc(100vh - var(--status-bar-h));
+  min-height: calc(100dvh - var(--status-bar-h));
+}
+body.has-status-bar .learning-layout:not(.is-home):not(.is-lesson) .poem-panel {
+  top: var(--status-bar-h);
+  height: calc(100vh - var(--status-bar-h));
+  height: calc(100dvh - var(--status-bar-h));
+}
 
 /* ---------- 账号引导弹层 ---------- */
 .account-gate {
@@ -159,36 +260,46 @@
   text-align: center;
 }
 
-/* ---------- 常驻账号入口 ---------- */
+/* ---------- 状态栏内的账号入口 ---------- */
 .account-chip {
-  position: fixed;
-  top: 12px;
-  right: 14px;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  height: 36px;
+  min-height: 36px;
   border: 1px solid var(--red-dark);
-  border-radius: 50%;
+  border-radius: 999px;
+  padding: 0 11px 0 4px;
   color: #fff;
   background: var(--red);
-  box-shadow: 0 4px 14px rgb(32 29 24 / 18%);
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 650;
 }
 .account-chip:hover { background: var(--red-dark); }
+.account-chip-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 22%);
+  font-size: 13px;
+  font-weight: 700;
+}
+.account-chip-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-chip-caret { opacity: .75; font-size: 10px; }
 .account-chip.is-guest {
   border-color: var(--line);
-  color: var(--muted);
-  background: var(--card);
+  color: var(--ink);
+  background: #faf8f2;
 }
+.account-chip.is-guest .account-chip-avatar { color: var(--muted); background: #eae3d4; }
 .account-chip.is-guest:hover { color: var(--ink); border-color: #c78270; }
 
 .account-menu {
   position: fixed;
-  top: 58px;
+  top: calc(var(--status-bar-h) + 6px);
   right: 14px;
   z-index: 1000;
   width: 230px;
@@ -230,9 +341,21 @@
 }
 .account-menu-button.is-primary:hover { background: var(--red-dark); }
 
+@media (max-width: 760px) {
+  .status-brand-text, .status-xp-next, .status-progress-label { display: none; }
+}
+
 @media (max-width: 520px) {
+  :root { --status-bar-h: 48px; }
   .account-gate-card { padding: 26px 20px 22px; }
   .account-gate-title { font-size: 24px; }
-  .account-chip { top: 8px; right: 8px; width: 36px; height: 36px; min-height: 36px; font-size: 14px; }
-  .account-menu { top: 50px; right: 8px; width: min(230px, calc(100vw - 16px)); }
+  .status-bar-inner { padding: 0 10px; gap: 8px; }
+  .status-metrics { gap: 8px; }
+  .status-xp { gap: 5px; padding: 4px 9px; }
+  .status-xp-bar, .status-divider, .status-progress { display: none; }
+  .account-chip { gap: 4px; padding: 0 8px 0 3px; font-size: 12px; }
+  .account-chip-avatar { width: 26px; height: 26px; }
+  .account-chip-name { max-width: 56px; }
+  .account-chip-caret { display: none; }
+  .account-menu { top: calc(var(--status-bar-h) + 6px); right: 8px; width: min(230px, calc(100vw - 16px)); }
 }

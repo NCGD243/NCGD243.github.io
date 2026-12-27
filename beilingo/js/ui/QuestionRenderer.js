@@ -35,21 +35,6 @@ function isAutoplayBlocked(error) {
 
 /**
  * 播放一句诗的朗读。
- *
- * 播放整句预录音频 js/data/src/audio/{诗名}/{序号}.mp3 —— 一句一个文件，
- * 由 scripts/data_generation/main.py 阶段四用这句的拼音合成（多音字由拼音决定，读得准），
- * 整句一口气读完，有自然语调，不会像拼字那样一顿一顿。
- * 序号 = 该句在 s1 中第几个 read 题（exercise.json.audioIndex），从 0 开始。
- *
- * 整句音频缺失 / 解码失败时直接退回 speechSynthesis（浏览器自带朗读）。
- * 不再做「单字拼接」那一层 —— 一个字一个 mp3 拼出来的句子一顿一顿，
- * 反而不如浏览器朗读自然，已经停用。
- *
- * @param {{level?: string, name?: string} | null} poemEntry 当前诗篇
- * @param {number | undefined} lineIndex 该句在 s1 中的序号（exercise.json.audioIndex）
- * @param {string} text 诗句原文，用于降级朗读
- * @param {{auto?: boolean, pinyin?: string}} options auto=true 表示由自动朗读触发，
- *        被策略拦截时可以挂起补播
  */
 export async function playLine(poemEntry, lineIndex, text, options = {}) {
   const { auto = false } = options;
@@ -69,16 +54,14 @@ export async function playLine(poemEntry, lineIndex, text, options = {}) {
     } catch (error) {
       if (activeLineToken !== token) return;
 
-      // 自动朗读被浏览器策略拦截：这次没出声不是文件问题，等下一次用户手势再补播，
-      // 不要降级成 speechSynthesis（它同样会被策略拦，还会和 mp3 抢播放）。
       if (auto && isAutoplayBlocked(error)) {
         pendingAutoPlay = () => playLine(poemEntry, lineIndex, text, { ...options, auto: false });
         return;
       }
 
       console.warn(
-        `整句音频不可用，改用浏览器朗读：${poemEntry.name}/${lineIndex}`,
-        error
+          `整句音频不可用，改用浏览器朗读：${poemEntry.name}/${lineIndex}`,
+          error
       );
     }
   }
@@ -89,18 +72,12 @@ export async function playLine(poemEntry, lineIndex, text, options = {}) {
   speak(text);
 }
 
-/**
- * 播放一个整句音频文件，播完（或被换题打断）才 resolve。
- * Audio.play() 被自动播放策略拦截时 reject NotAllowedError；文件坏了走 error 事件。
- */
 function playWholeLine(url, token) {
   return new Promise((resolve, reject) => {
     const audio = new Audio(url);
     audio.preload = "auto";
     activeLineAudio = audio;
 
-    // 换题时 stopActiveLineAudio() 会 pause 并置空 activeLineAudio；
-    // 这里定时检查，被打断就立刻收尾，不让 Promise 挂住。
     const watchdog = setInterval(() => {
       if (activeLineToken !== token) finish();
     }, 100);
@@ -123,7 +100,6 @@ function playWholeLine(url, token) {
 }
 
 function stopActiveLineAudio() {
-  // 停掉上一句的音频，并取消仍在排队的 speechSynthesis 降级朗读
   stopSpeaking();
   pendingAutoPlay = null;
   activeLineToken = null;
@@ -234,15 +210,12 @@ export class QuestionRenderer {
     const characters = Array.from(exercise.line);
     let syllables = exercise.showPinyin ? exercise.pinyin.trim().split(/\s+/) : [];
     if (exercise.showPinyin && characters.length !== syllables.length) {
-      // 题库偶尔给出「带逗号的 line」或音节数不齐，别让整题直接崩：
-      // 对齐到字数（多则截断，少则留空），控制台留痕便于回头修数据。
       console.warn(
-        `Pinyin count ${syllables.length} does not match line length ${characters.length} ` +
-        `for ${exercise.id} (${exercise.line}); aligning for display.`
+          `Pinyin count ${syllables.length} does not match line length ${characters.length} ` +
+          `for ${exercise.id} (${exercise.line}); aligning for display.`
       );
       syllables = characters.map((_, index) => syllables[index] ?? "");
     }
-    // s1 的 read 题在加载题库时被指派了 audioIndex（对应 s1 中第几个 read 题）
     const lineIndex = exercise.audioIndex;
     const playCurrentLine = options => playLine(poemEntry, lineIndex, exercise.line, options);
     container.innerHTML = `
@@ -258,13 +231,9 @@ export class QuestionRenderer {
       <button class="play-button" type="button">🔊 朗读</button>
       <button class="primary-button answer-button" type="button">${isLast ? "完成跟读" : "下一句"}</button>
     `;
-    // 显式传 auto:false —— 直接把 playCurrentLine 当监听器会把事件对象当成 options
     container.querySelector(".play-button").addEventListener("click", () => playCurrentLine({ auto: false }));
     container.querySelector(".answer-button").addEventListener("click", () => onAnswer(true));
-    // 桌面和平板都自动朗读：进入课程前用户已经点过选诗/选课，页面手势已存在。
-    // 万一仍被自动播放策略拦住，playLine 会挂起，等下一次点击再补播，不报错。
     window.setTimeout(() => {
-      // container 是 .question 元素本身，被替换掉就说明已经换题了
       if (container.isConnected === false) return;
       playCurrentLine({ auto: true });
     }, AUTO_PLAY_DELAY_MS);
@@ -305,8 +274,6 @@ export class QuestionRenderer {
       target.setAttribute("aria-label", "诗句排序位置");
       return target;
     });
-    // 按诗句文本判分，而不是按块的下标：像《关雎》里「窈窕淑女」「参差荇菜」
-    // 多次出现，同一文本的块互换位置后视觉顺序是对的，下标却对不上，会误判。
     const expectedLines = exercise.lines.map(stripLinePunct);
     const blocks = shuffle(exercise.lines.map((line, index) => ({ line, index })));
     let submitted = false;
@@ -327,10 +294,8 @@ export class QuestionRenderer {
       submitButton.disabled = targets.some(target => !target.querySelector(".poem-order-block"));
     };
 
-    // 阅读顺序：第一个还空着的目标格
     const firstEmptyTarget = () => targets.find(target => !target.querySelector(".poem-order-block"));
 
-    // 把块移入目标格（保留块元素本身；虚线框仍在，块作为子元素放入）
     const placeBlock = (target, block) => {
       if (submitted || !target || target.querySelector(".poem-order-block")) return;
       const startRect = block.getBoundingClientRect();
@@ -340,7 +305,6 @@ export class QuestionRenderer {
       updateSubmit();
     };
 
-    // 点击字库块 -> 自动填入第一个空格
     bank.addEventListener("click", event => {
       const block = event.target.closest(".poem-order-block");
       if (!block || submitted) return;
@@ -348,7 +312,6 @@ export class QuestionRenderer {
       if (target) placeBlock(target, block);
     });
 
-    // 点击左侧面板：点已放入的块 -> 撤回字库
     targets.forEach(target => {
       target.addEventListener("click", event => {
         if (submitted) return;
@@ -383,7 +346,7 @@ export class QuestionRenderer {
 
   async renderSpell(container, exercise, onAnswer) {
     if(exercise.prompt === undefined || exercise.content === undefined || exercise.answer === undefined) {
-        throw new Error("Exercise is missing required properties");
+      throw new Error("Exercise is missing required properties");
     }
     const answerCharacters = Array.from(normalize(exercise.answer));
     container.innerHTML = `
@@ -391,7 +354,7 @@ export class QuestionRenderer {
       <p class="question-instruction">${escapeHtml(exercise.prompt)}</p>
       <p class="question-prompt">${escapeHtml(exercise.content)}</p>
       <div class="recite-answer-row">
-        <p class="recite-answer" aria-live="polite"></p>
+        <p class="recite-answer" aria-live="polite" aria-label="已填写答案"></p>
         <button class="secondary-button recite-clear" type="button">清空</button>
       </div>
       <div class="character-sea" aria-label="可选汉字"></div>
@@ -416,6 +379,8 @@ export class QuestionRenderer {
         `<button class="character-tile" type="button" data-index="${index}">${escapeHtml(character)}</button>`
     ).join("");
     const selected = [];
+    let activeDrag = null;
+    let suppressClick = false;
     const renderSelectedAnswer = () => {
       answerDisplay.replaceChildren(...selected.map(({ character }, index) => {
         const button = document.createElement("button");
@@ -423,7 +388,7 @@ export class QuestionRenderer {
         button.type = "button";
         button.dataset.index = String(index);
         button.textContent = character;
-        button.setAttribute("aria-label", `${character}，点击移除`);
+        button.setAttribute("aria-label", `${character}，拖动调整顺序，点击移除`);
         return button;
       }));
     };
@@ -440,12 +405,172 @@ export class QuestionRenderer {
       renderAnswer();
     });
     answerDisplay.addEventListener("click", event => {
+      if (suppressClick) return;
       const index = Number(event.target.dataset.index);
       if (!Number.isInteger(index) || !selected[index]) return;
       selected[index].tile.disabled = false;
       selected.splice(index, 1);
       renderAnswer();
     });
+
+    const clearDragVisuals = ghost => {
+      answerDisplay.querySelectorAll(".recite-selected-character").forEach(character => {
+        character.classList.remove("is-drag-placeholder", "is-drop-before", "is-drop-after");
+      });
+      (ghost || activeDrag?.ghost)?.remove();
+    };
+
+    // 幽灵块：固定定位跟随指针，不接收命中测试；原块保留在文档流里作占位符。
+    const startGhost = (drag, source) => {
+      const rect = source.getBoundingClientRect();
+      const ghost = source.cloneNode(true);
+      ghost.classList.remove("is-drop-before", "is-drop-after");
+      ghost.classList.add("recite-drag-ghost");
+      ghost.removeAttribute("data-index");
+      ghost.removeAttribute("aria-label");
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.tabIndex = -1;
+      ghost.style.width = `${rect.width}px`;
+      ghost.style.height = `${rect.height}px`;
+      ghost.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0)`;
+      document.body.appendChild(ghost);
+      drag.ghost = ghost;
+      source.classList.add("is-drag-placeholder");
+    };
+
+    const moveGhost = (drag, event) => {
+      drag.ghost.style.transform =
+          `translate3d(${event.clientX - drag.offsetX}px, ${event.clientY - drag.offsetY}px, 0)`;
+    };
+
+    const updateDropHint = (event, fromIndex) => {
+      answerDisplay.querySelectorAll(".recite-selected-character").forEach(character => {
+        character.classList.remove("is-drop-before", "is-drop-after");
+      });
+      const hit = document.elementFromPoint(event.clientX, event.clientY);
+      if (!hit || !answerDisplay.contains(hit)) return;
+      const target = hit.closest(".recite-selected-character");
+      if (!target || target.parentElement !== answerDisplay) return;
+      const index = Number(target.dataset.index);
+      if (index === fromIndex) return;
+      const rect = target.getBoundingClientRect();
+      target.classList.add(event.clientX > rect.left + rect.width / 2
+          ? "is-drop-after" : "is-drop-before");
+    };
+
+    // 返回插入下标；落在答案区外返回 null（原位复原）。
+    const getDestination = (event, fromIndex) => {
+      const hit = document.elementFromPoint(event.clientX, event.clientY);
+      if (!hit || !answerDisplay.contains(hit)) return null;
+      const target = hit.closest(".recite-selected-character");
+      let destination;
+      if (target && target.parentElement === answerDisplay) {
+        const index = Number(target.dataset.index);
+        if (!Number.isInteger(index)) return null;
+        const rect = target.getBoundingClientRect();
+        destination = index + Number(event.clientX > rect.left + rect.width / 2);
+      } else {
+        // 落在答案区空白处：按水平位置找第一个中心在指针右侧的块，否则放末尾。
+        const blocks = [...answerDisplay.querySelectorAll(".recite-selected-character")];
+        destination = blocks.findIndex(block => {
+          const rect = block.getBoundingClientRect();
+          return event.clientX < rect.left + rect.width / 2;
+        });
+        if (destination < 0) destination = selected.length;
+      }
+      if (destination > fromIndex) destination -= 1;
+      return Math.max(0, Math.min(destination, selected.length - 1));
+    };
+
+    const endDragListeners = () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerCancel);
+    };
+
+    const onPointerMove = event => {
+      if (!activeDrag || activeDrag.pointerId !== event.pointerId) return;
+      if (!activeDrag.moved &&
+          Math.hypot(event.clientX - activeDrag.startX, event.clientY - activeDrag.startY) < 5) {
+        return;
+      }
+      if (!activeDrag.moved) {
+        activeDrag.moved = true;
+        const source = answerDisplay.querySelector(
+            `.recite-selected-character[data-index="${activeDrag.fromIndex}"]`
+        );
+        if (!source) {
+          endDragListeners();
+          activeDrag = null;
+          return;
+        }
+        startGhost(activeDrag, source);
+      }
+      moveGhost(activeDrag, event);
+      updateDropHint(event, activeDrag.fromIndex);
+    };
+
+    const onPointerUp = event => {
+      if (!activeDrag || activeDrag.pointerId !== event.pointerId) return;
+      const drag = activeDrag;
+      activeDrag = null;
+      endDragListeners();
+      if (!drag.moved) return;
+
+      suppressClick = true;
+      window.setTimeout(() => { suppressClick = false; }, 0);
+      const destination = getDestination(event, drag.fromIndex);
+      clearDragVisuals(drag.ghost);
+      if (destination === null || destination === drag.fromIndex) {
+        renderSelectedAnswer();
+        return;
+      }
+      const [item] = selected.splice(drag.fromIndex, 1);
+      selected.splice(destination, 0, item);
+      renderAnswer();
+    };
+
+    const onPointerCancel = event => {
+      if (!activeDrag || activeDrag.pointerId !== event.pointerId) return;
+      const drag = activeDrag;
+      activeDrag = null;
+      endDragListeners();
+      clearDragVisuals(drag.ghost);
+    };
+
+    answerDisplay.addEventListener("pointerdown", event => {
+      const button = event.target.closest(".recite-selected-character");
+      if (!button || !event.isPrimary || event.button !== 0) return;
+      event.preventDefault();
+      const rect = button.getBoundingClientRect();
+      activeDrag = {
+        pointerId: event.pointerId,
+        fromIndex: Number(button.dataset.index),
+        startX: event.clientX,
+        startY: event.clientY,
+        offsetX: event.clientX - rect.left,
+        offsetY: event.clientY - rect.top,
+        moved: false,
+        ghost: null
+      };
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerCancel);
+    });
+
+    answerDisplay.addEventListener("keydown", event => {
+      if (!event.altKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      const button = event.target.closest(".recite-selected-character");
+      const fromIndex = Number(button?.dataset.index);
+      if (!button || !Number.isInteger(fromIndex)) return;
+      const destination = fromIndex + (event.key === "ArrowLeft" ? -1 : 1);
+      if (destination < 0 || destination >= selected.length) return;
+      event.preventDefault();
+      [selected[fromIndex], selected[destination]] = [selected[destination], selected[fromIndex]];
+      renderAnswer();
+      answerDisplay.querySelector(`[data-index="${destination}"]`)?.focus();
+    });
+
     clearButton.addEventListener("click", () => {
       selected.forEach(({ tile }) => {
         tile.disabled = false;
@@ -503,8 +628,8 @@ export class QuestionRenderer {
     const continueButton = document.createElement("button");
     const actionButton = container.querySelector(".answer-button");
     continueButton.className = actionButton
-      ? `${actionButton.className} continue-button`
-      : "primary-button continue-button is-fallback";
+        ? `${actionButton.className} continue-button`
+        : "primary-button continue-button is-fallback";
     continueButton.type = "button";
     continueButton.textContent = "继续";
     continueButton.addEventListener("click", () => onAnswer(false), { once: true });

@@ -198,9 +198,10 @@ export async function login({ username, password } = {}) {
   const name = String(username ?? "").trim();
   const accounts = readAccounts();
   const account = accounts.find(item => item.username.toLowerCase() === name.toLowerCase());
-  if (!account) throw new Error("用户名或密码不正确。");
+  // 按需求把「用户不存在」与「密码错误」分开提示（注意：这会泄露用户名是否已注册）。
+  if (!account) throw new Error("用户错误：不存在此用户");
   const hash = await hashPassword(String(password ?? ""), account.salt);
-  if (hash !== account.hash) throw new Error("用户名或密码不正确。");
+  if (hash !== account.hash) throw new Error("密码错误：密码不正确");
   return account;
 }
 

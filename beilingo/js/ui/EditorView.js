@@ -50,6 +50,23 @@ export class EditorView {
     this.loading = false;
     this.loadError = "";
     this.saving = false;
+    this.transferDialogOpen = false;
+    this.transferImportText = "";
+    this.transferStatus = "";
+    this.transferStatusTone = "";
+    /** 诗篇索引（poems.json）编辑窗口状态；json / gui 两个窗口共用同一份草稿 */
+    this.indexDialogOpen = false;
+    this.indexMode = "json";
+    this.indexGuiData = [];
+    this.indexGuiFilter = "";
+    this.indexLoading = false;
+    this.indexSaving = false;
+    this.indexDraftText = "";
+    this.indexSha = null;
+    this.indexDirty = false;
+    this.indexStatus = "";
+    this.indexStatusTone = "";
+    this.indexLoadVersion = 0;
     this.selectedSectionId = null;
     this.selectedLessonIndex = 0;
     this.selectedQuestionIndex = null;
@@ -185,6 +202,10 @@ export class EditorView {
               : `<button class="secondary-button editor-logout" type="button">退出登录</button>`}
             <button class="text-button editor-shortcuts-toggle" type="button"
               aria-expanded="false" title="查看快捷键">⌨ 快捷键</button>
+            <button class="secondary-button editor-index-open" type="button"
+              title="以 JSON 编辑诗篇索引 poems.json">诗篇索引</button>
+            <button class="secondary-button editor-index-gui-open" type="button"
+              title="以可视化表格编辑诗篇索引 poems.json">索引可视化</button>
             <button class="text-button editor-back" type="button">← 返回选诗</button>
           </div>
           ${this.renderShortcutPanel()}
@@ -212,6 +233,9 @@ export class EditorView {
         </div>
         <div class="editor-toast" role="status" aria-live="polite" hidden></div>
         ${this.renderMenu()}
+        ${this.renderTransferDialog()}
+        ${this.renderIndexDialog()}
+        ${this.renderIndexGuiDialog()}
       </div>
     `;
 
@@ -265,6 +289,7 @@ export class EditorView {
         </div>
       `;
     }
+
     if (this.loadError) {
       return `
         <div class="editor-placeholder">
@@ -293,6 +318,261 @@ export class EditorView {
     `;
   }
 
+  renderTransferDialog() {
+    const data = this.draft ? JSON.stringify({ sections: this.draft.sections }, null, 2) : "";
+    return `
+      <div class="editor-transfer-backdrop" ${this.transferDialogOpen ? "" : "hidden"}>
+        <section class="editor-transfer-dialog" role="dialog" aria-modal="true"
+          aria-labelledby="editor-transfer-title">
+          <header class="editor-transfer-header">
+            <div>
+              <p class="eyebrow">JSON</p>
+              <h2 id="editor-transfer-title">题库导入 / 导出</h2>
+              <p class="editor-field-hint">当前诗篇《${escapeHtml(this.draft?.entry.name ?? "")}》的题库数据</p>
+            </div>
+            <button class="text-button editor-transfer-close" type="button" aria-label="关闭">✕</button>
+          </header>
+          <div class="editor-transfer-content">
+            <label class="editor-field">
+              <span class="editor-field-label">导出 JSON</span>
+              <textarea class="editor-input editor-transfer-export" readonly spellcheck="false">${escapeHtml(data)}</textarea>
+            </label>
+            <div class="editor-transfer-actions">
+              <button class="secondary-button editor-transfer-copy" type="button">复制 JSON 文本</button>
+              <button class="secondary-button editor-transfer-download" type="button">下载 JSON 文件</button>
+            </div>
+            <label class="editor-field">
+              <span class="editor-field-label">导入 JSON</span>
+              <textarea class="editor-input editor-transfer-import" spellcheck="false"
+                placeholder="粘贴导出的 JSON 内容，或选择电脑上的 .json 文件">${escapeHtml(this.transferImportText)}</textarea>
+            </label>
+            <label class="editor-transfer-file">
+              <span>选择电脑上的 JSON 文件</span>
+              <input class="editor-transfer-file-input" type="file" accept=".json,application/json">
+            </label>
+            <p class="editor-transfer-status${this.transferStatusTone ? ` is-${this.transferStatusTone}` : ""}"
+              role="status" aria-live="polite">${escapeHtml(this.transferStatus)}</p>
+          </div>
+          <footer class="editor-transfer-footer">
+            <button class="secondary-button editor-transfer-close" type="button">关闭</button>
+            <button class="primary-button editor-transfer-apply" type="button">导入并替换当前题库</button>
+          </footer>
+        </section>
+      </div>
+    `;
+  }
+
+  /** 两个索引窗口共用的校验提示内容 */
+  renderIndexValidationMarkup(validation) {
+    return validation.errors.length
+      ? `<ul>${validation.errors.map(error => `<li>${escapeHtml(error)}</li>`).join("")}</ul>`
+      : `<p>✓ 索引格式正确：${validation.stats.levels} 个年级、${validation.stats.poems} 篇${
+          validation.warnings.length
+            ? `；${validation.warnings.slice(0, 3).map(escapeHtml).join("；")}${
+                validation.warnings.length > 3
+                  ? `（另有 ${validation.warnings.length - 3} 条提示）`
+                  : ""}`
+            : ""}</p>`;
+  }
+
+  renderIndexHeader(title) {
+    const validation = this.validatePoemIndex(this.indexDraftText);
+    return `
+      <header class="editor-transfer-header">
+        <div>
+          <p class="eyebrow">poems.json · 诗篇索引</p>
+          <h2 id="editor-index-title">${escapeHtml(title)}</h2>
+          <p class="editor-field-hint editor-index-hint">
+            索引文件：${escapeHtml(`${REPO.dataPath}/poems.json`)}
+            · <span class="editor-index-stats">${validation.stats.levels} 个年级 / ${validation.stats.poems} 篇</span>
+            ${this.indexLoading ? " · 正在读取…" : ""}
+            ${this.indexDirty ? `<span class="editor-dirty editor-index-dirty">● 未保存</span>` : ""}
+          </p>
+        </div>
+        <button class="text-button editor-transfer-close editor-index-close" type="button" aria-label="关闭">✕</button>
+      </header>
+    `;
+  }
+
+  /** 导入 / 导出 / 重新读取等共用工具条；switchButton 用来在 JSON 与 GUI 窗口间切换 */
+  renderIndexToolbar(switchButton) {
+    return `
+      <div class="editor-index-toolbar">
+        ${switchButton}
+        <button class="secondary-button editor-index-reload" type="button"
+          ${this.indexLoading || this.indexSaving ? "disabled" : ""}>重新读取</button>
+        <button class="secondary-button editor-index-copy" type="button">复制 JSON</button>
+        <button class="secondary-button editor-index-download" type="button">下载 poems.json</button>
+        <label class="editor-transfer-file editor-index-file">
+          <span>从文件导入</span>
+          <input class="editor-index-file-input" type="file" accept=".json,application/json">
+        </label>
+      </div>
+    `;
+  }
+
+  renderIndexValidation(validation) {
+    return `
+      <div class="editor-index-validation${validation.errors.length ? " is-error" : ""}"
+        role="status" aria-live="polite">${this.renderIndexValidationMarkup(validation)}</div>
+      <p class="editor-transfer-status editor-index-status${this.indexStatusTone ? ` is-${this.indexStatusTone}` : ""}"
+        role="status" aria-live="polite">${escapeHtml(this.indexStatus)}</p>
+    `;
+  }
+
+  renderIndexFooter(validation) {
+    return `
+      <footer class="editor-transfer-footer">
+        <button class="secondary-button editor-index-close" type="button">取消</button>
+        <button class="primary-button editor-index-save" type="button"
+          ${this.indexLoading || this.indexSaving || validation.errors.length ? "disabled" : ""}>
+          ${this.indexSaving ? "保存中…" : IS_LOCAL ? "保存到本地" : "保存并提交"}
+        </button>
+      </footer>
+    `;
+  }
+
+  /** 诗篇索引 poems.json 的 JSON 编辑窗口：直接改 JSON，或导入 / 导出整个索引 */
+  renderIndexDialog() {
+    const validation = this.validatePoemIndex(this.indexDraftText);
+    return `
+      <div class="editor-transfer-backdrop editor-index-backdrop" ${this.indexDialogOpen && this.indexMode === "json" ? "" : "hidden"}>
+        <section class="editor-transfer-dialog editor-index-dialog" role="dialog" aria-modal="true"
+          aria-labelledby="editor-index-title">
+          ${this.renderIndexHeader("编辑诗篇索引")}
+          <div class="editor-transfer-content">
+            ${this.renderIndexToolbar(
+              `<button class="secondary-button editor-index-switch-gui" type="button">可视化编辑</button>`
+            )}
+            <label class="editor-field">
+              <span class="editor-field-label">索引 JSON（可直接编辑，也可粘贴导入）</span>
+              <textarea class="editor-input editor-index-textarea" spellcheck="false"
+                placeholder='[{"level":"一年级","poem":[{"name":"静夜思","type":"诗词"}]}]'
+                ${this.indexLoading ? "disabled" : ""}>${escapeHtml(this.indexDraftText)}</textarea>
+            </label>
+            ${this.renderIndexValidation(validation)}
+          </div>
+          ${this.renderIndexFooter(validation)}
+        </section>
+      </div>
+    `;
+  }
+
+  /** 诗篇索引的可视化（GUI）编辑窗口：按年级分组增删改诗篇，仍支持导入导出 */
+  renderIndexGuiDialog() {
+    const validation = this.validatePoemIndex(this.indexDraftText);
+    return `
+      <div class="editor-transfer-backdrop editor-index-backdrop" ${this.indexDialogOpen && this.indexMode === "gui" ? "" : "hidden"}>
+        <section class="editor-transfer-dialog editor-index-dialog editor-index-gui-dialog"
+          role="dialog" aria-modal="true" aria-labelledby="editor-index-gui-title">
+          <header class="editor-transfer-header">
+            <div>
+              <p class="eyebrow">poems.json · 诗篇索引</p>
+              <h2 id="editor-index-gui-title">可视化编辑诗篇索引</h2>
+              <p class="editor-field-hint editor-index-hint">
+                索引文件：${escapeHtml(`${REPO.dataPath}/poems.json`)}
+                · <span class="editor-index-stats">${validation.stats.levels} 个年级 / ${validation.stats.poems} 篇</span>
+                ${this.indexLoading ? " · 正在读取…" : ""}
+                ${this.indexDirty ? `<span class="editor-dirty editor-index-dirty">● 未保存</span>` : ""}
+              </p>
+            </div>
+            <button class="text-button editor-transfer-close editor-index-close" type="button" aria-label="关闭">✕</button>
+          </header>
+          <div class="editor-transfer-content">
+            ${this.renderIndexToolbar(
+              `<button class="secondary-button editor-index-switch-json" type="button">JSON 编辑</button>`
+            )}
+            <datalist id="editor-index-gui-types">
+              <option value="诗词"></option>
+              <option value="古文"></option>
+            </datalist>
+            <div class="editor-index-gui-body">
+              <label class="editor-index-gui-filter">
+                <span class="editor-field-label">筛选</span>
+                <input class="editor-input editor-index-gui-filter-input" type="search"
+                  placeholder="输入年级或诗名筛选（只影响显示，不会删除条目）"
+                  value="${escapeHtml(this.indexGuiFilter)}">
+              </label>
+              <div class="editor-index-gui-groups">${this.renderIndexGuiGroups()}</div>
+              <div class="editor-index-gui-add-level">
+                <input class="editor-input editor-index-gui-new-level" type="text"
+                  placeholder="新年级名称，例如 一年级" data-gui-new-level>
+                <button class="secondary-button" type="button" data-gui-action="add-level">+ 新增年级</button>
+              </div>
+            </div>
+            ${this.renderIndexValidation(validation)}
+          </div>
+          ${this.renderIndexFooter(validation)}
+        </section>
+      </div>
+    `;
+  }
+
+  /** 按当前筛选条件渲染年级分组与诗篇行 */
+  renderIndexGuiGroups() {
+    const query = this.indexGuiFilter.trim().toLowerCase();
+    const visible = (this.indexGuiData ?? []).map((group, g) => {
+      const levelMatch = String(group?.level ?? "").toLowerCase().includes(query);
+      const rows = (group?.poem ?? []).map((item, p) => ({ p, item }))
+        .filter(({ item }) => !query || levelMatch ||
+          String(item?.name ?? "").toLowerCase().includes(query) ||
+          String(item?.type ?? "").toLowerCase().includes(query));
+      return !query || levelMatch || rows.length ? { g, group, rows } : null;
+    }).filter(Boolean);
+
+    if (!visible.length) {
+      return `<p class="editor-index-gui-empty">${query ? "没有匹配的年级或诗篇。" : "还没有年级，点下方「+ 新增年级」开始编辑。"}</p>`;
+    }
+
+    return visible.map(({ g, group, rows }) => `
+      <div class="editor-index-gui-group" data-g="${g}">
+        <div class="editor-index-gui-group-head">
+          <input class="editor-input editor-index-gui-level-input" type="text"
+            data-gui-field="level" data-gui-level="${g}" value="${escapeHtml(group.level ?? "")}"
+            placeholder="年级" aria-label="年级名称">
+          <span class="editor-index-gui-group-count">${(group.poem ?? []).length} 篇</span>
+          <div class="editor-index-gui-group-actions">
+            <button class="text-button" type="button" data-gui-action="move-level" data-g="${g}" data-dir="-1"
+              title="上移年级" ${g === 0 ? "disabled" : ""}>↑</button>
+            <button class="text-button" type="button" data-gui-action="move-level" data-g="${g}" data-dir="1"
+              title="下移年级" ${g === this.indexGuiData.length - 1 ? "disabled" : ""}>↓</button>
+            <button class="text-button" type="button" data-gui-action="remove-level" data-g="${g}"
+              title="删除年级">✕ 删除年级</button>
+          </div>
+        </div>
+        <div class="editor-index-gui-rows">
+          ${rows.length ? rows.map(({ p, item }) => `
+            <div class="editor-index-gui-row" data-g="${g}" data-p="${p}">
+              <span class="editor-index-gui-order">${p + 1}</span>
+              <input class="editor-input" type="text" data-gui-field="name"
+                data-gui-level="${g}" data-gui-poem="${p}" value="${escapeHtml(item?.name ?? "")}"
+                placeholder="诗名" aria-label="诗名">
+              <input class="editor-input" type="text" list="editor-index-gui-types" data-gui-field="type"
+                data-gui-level="${g}" data-gui-poem="${p}" value="${escapeHtml(item?.type ?? "")}"
+                placeholder="类型" aria-label="类型">
+              <div class="editor-index-gui-row-actions">
+                <button class="text-button" type="button" data-gui-action="move-poem"
+                  data-g="${g}" data-p="${p}" data-dir="-1" title="上移" ${p === 0 ? "disabled" : ""}>↑</button>
+                <button class="text-button" type="button" data-gui-action="move-poem"
+                  data-g="${g}" data-p="${p}" data-dir="1" title="下移"
+                  ${p === (group.poem ?? []).length - 1 ? "disabled" : ""}>↓</button>
+                <button class="text-button" type="button" data-gui-action="remove-poem"
+                  data-g="${g}" data-p="${p}" title="移除索引">✕</button>
+              </div>
+            </div>
+          `).join("") : `<p class="editor-index-gui-empty">此年级下暂无诗篇。</p>`}
+        </div>
+        <div class="editor-index-gui-add-row">
+          <input class="editor-input editor-index-gui-new-name" type="text" data-gui-new-poem="${g}"
+            placeholder="新诗名，回车添加">
+          <input class="editor-input editor-index-gui-new-type" type="text" list="editor-index-gui-types"
+            data-gui-new-poem-type="${g}" value="诗词" placeholder="类型">
+          <button class="secondary-button" type="button" data-gui-action="add-poem" data-g="${g}">+ 添加诗篇</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
   renderToolbar() {
     const { entry, poem, dirty } = this.draft;
     return `
@@ -306,6 +586,7 @@ export class EditorView {
           </p>
         </div>
         <div class="editor-toolbar-actions">
+          <button class="secondary-button editor-transfer-open" type="button">JSON 导入/导出</button>
           ${REPO?.owner && REPO?.repo ? `
             <a class="editor-link" href="${escapeHtml(fileUrl(entry, 'exercise.json'))}"
               target="_blank" rel="noopener">${IS_LOCAL ? "在本机打开" : "在 GitHub 查看"}</a>
@@ -1302,8 +1583,675 @@ export class EditorView {
     }, 6000);
   }
 
+  /** 题库导入导出弹窗（与诗篇索引弹窗区分开，避免共用类名串扰） */
+  get transferDialog() {
+    return this.root.querySelector(".editor-transfer-backdrop:not(.editor-index-backdrop)");
+  }
+
+  openTransferDialog() {
+    if (!this.draft) return;
+    this.transferImportText = "";
+    this.transferStatus = "";
+    this.transferStatusTone = "";
+    this.transferDialogOpen = true;
+    this.render();
+    this.transferDialog?.querySelector(".editor-transfer-export")?.focus();
+  }
+
+  closeTransferDialog() {
+    this.transferDialogOpen = false;
+    this.transferDialog?.setAttribute("hidden", "");
+    this.root.querySelector(".editor-transfer-open")?.focus();
+  }
+
+  setTransferStatus(message, tone = "") {
+    this.transferStatus = message;
+    this.transferStatusTone = tone;
+    const status = this.transferDialog?.querySelector(".editor-transfer-status");
+    if (!status) return;
+    status.textContent = message;
+    status.className = `editor-transfer-status${tone ? ` is-${tone}` : ""}`;
+  }
+
+  async copyTransferJson() {
+    const text = this.transferDialog?.querySelector(".editor-transfer-export")?.value;
+    if (typeof text !== "string" || !text) {
+      this.setTransferStatus("没有可复制的题库数据。", "error");
+      return;
+    }
+    if (!navigator.clipboard?.writeText) {
+      this.transferDialog?.querySelector(".editor-transfer-export")?.select();
+      this.setTransferStatus("浏览器不支持自动复制，已选中 JSON 文本，请按 Ctrl+C 复制。", "error");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      this.setTransferStatus("JSON 文本已复制。", "success");
+    } catch (error) {
+      this.transferDialog?.querySelector(".editor-transfer-export")?.select();
+      this.setTransferStatus(error?.message || "自动复制失败，请选中文本后按 Ctrl+C。", "error");
+    }
+  }
+
+  downloadTransferJson() {
+    if (!this.draft) return;
+    const text = this.transferDialog?.querySelector(".editor-transfer-export")?.value;
+    if (typeof text !== "string" || !text) {
+      this.setTransferStatus("没有可下载的题库数据。", "error");
+      return;
+    }
+    const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    const safeName = this.draft.entry.name.replace(/[\\/:*?"<>|]/g, "_");
+    anchor.href = url;
+    anchor.download = `${safeName}-题库.json`;
+    anchor.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    this.setTransferStatus("JSON 文件已开始下载。", "success");
+  }
+
+  async readTransferFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      this.transferImportText = await file.text();
+      const input = this.transferDialog?.querySelector(".editor-transfer-import");
+      if (input) input.value = this.transferImportText;
+      this.setTransferStatus(`已读取文件：${file.name}`, "success");
+    } catch (error) {
+      this.setTransferStatus(error?.message || "读取文件失败。", "error");
+    } finally {
+      event.target.value = "";
+    }
+  }
+
+  importTransferJson() {
+    if (!this.draft) return;
+    let imported;
+    try {
+      imported = JSON.parse(this.transferImportText);
+    } catch (error) {
+      this.setTransferStatus(`JSON 格式错误：${error.message}`, "error");
+      return;
+    }
+    const source = imported && typeof imported === "object" && !Array.isArray(imported)
+      ? imported.sections
+      : null;
+    if (!source || typeof source !== "object" || Array.isArray(source)) {
+      this.setTransferStatus("JSON 顶层必须包含 sections 对象。", "error");
+      return;
+    }
+    for (const [sectionId, section] of Object.entries(source)) {
+      if (!section || typeof section !== "object" || Array.isArray(section) ||
+          !Array.isArray(section.lessons)) {
+        this.setTransferStatus(`${sectionId} 阶段数据格式错误：lessons 必须是数组。`, "error");
+        return;
+      }
+      for (const [lessonIndex, lesson] of section.lessons.entries()) {
+        if (!lesson || typeof lesson !== "object" || Array.isArray(lesson) ||
+            !Array.isArray(lesson.questions)) {
+          this.setTransferStatus(`${sectionId} 第 ${lessonIndex + 1} 门课程格式错误：questions 必须是数组。`, "error");
+          return;
+        }
+        for (const [questionIndex, question] of lesson.questions.entries()) {
+          if (!question || typeof question !== "object" || Array.isArray(question) ||
+              !Array.isArray(question.covered) || !Array.isArray(question.highlighted) ||
+              !question.otherInfo || typeof question.otherInfo !== "object" ||
+              Array.isArray(question.otherInfo)) {
+            this.setTransferStatus(
+              `${sectionId} 第 ${lessonIndex + 1} 门课程第 ${questionIndex + 1} 题的数据格式错误。`,
+              "error"
+            );
+            return;
+          }
+        }
+      }
+    }
+
+    const sections = normalizeSections(cloneData(source));
+    const problems = [];
+    validateLessons(sections).forEach(problem => {
+      const sectionName = sections[problem.sectionId]?.name || problem.sectionId;
+      const lesson = sections[problem.sectionId]?.lessons?.[problem.lessonIndex];
+      const where = problem.lessonIndex < 0
+        ? sectionName
+        : `${sectionName} · ${lesson?.name || `第 ${problem.lessonIndex + 1} 个课程`}`;
+      problems.push(`${where}：${problem.errors.join("；")}`);
+    });
+    Object.entries(sections).forEach(([sectionId, section]) => {
+      section.lessons.forEach((lesson, lessonIndex) => {
+        lesson.questions.forEach((question, questionIndex) => {
+          const errors = validateQuestion(question, this.draft.poem);
+          if (errors.length) {
+            problems.push(
+              `${section.name || sectionId} · ${lesson.name} · 第 ${questionIndex + 1} 题：` +
+              errors.join("；")
+            );
+          }
+        });
+      });
+    });
+    if (problems.length) {
+      this.setTransferStatus(
+        `导入数据未通过校验：${problems.slice(0, 3).join(" ／ ")}` +
+          (problems.length > 3 ? `（另有 ${problems.length - 3} 处）` : ""),
+        "error"
+      );
+      return;
+    }
+    if (!confirm("导入会替换当前诗篇的整个题库草稿，继续吗？")) return;
+
+    this.draft.sections = sections;
+    this.selectedSectionId = Object.keys(sections)[0] ?? null;
+    this.selectedLessonIndex = 0;
+    this.selectedQuestionIndex = sections[this.selectedSectionId]?.lessons?.[0]?.questions?.length ? 0 : null;
+    this.detailMode = "question";
+    this.transferImportText = "";
+    this.transferStatus = "";
+    this.transferStatusTone = "";
+    this.markDirty();
+    this.closeTransferDialog();
+    this.toast = { tone: "success", text: "题库 JSON 已导入到当前草稿；保存后才会写入题库。" };
+    this.renderToast();
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 诗篇索引 poems.json 编辑窗口                                        */
+  /* ---------------------------------------------------------------- */
+
+  /** 校验 poems.json 结构：顶层数组、年级分组、诗名/类型、重复项 */
+  validatePoemIndex(text) {
+    const errors = [];
+    const warnings = [];
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (error) {
+      return {
+        errors: [`JSON 语法错误：${error.message}`],
+        warnings,
+        stats: { levels: 0, poems: 0 }
+      };
+    }
+    if (!Array.isArray(data)) {
+      return {
+        errors: ["索引顶层必须是数组，例如 [{\"level\":\"一年级\",\"poem\":[{\"name\":\"静夜思\",\"type\":\"诗词\"}]}]"],
+        warnings,
+        stats: { levels: 0, poems: 0 }
+      };
+    }
+
+    const seenLevels = new Set();
+    const seenEntries = new Set();
+    const nextEntries = new Set();
+    const known = new Set(this.poemEntries.map(entry => `${entry.level}/${entry.name}`));
+
+    data.forEach((group, groupIndex) => {
+      const tag = `第 ${groupIndex + 1} 组`;
+      if (!group || typeof group !== "object" || Array.isArray(group)) {
+        errors.push(`${tag}必须是对象`);
+        return;
+      }
+      const level = String(group.level ?? "").trim();
+      if (!level) {
+        errors.push(`${tag}缺少 level（年级）`);
+      } else if (seenLevels.has(level)) {
+        errors.push(`${tag}的年级「${level}」重复`);
+      } else {
+        seenLevels.add(level);
+      }
+      if (!Array.isArray(group.poem)) {
+        errors.push(`${tag}（${level || "未命名"}）的 poem 必须是数组`);
+        return;
+      }
+      group.poem.forEach((item, itemIndex) => {
+        const itemTag = `${tag}（${level || "未命名"}）第 ${itemIndex + 1} 篇`;
+        if (!item || typeof item !== "object" || Array.isArray(item)) {
+          errors.push(`${itemTag}必须是对象`);
+          return;
+        }
+        const name = String(item.name ?? "").trim();
+        if (!name) errors.push(`${itemTag}缺少 name（诗名）`);
+        if (item.type !== undefined && typeof item.type !== "string") {
+          errors.push(`${itemTag}的 type 必须是字符串`);
+        }
+        if (level && name) {
+          const key = `${level}/${name}`;
+          if (seenEntries.has(key)) errors.push(`${itemTag}与前面的「${key}」重复`);
+          seenEntries.add(key);
+          nextEntries.add(key);
+          if (!known.has(key)) {
+            warnings.push(`新增「${key}」，请确认对应 poem.json 与 exercise.json 已存在`);
+          }
+        }
+      });
+    });
+
+    const removed = [...known].filter(key => !nextEntries.has(key));
+    if (removed.length) {
+      warnings.push(`将移除 ${removed.length} 条索引（磁盘上的诗文与题库文件不会删除）`);
+    }
+    return {
+      data: errors.length ? null : data,
+      errors,
+      warnings,
+      stats: { levels: seenLevels.size, poems: seenEntries.size }
+    };
+  }
+
+  /** 当前显示的索引窗口（JSON 或 GUI）；两个窗口共用类名，查询必须限定在可见窗口内 */
+  get activeIndexDialog() {
+    return this.root.querySelector(".editor-index-backdrop:not([hidden]) .editor-index-dialog")
+      || this.root.querySelector(".editor-index-dialog");
+  }
+
+  /** 只刷新校验区、统计和保存按钮，不重建弹窗（避免丢失输入焦点） */
+  refreshIndexValidation() {
+    const validation = this.validatePoemIndex(this.indexDraftText);
+    const dialog = this.activeIndexDialog;
+    const box = dialog?.querySelector(".editor-index-validation");
+    if (box) {
+      box.className = `editor-index-validation${validation.errors.length ? " is-error" : ""}`;
+      box.innerHTML = this.renderIndexValidationMarkup(validation);
+    }
+    const stats = dialog?.querySelector(".editor-index-stats");
+    if (stats) stats.textContent = `${validation.stats.levels} 个年级 / ${validation.stats.poems} 篇`;
+    const save = dialog?.querySelector(".editor-index-save");
+    if (save) {
+      save.disabled = this.indexLoading || this.indexSaving || validation.errors.length > 0;
+    }
+    const dirty = dialog?.querySelector(".editor-index-dirty");
+    if (dirty && !this.indexDirty) dirty.remove();
+    else if (!dirty && this.indexDirty) {
+      dialog?.querySelector(".editor-index-hint")?.insertAdjacentHTML(
+        "beforeend", `<span class="editor-dirty editor-index-dirty">● 未保存</span>`
+      );
+    }
+  }
+
+  setIndexStatus(message, tone = "") {
+    this.indexStatus = message;
+    this.indexStatusTone = tone;
+    const status = this.activeIndexDialog?.querySelector(".editor-index-status");
+    if (!status) return;
+    status.textContent = message;
+    status.className = `editor-transfer-status editor-index-status${tone ? ` is-${tone}` : ""}`;
+  }
+
+  /** JSON / GUI 两个索引窗口共用同一份草稿，切换窗口不会丢修改 */
+  syncIndexGuiFromText() {
+    const validation = this.validatePoemIndex(this.indexDraftText);
+    this.indexGuiData = validation.data ? cloneData(validation.data) : [];
+  }
+
+  syncIndexTextFromGui() {
+    this.indexDraftText = JSON.stringify(this.indexGuiData, null, 2) + "\n";
+    this.indexDirty = true;
+  }
+
+  focusIndexEditor() {
+    if (this.indexMode === "gui") {
+      this.root.querySelector(".editor-index-gui-filter-input")?.focus();
+    } else {
+      this.root.querySelector(".editor-index-textarea")?.focus();
+    }
+  }
+
+  openIndexDialog(mode = "json") {
+    if (this.indexDialogOpen) {
+      if (this.indexMode === mode) return;
+      this.indexMode = mode;
+      this.syncIndexGuiFromText();
+      this.render();
+      this.focusIndexEditor();
+      return;
+    }
+    this.indexMode = mode;
+    this.indexDialogOpen = true;
+    this.indexDirty = false;
+    this.indexDraftText = JSON.stringify(this.buildPoemIndex(), null, 2) + "\n";
+    this.syncIndexGuiFromText();
+    this.render();
+    this.focusIndexEditor();
+    this.loadIndexIntoDialog();
+  }
+
+  closeIndexDialog() {
+    if (this.indexDialogOpen && this.indexDirty &&
+        !confirm("诗篇索引还有未保存的修改，确定关闭？")) return;
+    this.indexDialogOpen = false;
+    this.root.querySelectorAll(".editor-index-backdrop").forEach(node => node.setAttribute("hidden", ""));
+    this.root.querySelector(this.indexMode === "gui" ? ".editor-index-gui-open" : ".editor-index-open")?.focus();
+  }
+
+  /** 从磁盘 / GitHub 读取最新的 poems.json 填进编辑窗口 */
+  async loadIndexIntoDialog() {
+    this.indexLoading = true;
+    this.indexStatus = "";
+    this.indexStatusTone = "";
+    const version = ++this.indexLoadVersion;
+    this.render();
+    try {
+      const index = await loadPoemIndex(this.session?.token);
+      if (!this.indexDialogOpen || version !== this.indexLoadVersion) return;
+      this.indexSha = index.sha;
+      if (this.indexDirty) {
+        // 读取期间用户已经开始编辑：保留草稿，避免把刚打的内容冲掉
+        this.indexStatus = "已读到最新索引，但当前有未保存修改，已保留你的编辑；点「重新读取」可覆盖。";
+        this.indexStatusTone = "";
+      } else {
+        this.indexDraftText = JSON.stringify(index.data, null, 2) + "\n";
+        this.syncIndexGuiFromText();
+        this.setIndexStatus("已读取最新的 poems.json。", "success");
+      }
+    } catch (error) {
+      if (!this.indexDialogOpen || version !== this.indexLoadVersion) return;
+      if (error instanceof GitHubError && error.code === "unauthorized") {
+        this.onSessionLost?.(error.message);
+        return;
+      }
+      this.indexStatus = error?.message || "读取 poems.json 失败。";
+      this.indexStatusTone = "error";
+    } finally {
+      if (version === this.indexLoadVersion) {
+        this.indexLoading = false;
+        if (this.indexDialogOpen) {
+          this.render();
+          this.focusIndexEditor();
+        }
+      }
+    }
+  }
+
+  handleIndexInput(event) {
+    this.indexDraftText = event.target.value;
+    this.indexDirty = true;
+    this.syncIndexGuiFromText();
+    this.refreshIndexValidation();
+  }
+
+  async readIndexFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      this.indexDraftText = await file.text();
+      this.syncIndexGuiFromText();
+      this.indexDirty = true;
+      this.setIndexStatus(`已读取文件：${file.name}，检查无误后点「保存」写入 poems.json。`, "success");
+      this.render();
+    } catch (error) {
+      this.setIndexStatus(error?.message || "读取文件失败。", "error");
+    } finally {
+      event.target.value = "";
+    }
+  }
+
+  async copyIndexJson() {
+    const text = this.indexDraftText;
+    if (typeof text !== "string" || !text) {
+      this.setIndexStatus("没有可复制的索引内容。", "error");
+      return;
+    }
+    if (!navigator.clipboard?.writeText) {
+      this.root.querySelector(".editor-index-textarea")?.select();
+      this.setIndexStatus("浏览器不支持自动复制，切到「JSON 编辑」选中文本后按 Ctrl+C 复制。", "error");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      this.setIndexStatus("索引 JSON 已复制。", "success");
+    } catch (error) {
+      this.root.querySelector(".editor-index-textarea")?.select();
+      this.setIndexStatus(error?.message || "自动复制失败，切到「JSON 编辑」选中文本后按 Ctrl+C。", "error");
+    }
+  }
+
+  downloadIndexJson() {
+    const text = this.indexDraftText;
+    if (typeof text !== "string" || !text) {
+      this.setIndexStatus("没有可下载的索引内容。", "error");
+      return;
+    }
+    const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "poems.json";
+    anchor.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    this.setIndexStatus("poems.json 已开始下载。", "success");
+  }
+
+  /** GUI 窗口：输入年级名、诗名或类型时只改内存与草稿文本，不重建列表（保住焦点） */
+  handleIndexGuiInput(event) {
+    const target = event.target;
+    if (target.matches(".editor-index-gui-filter-input")) {
+      this.indexGuiFilter = target.value;
+      const container = this.root.querySelector(".editor-index-gui-groups");
+      if (container) container.innerHTML = this.renderIndexGuiGroups();
+      return;
+    }
+    const field = target.dataset.guiField;
+    if (!field) return;
+    const g = Number(target.dataset.guiLevel);
+    const p = Number(target.dataset.guiPoem);
+    const group = this.indexGuiData[g];
+    if (!group) return;
+    if (field === "level") {
+      group.level = target.value;
+    } else if (field === "name" || field === "type") {
+      const item = group.poem?.[p];
+      if (!item) return;
+      item[field] = target.value;
+    } else return;
+    this.syncIndexTextFromGui();
+    this.refreshIndexValidation();
+  }
+
+  /** GUI 窗口：新增 / 删除 / 上移下移年级与诗篇 */
+  handleIndexGuiClick(event) {
+    const button = event.target.closest("[data-gui-action]");
+    if (!button) return;
+    const action = button.dataset.guiAction;
+    const g = Number(button.dataset.g);
+    const p = Number(button.dataset.p);
+    const dir = Number(button.dataset.dir || 0);
+    const groups = this.indexGuiData;
+    let status = "";
+
+    if (action === "add-level") {
+      const input = this.root.querySelector(".editor-index-gui-new-level");
+      const level = String(input?.value ?? "").trim();
+      if (!level) { this.setIndexStatus("请先填写新年级名称。", "error"); return; }
+      if (groups.some(item => String(item.level).trim() === level)) {
+        this.setIndexStatus(`年级「${level}」已存在。`, "error");
+        return;
+      }
+      groups.push({ level, poem: [] });
+      status = `已新增年级「${level}」。`;
+    } else if (action === "add-poem") {
+      const group = groups[g];
+      if (!group) return;
+      const nameInput = this.root.querySelector(`.editor-index-gui-new-name[data-gui-new-poem="${g}"]`);
+      const typeInput = this.root.querySelector(`.editor-index-gui-new-type[data-gui-new-poem-type="${g}"]`);
+      const name = String(nameInput?.value ?? "").trim();
+      if (!name) { this.setIndexStatus("请先填写新诗名。", "error"); return; }
+      group.poem ??= [];
+      if (group.poem.some(item => String(item.name).trim() === name)) {
+        this.setIndexStatus(`「${group.level}」下已存在《${name}》。`, "error");
+        return;
+      }
+      group.poem.push({ name, type: String(typeInput?.value ?? "诗词").trim() || "诗词" });
+      status = `已在「${group.level}」下新增《${name}》。`;
+    } else if (action === "remove-level") {
+      const group = groups[g];
+      if (!group) return;
+      if (!confirm(`删除年级「${group.level || "未命名"}」及其 ${(group.poem ?? []).length} 篇索引？（不会删除磁盘文件）`)) return;
+      groups.splice(g, 1);
+    } else if (action === "remove-poem") {
+      const group = groups[g];
+      const item = group?.poem?.[p];
+      if (!item) return;
+      if (!confirm(`从「${group.level}」中移除《${item.name || "未命名"}》的索引？（不会删除磁盘文件）`)) return;
+      group.poem.splice(p, 1);
+    } else if (action === "move-level") {
+      const target = g + dir;
+      if (target < 0 || target >= groups.length) return;
+      [groups[g], groups[target]] = [groups[target], groups[g]];
+    } else if (action === "move-poem") {
+      const group = groups[g];
+      const target = p + dir;
+      if (!group?.poem || target < 0 || target >= group.poem.length) return;
+      [group.poem[p], group.poem[target]] = [group.poem[target], group.poem[p]];
+    } else return;
+
+    this.syncIndexTextFromGui();
+    this.setIndexStatus(status, status ? "success" : "");
+    this.render();
+    this.root.querySelector(".editor-index-gui-filter-input")?.focus();
+  }
+
+  /** 在新增年级 / 新增诗篇的输入框里按回车即可添加 */
+  handleIndexGuiKeydown(event) {
+    if (event.key !== "Enter") return;
+    const target = event.target;
+    let button = null;
+    if (target.dataset.guiNewLevel !== undefined) {
+      button = this.root.querySelector('.editor-index-gui-add-level [data-gui-action="add-level"]');
+    } else if (target.dataset.guiNewPoem !== undefined) {
+      button = this.root.querySelector(
+        `[data-gui-action="add-poem"][data-g="${target.dataset.guiNewPoem}"]`
+      );
+    }
+    if (button) {
+      event.preventDefault();
+      button.click();
+    }
+  }
+
+  /** 把新索引同步给编辑器 sidebar 和首页 POEMS（就地修改，避免刷新页面） */
+  applyPoemIndex(data) {
+    const entries = (data ?? []).flatMap(({ level, poem }) =>
+      (poem ?? []).map(({ name, type }) => ({ level, name, type }))
+    );
+    this.poemEntries = entries;
+    // POEMS 是模块级常量数组，就地更新让返回选诗时立刻看到新目录
+    POEMS.splice(0, POEMS.length, ...entries);
+    if (this.selected && !entries.some(entry =>
+        entry.level === this.selected.level && entry.name === this.selected.name)) {
+      this.selected = entries[0] ?? null;
+      this.draft = null;
+    }
+    this.poemQuery = "";
+    this.selectedSectionId = null;
+    this.selectedLessonIndex = 0;
+    this.selectedQuestionIndex = null;
+  }
+
+  async saveIndex() {
+    if (this.indexSaving || this.indexLoading) return;
+    const validation = this.validatePoemIndex(this.indexDraftText);
+    if (validation.errors.length) {
+      this.setIndexStatus(validation.errors[0], "error");
+      return;
+    }
+    if (!confirm("保存 poems.json 会更新首页的诗篇目录，确定继续吗？")) return;
+
+    this.indexSaving = true;
+    this.render();
+    try {
+      const result = await savePoemIndex(
+        this.session?.token,
+        validation.data,
+        this.indexSha,
+        "chore(题库): 编辑诗篇索引 poems.json"
+      );
+      this.indexSha = result.sha ?? this.indexSha;
+      this.indexDraftText = JSON.stringify(validation.data, null, 2) + "\n";
+      this.indexGuiData = cloneData(validation.data);
+      this.indexDirty = false;
+      this.applyPoemIndex(validation.data);
+      this.indexStatus = result.mode === "local"
+        ? `已写入本地 ${result.path}${result.staged ? "，并已 git add（可在 Git 面板检查后提交）" : ""}。`
+        : `已提交到 ${REPO.branch}，GitHub Pages 约 1 分钟后生效。`;
+      this.indexStatusTone = "success";
+      this.toast = {
+        tone: "success",
+        text: `诗篇索引已保存：${validation.stats.levels} 个年级、${validation.stats.poems} 篇。`
+      };
+    } catch (error) {
+      if (error instanceof GitHubError && error.code === "unauthorized") {
+        this.indexSaving = false;
+        this.onSessionLost?.(error.message);
+        return;
+      }
+      this.indexStatus = error?.message || "保存 poems.json 失败，请重试。";
+      this.indexStatusTone = "error";
+    } finally {
+      this.indexSaving = false;
+      this.render();
+      if (this.toast) this.renderToast();
+    }
+  }
+
   bindShellEvents() {
     this.root.querySelector(".editor-back")?.addEventListener("click", () => this.exit());
+    const transferDialog = this.transferDialog;
+    transferDialog?.querySelectorAll(".editor-transfer-close").forEach(button => {
+      button.addEventListener("click", () => this.closeTransferDialog());
+    });
+    transferDialog?.addEventListener("click", event => {
+      if (event.target === event.currentTarget) this.closeTransferDialog();
+    });
+    transferDialog?.querySelector(".editor-transfer-copy")
+      ?.addEventListener("click", () => this.copyTransferJson());
+    transferDialog?.querySelector(".editor-transfer-download")
+      ?.addEventListener("click", () => this.downloadTransferJson());
+    transferDialog?.querySelector(".editor-transfer-import")
+      ?.addEventListener("input", event => {
+        this.transferImportText = event.target.value;
+        this.setTransferStatus("", "");
+      });
+    transferDialog?.querySelector(".editor-transfer-file-input")
+      ?.addEventListener("change", event => this.readTransferFile(event));
+    transferDialog?.querySelector(".editor-transfer-apply")
+      ?.addEventListener("click", () => this.importTransferJson());
+    // 诗篇索引编辑窗口（JSON / GUI 共用草稿、导入导出与保存）
+    this.root.querySelector(".editor-index-open")
+      ?.addEventListener("click", () => this.openIndexDialog("json"));
+    this.root.querySelector(".editor-index-gui-open")
+      ?.addEventListener("click", () => this.openIndexDialog("gui"));
+    this.root.querySelector(".editor-index-switch-gui")
+      ?.addEventListener("click", () => this.openIndexDialog("gui"));
+    this.root.querySelector(".editor-index-switch-json")
+      ?.addEventListener("click", () => this.openIndexDialog("json"));
+    this.root.querySelectorAll(".editor-index-close").forEach(button => {
+      button.addEventListener("click", () => this.closeIndexDialog());
+    });
+    this.root.querySelectorAll(".editor-index-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", event => {
+        if (event.target === event.currentTarget) this.closeIndexDialog();
+      });
+    });
+    const indexDialog = this.activeIndexDialog;
+    indexDialog?.querySelector(".editor-index-reload")
+      ?.addEventListener("click", () => this.loadIndexIntoDialog());
+    indexDialog?.querySelector(".editor-index-copy")
+      ?.addEventListener("click", () => this.copyIndexJson());
+    indexDialog?.querySelector(".editor-index-download")
+      ?.addEventListener("click", () => this.downloadIndexJson());
+    indexDialog?.querySelector(".editor-index-file-input")
+      ?.addEventListener("change", event => this.readIndexFile(event));
+    indexDialog?.querySelector(".editor-index-textarea")
+      ?.addEventListener("input", event => this.handleIndexInput(event));
+    indexDialog?.querySelector(".editor-index-save")
+      ?.addEventListener("click", () => this.saveIndex());
+    const guiBody = indexDialog?.querySelector(".editor-index-gui-body");
+    guiBody?.addEventListener("input", event => this.handleIndexGuiInput(event));
+    guiBody?.addEventListener("change", event => this.handleIndexGuiInput(event));
+    guiBody?.addEventListener("click", event => this.handleIndexGuiClick(event));
+    guiBody?.addEventListener("keydown", event => this.handleIndexGuiKeydown(event));
     // 快捷键说明面板
     this.root.querySelector(".editor-shortcuts-toggle")
       ?.addEventListener("click", () => this.toggleShortcutPanel());
@@ -1394,7 +2342,7 @@ export class EditorView {
   bindKeyboard() {
     this.unbindKeyboard?.();
     this.unbindKeyboard = bindShortcuts({
-      save: () => this.save(),
+      save: () => this.indexDialogOpen ? this.saveIndex() : this.save(),
       nextQuestion: () => this.stepQuestion(1),
       prevQuestion: () => this.stepQuestion(-1),
       nextLesson: () => this.stepLesson(1),
@@ -1404,7 +2352,13 @@ export class EditorView {
       deleteQuestion: () => this.deleteQuestion(),
       moveOptionUp: () => this.nudgeSelectedOption(-1),
       moveOptionDown: () => this.nudgeSelectedOption(1),
-      exitQuestion: () => this.exitQuestion()
+      exitQuestion: () => {
+        if (this.indexDialogOpen && !this.transferDialogOpen) {
+          this.closeIndexDialog();
+          return;
+        }
+        this.exitQuestion();
+      }
     });
   }
 
@@ -1563,6 +2517,7 @@ export class EditorView {
     if (target.closest("[data-menu-layer]")) return;
 
     if (target.closest(".editor-retry")) return this.loadSelected();
+    if (target.closest(".editor-transfer-open")) return this.openTransferDialog();
     if (target.closest(".editor-save")) return this.save();
     if (target.closest(".editor-reload")) {
       if (this.draft?.dirty) return;
@@ -2069,5 +3024,3 @@ export class EditorView {
     this.onExit?.();
   }
 }
-
-

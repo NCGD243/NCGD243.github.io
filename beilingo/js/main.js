@@ -9,6 +9,7 @@ import { LoginDialog } from "./ui/LoginDialog.js";
 import { EditorView } from "./ui/EditorView.js";
 import { loadSession, clearSession, IS_LOCAL, checkLocalServer } from "./editor/github.js";
 import { escapeHtml } from "./utils/html.js";
+import { startDecayUI } from "./decay/DecayUI.js";
 
 const root = document.getElementById("app");
 if (!root) throw new Error("Missing #app application root");
@@ -122,15 +123,28 @@ function renderEditor() {
   activeEditorView.render();
 }
 
-async function renderPoemSections(poemEntry) {
+async function renderPoemSections(poemEntry, { review = false } = {}) {
   const poem = await loadPoem(poemEntry);
   const curriculum = await loadExercises(poemEntry, poem.couplets);
   userState = Storage.load(poem, curriculum, poemEntry);
-  currentSectionId = "s1";
+  currentSectionId = curriculum.sections[0]?.id ?? "s1";
   document.body.classList.add("is-fixed-view");
   layout.classList.remove("is-home");
   renderPoemPanel(poem);
-  renderSectionDashboard();
+  if (review) {
+    startReviewLesson();
+  } else {
+    renderSectionDashboard();
+  }
+}
+
+/** 从警告小人直接进入复习：跳过阶段总览与完成弹窗，直接开始一课练习。 */
+function startReviewLesson() {
+  activeLessonView = new LessonView(root, userState, currentSectionId, 0, () => {
+    activeLessonView = null;
+    renderLessons();
+  });
+  activeLessonView.render();
 }
 
 function renderSectionDashboard() {
@@ -206,6 +220,7 @@ function setPoemTitleWidth(poemPanel) {
 }
 
 renderHome();
+startDecayUI({ onReview: poemEntry => renderPoemSections(poemEntry, { review: true }) });
 
 // poem.json 里每句都带标点（"床前明月光，"）。标点单独渲染但放在高亮 span 里面，
 // 这样高亮/遮罩时标点跟着诗句一起变色，不会留在外面突兀地露出来。

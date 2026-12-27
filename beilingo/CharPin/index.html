@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f2e8">
+    <title>CharPin · 部件拼字</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-lesson">
+<header class="status-bar">
+    <div class="status-bar-inner">
+        <div class="status-brand">
+            <span class="status-brand-seal">拼</span>
+            <div class="status-brand-text">
+                <strong>CharPin</strong>
+                <span>部件拼字 · 离线练习</span>
+            </div>
+        </div>
+        <div class="status-metrics">
+            <span class="progress" id="progress">本次完成 0 字</span>
+        </div>
+    </div>
+</header>
+<div class="lesson-panel">
+    <div class="progress-track" role="progressbar" aria-label="本字拼字进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progressFill"></span>
+    </div>
+
+    <section class="toolbar" aria-label="练习设置">
+        <div class="field"><label for="mode">学习模式</label><select id="mode">
+            <option value="recognition">识字 · 看字拼字</option>
+            <option value="recall">记忆 · 看后默拼</option>
+            <option value="context">语境 · 填字拼字</option>
+        </select></div>
+        <div class="field"><label for="depth">部件层级</label><select id="depth">
+            <option value="adaptive">自适应</option>
+            <option value="basic">基础</option>
+            <option value="detail">细分</option>
+        </select></div>
+        <form id="search" class="field search"><label for="query">查找汉字</label>
+            <div><input id="query" placeholder="输入一个汉字" maxlength="2" autocomplete="off">
+                <button type="submit">开始</button>
+            </div>
+        </form>
+    </section>
+
+    <div class="notice" id="notice" role="status" hidden></div>
+
+    <div class="lesson-workspace">
+        <section class="question" aria-label="拼字题">
+            <div class="prompt">
+                <div>
+                    <p class="question-instruction" id="instruction">看字拼出部件</p>
+                    <div id="target" class="target"></div>
+                    <p id="promptText" class="pinyin"></p>
+                </div>
+                <button id="hintBtn" class="play-button" type="button" hidden>看提示</button>
+            </div>
+
+            <div class="board-wrap">
+                <svg id="board" viewBox="0 0 1024 1024" role="group" aria-label="部件放置区域"></svg>
+                <div id="complete" class="complete" hidden>✓ 拼字成功</div>
+            </div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel inventory parts-section" aria-label="可用部件">
+            <div class="inventory-header">
+                <div><h2>可用部件</h2>
+                    <p id="inventoryHint">先选择部件</p></div>
+                <span class="counter" id="counter"></span>
+            </div>
+            <div id="parts" class="parts" aria-label="可选部件"></div>
+            <div id="learning" hidden></div>
+            <div id="structure" hidden></div>
+        </section>
+    </div>
+</div>
+<button id="next" type="button" class="primary-button floating-next">下一个字 <span aria-hidden="true">→</span></button>
+<div id="offlineLoading" role="status"
+     style="position:fixed;inset:0;background:#f6f2e8;display:grid;place-items:center;z-index:1000;color:#302f2b;font:600 16px 'PingFang SC','Microsoft YaHei',sans-serif">
+    正在加载离线汉字数据…
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script>
+    (function () {
+        var fill = document.getElementById('progressFill');
+        var track = document.querySelector('.progress-track');
+        var counter = document.getElementById('counter');
+        function sync() {
+            var m = (counter.textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+            var pct = m && Number(m[2]) > 0 ? Math.round(Number(m[1]) / Number(m[2]) * 100) : 0;
+            fill.style.width = pct + '%';
+            track.setAttribute('aria-valuenow', String(pct));
+            track.setAttribute('aria-valuetext', (m ? m[1] + ' / ' + m[2] : '0 / 0') + ' 个部件');
+        }
+        if (window.MutationObserver) {
+            new MutationObserver(sync).observe(counter, {childList: true, characterData: true, subtree: true});
+        }
+        sync();
+    })();
+</script>
+</body>
+</html>
