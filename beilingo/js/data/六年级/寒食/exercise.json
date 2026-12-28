@@ -740,6 +740,42 @@
               "type": "spell",
               "covered": [
                 [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "春城无处不飞花，______。______，轻烟散入五侯家",
+                "answer": "寒食东风御柳斜，日暮汉宫传蜡烛"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l3q3",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  2
+                ],
+                [
                   2,
                   1
                 ],
@@ -752,16 +788,44 @@
                 [
                   1,
                   1
+                ]
+              ],
+              "prompt": "填写句子",
+              "otherInfo": {
+                "content": "春城无处不飞花，______。______，______。",
+                "answer": "寒食东风御柳斜。日暮汉宫传蜡烛，轻烟散入五侯家。"
+              },
+              "pinyinInfo": {
+                "show": false
+              }
+            },
+            {
+              "id": "s4l3q4",
+              "type": "spell",
+              "covered": [
+                [
+                  1,
+                  1
                 ],
                 [
                   1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "highlighted": [
+                [
+                  2,
                   2
                 ]
               ],
               "prompt": "填写句子",
               "otherInfo": {
-                "content": "春城无处不飞花，寒食东风御柳斜。______，______",
-                "answer": "日暮汉宫传蜡烛，轻烟散入五侯家"
+                "content": "______，______。______，轻烟散入五侯家",
+                "answer": "春城无处不飞花，寒食东风御柳斜。日暮汉宫传蜡烛。"
               },
               "pinyinInfo": {
                 "show": false
