@@ -155,6 +155,30 @@
           </div>
         </div>
 
+        <div class="field">
+          <div class="field-head">
+            <label for="rSeg">每段几句</label>
+            <span class="hint">推荐 1</span>
+            <span class="field-value" id="vSeg">1 句</span>
+          </div>
+          <div class="range-row">
+            <input type="range" id="rSeg" min="1" max="5" step="1" value="1">
+            <input class="num" id="nSeg" type="number" min="1" max="5" step="1" value="1" inputmode="numeric" aria-label="每段句数">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rSegChars">每段几个字</label>
+            <span class="hint">按标点切分 · 推荐 30</span>
+            <span class="field-value" id="vSegChars">30 字</span>
+          </div>
+          <div class="range-row">
+            <input type="range" id="rSegChars" min="10" max="60" step="5" value="30">
+            <input class="num" id="nSegChars" type="number" min="10" max="60" step="5" value="30" inputmode="numeric" aria-label="每段参考字数">
+          </div>
+        </div>
+
         <div class="field wide">
           <div class="field-head">
             <label>朗读方式</label>
@@ -167,7 +191,7 @@
         </div>
         <div class="field wide" id="startField">
           <div class="field-head">
-            <label for="nStart">从第几句开始</label>
+            <label for="nStart" id="startLabel">从第几句开始</label>
             <span class="hint" id="startHint">上次写到第 <b>0</b> 句</span>
           </div>
           <div class="start-row">
@@ -247,7 +271,7 @@
     <h2 id="sumTitle">听写完成</h2>
     <p class="sub" id="sumSub">观潮 · 四年级上册</p>
     <div class="stats">
-      <div><b id="sumSent">0</b><span>句子</span></div>
+      <div><b id="sumSent">0</b><span id="sumSentUnit">句子</span></div>
       <div><b id="sumChars">0</b><span>本次为第几次</span></div>
       <div><b id="sumPlays">0</b><span>朗读次数</span></div>
       <div><b id="sumTime">0′</b><span>用时</span></div>

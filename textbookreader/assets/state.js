@@ -13,6 +13,8 @@
       factor: 0.15,
       gap: 1.5,
       perRow: 8,
+      sentPerSeg: 1,
+      charsPerSeg: 30,
       mode: 'auto',
     },
     running: false,
@@ -31,6 +33,8 @@
     factor:   { min: 0,  max: 0.5, step: 0.01, def: 0.15, decimals: 2 },
     gap:      { min: 0,  max: 6,   step: 0.5, def: 1.5,  decimals: 1 },
     perRow:   { min: 4,  max: 12,  step: 1,  def: 8,    decimals: 0 },
+    sentPerSeg: { min: 1, max: 5, step: 1,  def: 1,    decimals: 0 },
+    charsPerSeg: { min: 10, max: 60, step: 5, def: 30, decimals: 0 },
   };
 
   /** Snap to the nearest step from `min`, then clamp into [min, max]. */
@@ -208,25 +212,223 @@
     return data;
   }
 
-  function splitSentences(text) {
-    const cleaned = String(text).replace(/\r/g, '').replace(/[ \t\u3000]+/g, ' ');
-    const parts = cleaned.split(/(?<=[。！？；!?])|\n/);
+  /* Split an article into dictation lines. Rules:
+     - punctuation decides the cuts; charsPerSeg (default/recommended 30) is
+       only a reference for how long a line is comfortable, never a hard cutoff;
+     - primary boundaries: 。！？；!? and double quotes (“ ” ") -- a closing
+       quote stays with the sentence it ends, and a quoted sentence that starts
+       a line (after ：/sentence end/paragraph start) gets its own line;
+       embedded quotes like 从“无”中看出“有” stay inside their sentence;
+     - never merge across paragraphs;
+     - a long sentence is broken only at punctuation (，、：,;……——), using
+       dynamic programming to balance line lengths around the charsPerSeg
+       reference with as few cuts as possible; a span without an internal
+       punctuation break stays whole rather than being cut mid-phrase;
+     - no text is rewritten or dropped, only cut. */
+  function segRef() {
+    return clampSetting('charsPerSeg', State.settings.charsPerSeg);
+  }
+  const SEG_END = /[。！？；!?]/;
+  const SEG_SOFT = /[，、：,;]/;
+  const SEG_CLOSE = /[”’"'）】》〕]/;
+  const SEG_OPEN = /[“‘"'（【《〔]/;
+  const SEG_PUNCT = /[，、：,;。！？；!?”’"'）】》〕“‘（【《〔…—·\-‑]/;
+  const SEG_LEAD_OK = /[“‘"'（【《〔]|——|……/;
+  const SEG_NO_START = /[的了吗着过地得不和在是与把被给对向从到为以而但却又也都就才还只很更最这那之于其或及等们么呢吗吧啊呀哦嘛]/;
+  const SEG_NO_END = /[的了吗着过地得不和在是与把被给对向从到为以而但却又也都就才还只很更最这那之于其或及等]/;
+
+  function segAtoms(s) {
     const out = [];
-    for (let p of parts) {
-      p = p.trim();
-      // split very long sentences into bite-sized chunks for dictation
-      while (p.length > 42) {
-        let cut = -1;
-        for (let i = 34; i < Math.min(p.length, 42); i++) {
-          if ('，、：,;'.includes(p[i])) cut = i;
-        }
-        if (cut < 0) cut = 40;
-        out.push(p.slice(0, cut + 1).trim());
-        p = p.slice(cut + 1).trim();
-      }
-      if (p) out.push(p);
-    }
+    const re = /……|——|[A-Za-z0-9]+|[\s\S]/gu;
+    let m;
+    while ((m = re.exec(s))) out.push(m[0]);
     return out;
+  }
+  function segWidthAtom(a) {
+    return /\s/.test(a) ? 0 : a.length;
+  }
+  function segWidth(arr) {
+    let n = 0;
+    for (const a of arr) n += segWidthAtom(a);
+    return n;
+  }
+  function segJoin(arr) {
+    return arr.join('').trim();
+  }
+
+  /** True when a cut may be made right after this atom: only punctuation. */
+  function segCanCutAfter(a) {
+    return SEG_SOFT.test(a) || SEG_END.test(a) || a === '……' || a === '——';
+  }
+
+  /** Split one punctuation-bounded sentence using only punctuation cuts.
+      `ref` is a soft length target, not a limit: greedy over-splitting
+      into tiny pieces and forcing a mid-phrase cut are both avoided. */
+  function splitLongSentence(atoms, ref) {
+    const n = atoms.length;
+    const pw = [0];
+    for (let k = 0; k < n; k++) pw.push(pw[k] + segWidthAtom(atoms[k]));
+    const okStart = [true];
+    for (let k = 1; k <= n; k++) okStart.push(segCanCutAfter(atoms[k - 1]));
+    const dp = Array(n + 1).fill(Infinity);
+    const prev = Array(n + 1).fill(-1);
+    dp[0] = 0;
+    for (let j = 1; j <= n; j++) {
+      for (let i = 0; i < j; i++) {
+        if (!okStart[i] || !Number.isFinite(dp[i])) continue;
+        const span = pw[j] - pw[i];
+        if (!span) continue;
+        // Few cuts first, then stay near the reference length; overshooting
+        // a little at a punctuation mark beats cutting the phrase in half.
+        let penalty = 20 + (span <= ref
+          ? (ref - span) * 0.6
+          : (span - ref) * 5);
+        const first = atoms[i], last = atoms[j - 1], next = atoms[j];
+        if (SEG_PUNCT.test(first) && !SEG_LEAD_OK.test(first)) penalty += SEG_CLOSE.test(first) ? 100 : 260;
+        if (next !== undefined && SEG_PUNCT.test(next) && !SEG_LEAD_OK.test(next)) {
+          penalty += SEG_CLOSE.test(next) ? 80 : 220;
+        }
+        if (j < n) {
+          if (SEG_END.test(last) || SEG_CLOSE.test(last)) penalty -= 60;
+          else if (SEG_SOFT.test(last)) penalty -= 20;
+          if (SEG_OPEN.test(last)) penalty += 60;
+          if (SEG_NO_END.test(last)) penalty += 25;
+          if (next !== undefined && SEG_NO_START.test(next)) penalty += 25;
+          if (next !== undefined && SEG_OPEN.test(next)) penalty -= 10;
+          if (span <= 3) penalty += 40;
+        } else if (span <= 2) {
+          penalty += 20;
+        }
+        const cost = dp[i] + penalty;
+        if (cost < dp[j]) { dp[j] = cost; prev[j] = i; }
+      }
+    }
+    if (!Number.isFinite(dp[n])) return [segJoin(atoms)];
+    const out = [];
+    for (let j = n; j > 0; j = prev[j]) out.push(segJoin(atoms.slice(prev[j], j)));
+    return out.reverse();
+  }
+
+  const SEG_CACHE = new Map();
+
+  /** Split into punctuation-bounded sentences (no grouping yet).
+      Cached by (reference length, text) so changing the setting invalidates it. */
+  function splitRawSentences(text) {
+    const raw = String(text);
+    const ref = segRef();
+    const key = ref + '\u0000' + raw;
+    if (SEG_CACHE.has(key)) return SEG_CACHE.get(key);
+    const cleaned = raw.replace(/\r/g, '').replace(/[ \t\u3000]+/g, ' ');
+    const out = [];
+    for (const para of cleaned.split('\n')) {
+      const atoms = segAtoms(para.trim());
+      if (!atoms.length) continue;
+      // Sentence endings (。！？；!?) and double quotes (“ ” ") are the
+      // primary boundaries, with closing quotes kept on the sentence they end.
+      const sents = [];
+      let cur = [];
+      let quoteDepth = 0;
+      let straightOpen = false;
+      let quoteStandalone = false;
+      for (let i = 0; i < atoms.length; i++) {
+        const a = atoms[i];
+        // An opening quote splits off a line only when it starts a quoted
+        // sentence; embedded quotes stay part of the current sentence.
+        if (a === '“' || (a === '"' && !straightOpen)) {
+          const before = segJoin(cur);
+          const standalone = !before || /[：:。！？；!?]$/.test(before);
+          if (standalone && before) { sents.push(cur); cur = []; }
+          if (standalone) quoteStandalone = true;
+          if (a === '"') straightOpen = true; else quoteDepth++;
+          cur.push(a);
+          continue;
+        }
+        cur.push(a);
+        if (a === '”' && quoteDepth > 0) {
+          quoteDepth--;
+          if (quoteStandalone && quoteDepth === 0) {
+            // A quote followed by a comma (e.g. “为”，就是“做”。) is embedded
+            // in a larger sentence, not a standalone quoted line.
+            if (atoms[i + 1] !== undefined && SEG_SOFT.test(atoms[i + 1])) {
+              quoteStandalone = false;
+            } else {
+              sents.push(cur);
+              cur = [];
+              quoteStandalone = false;
+            }
+          }
+          continue;
+        }
+        if (a === '"' && straightOpen) {
+          straightOpen = false;
+          if (quoteStandalone) {
+            if (atoms[i + 1] !== undefined && SEG_SOFT.test(atoms[i + 1])) {
+              quoteStandalone = false;
+            } else {
+              sents.push(cur);
+              cur = [];
+              quoteStandalone = false;
+            }
+          }
+          continue;
+        }
+        if (SEG_END.test(a)) {
+          while (i + 1 < atoms.length &&
+                 (SEG_CLOSE.test(atoms[i + 1]) || SEG_SOFT.test(atoms[i + 1]) ||
+                  atoms[i + 1] === '……' || atoms[i + 1] === '——' ||
+                  SEG_END.test(atoms[i + 1]) || /\s/.test(atoms[i + 1]))) {
+            const nxt = atoms[++i];
+            cur.push(nxt);
+            if (nxt === '"') straightOpen = false;
+            else if (nxt === '”' && quoteDepth > 0) quoteDepth--;
+          }
+          quoteDepth = 0;
+          straightOpen = false;
+          quoteStandalone = false;
+          sents.push(cur);
+          cur = [];
+        }
+      }
+      if (cur.length) sents.push(cur);
+      for (const s of sents) {
+        if (segWidth(s) <= ref) {
+          const t = segJoin(s);
+          if (t) out.push(t);
+        } else {
+          for (const t of splitLongSentence(s, ref)) if (t) out.push(t);
+        }
+      }
+    }
+    // A closing quote stranded at the start of a line by a source line break
+    // belongs to the previous line when there is room.
+    for (let i = 1; i < out.length; i++) {
+      const m = /^[”’"'）】》〕]+/.exec(out[i]);
+      if (m && out[i - 1].replace(/\s/g, '').length + m[0].length <= ref) {
+        out[i - 1] += m[0];
+        out[i] = out[i].slice(m[0].length).trim();
+      }
+    }
+    const res = out.filter(Boolean);
+    if (SEG_CACHE.size > 600) SEG_CACHE.clear();
+    SEG_CACHE.set(key, res);
+    return res;
+  }
+
+  /** Dictation items: group N consecutive sentences into one 段 (default 1,
+      i.e. one sentence per item). Every consumer goes through here so queue,
+      estimate, resume position and answer sheet always agree. */
+  function splitSentences(text) {
+    const raw = splitRawSentences(text);
+    const n = clampSetting('sentPerSeg', State.settings.sentPerSeg);
+    if (n <= 1) return raw;
+    const out = [];
+    for (let i = 0; i < raw.length; i += n) out.push(raw.slice(i, i + n).join(''));
+    return out;
+  }
+
+  /** UI noun for one dictation item: 句 when 1 sentence per item, 段 otherwise. */
+  function unitLabel() {
+    return clampSetting('sentPerSeg', State.settings.sentPerSeg) > 1 ? '段' : '句';
   }
 
   function hanziOnly(text) {
@@ -255,6 +457,6 @@
     State, LIMITS, clampSetting,
     loadSettings, saveSettings, loadBooks, loadArticles,
     loadProgress, saveProgress, getEntry, markDone, savePosition, doneCount, progressSummary, clearProgress,
-    splitSentences, hanziOnly, repeatCount, estimate,
+    splitSentences, splitRawSentences, unitLabel, hanziOnly, repeatCount, estimate,
   };
 })();

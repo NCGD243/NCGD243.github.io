@@ -1,6 +1,6 @@
 /* Session engine: sentence dictation -> summary */
 (function () {
-  const { State, splitSentences, repeatCount, markDone, savePosition } = window.AppState;
+  const { State, splitSentences, repeatCount, markDone, savePosition, unitLabel } = window.AppState;
   const Synth = window.Synth;
   const stage = document.getElementById('stage');
   const controls = document.getElementById('controls');
@@ -40,11 +40,11 @@
   };
 
   /* ---------------- stage builders ---------------- */
-  function cellSize(perRow) {
+  function cellSize(perRow, rows) {
     const avail = Math.min(window.innerWidth, 1280) - (window.innerWidth < 760 ? 60 : 120);
     const stageH = Math.max(280, window.innerHeight - 230);
     const byW = Math.floor((Math.min(avail, 560) - 44) / perRow) - 6;
-    const byH = Math.floor(stageH / 3) - 10;
+    const byH = Math.floor(stageH / (rows || 3)) - 10;
     return Math.max(22, Math.min(74, byW, byH));
   }
 
@@ -53,7 +53,7 @@
     cells.className = 'cells';
     cells.id = 'cells';
     const perRow = opts.perRow || Math.max(3, Math.min(16, Number(State.settings.perRow) || 8));
-    const size = opts.size || cellSize(perRow);
+    const size = opts.size || cellSize(perRow, opts.rows);
     cells.style.gridTemplateColumns = `repeat(${perRow}, ${size}px)`;
     cells.style.setProperty('--cell', size + 'px');
     for (let i = 0; i < count; i++) {
@@ -64,14 +64,17 @@
     return cells;
   }
 
-  function sentencePanel() {
+  function sentencePanel(chars) {
     const wrap = document.createElement('div');
     wrap.className = 'grid-paper';
     const head = document.createElement('div');
     head.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;font-size:12px;color:var(--ink-3);letter-spacing:.1em';
-    head.innerHTML = '<span id="sentLabel">第 1 句</span><span id="sentMeta" style="letter-spacing:.04em"></span>';
+    head.innerHTML = `<span id="sentLabel">第 1 ${unitLabel()}</span><span id="sentMeta" style="letter-spacing:.04em"></span>`;
     const perRow = Math.max(3, Math.min(16, Number(State.settings.perRow) || 8));
-    const cells = buildCells(perRow * 3);
+    // A grouped 段 can be longer than the old fixed three rows: add rows as
+    // needed and shrink the cells to keep the whole sheet inside the stage.
+    const rows = Math.max(3, Math.ceil((chars || 0) / perRow));
+    const cells = buildCells(perRow * rows, { rows });
     wrap.append(head, cells);
     return wrap;
   }
@@ -104,7 +107,7 @@
     };
 
     if (S.awaitingStart) {
-      mk(isLast() ? '▶ 开始最后一句' : '▶', 'seal', () => playCurrent(), 'Space');
+      mk(isLast() ? `▶ 开始最后${unitLabel()}` : '▶', 'seal', () => playCurrent(), 'Space');
       mk('调整参数', '', () => document.getElementById('btnTune').click());
       spacer();
       mk('结束', '', () => finish(false), 'Esc');
@@ -114,11 +117,11 @@
        it. It stays on screen (greyed out) instead of appearing halfway through
        the lesson: a control that pops into existence moves its neighbours. */
     const repeatBtn = () => mk('重复读', '', () => repeatExtra(), 'R', !canRepeat());
-    const fwdBtn = () => mk(isLast() ? '完成' : '下一句', isLast() ? 'seal' : '', () => skip(), '→',
+    const fwdBtn = () => mk(isLast() ? '完成' : `下一${unitLabel()}`, isLast() ? 'seal' : '', () => skip(), '→',
       S.extra > 0);
     if (!S.running) {
       mk('▶', 'seal', () => resume(), 'Space');
-      mk('上一句', '', () => prev(), '←', !canPrev());
+      mk(`上一${unitLabel()}`, '', () => prev(), '←', !canPrev());
       repeatBtn();
       fwdBtn();
       spacer();
@@ -126,7 +129,7 @@
       return;
     }
     mk('❙❙ 暂停', 'primary', () => pause(), 'Space');
-    mk('上一句', '', () => prev(), '←', !canPrev());
+    mk(`上一${unitLabel()}`, '', () => prev(), '←', !canPrev());
     repeatBtn();
     fwdBtn();
     spacer();
@@ -182,12 +185,12 @@
   }
 
   function buildStage(item) {
-    stage.replaceChildren(sentencePanel());
-    const no = Math.min(S.index + 1, S.sentenceCount);
-    document.getElementById('sentLabel').innerHTML = ratioBar(no, S.sentenceCount, '句');
     /* item.text is what gets spoken; item.plain is the same line without the
        pronunciation hints, which is what the reader sees and counts. */
     const shown = item.plain || item.text;
+    stage.replaceChildren(sentencePanel(shown.replace(/\s/g, '').length));
+    const no = Math.min(S.index + 1, S.sentenceCount);
+    document.getElementById('sentLabel').innerHTML = ratioBar(no, S.sentenceCount, unitLabel());
     document.getElementById('sentMeta').textContent =
       `读 ${item.repeat} 遍 · ${shown.replace(/\s/g, '').length} 字`;
     const cells = stage.querySelectorAll('.cell');
@@ -303,7 +306,7 @@
     if (!canRepeat()) {
       meta.textContent = done + (isLast()
         ? ' · 写好后稍等就会进入完成页'
-        : ' · 写好后按 → 进入下一句');
+        : ` · 写好后按 → 进入下一${unitLabel()}`);
       return;
     }
     /* Unlocked: say so in place of the instruction. R would be easier to type
@@ -560,17 +563,17 @@
     wrap.innerHTML = `
       <div class="mark">听</div>
       <h3></h3>
-      <p>屏幕上不会出现原文。听清一句，再在田字格里写下来；句子越长，读的遍数越多。</p>
+      <p>屏幕上不会出现原文。听清${unitLabel()}，再在田字格里写下来；内容越长，读的遍数越多。</p>
       <div class="meta">
-        <div><b>${remaining}</b>${startAt > 1 ? ' 句待写' : '句子'}</div>
-        <div><b>${startAt > 1 ? `第 ${startAt}` : '第 1'}</b>句开始</div>
+        <div><b>${remaining}</b>${startAt > 1 ? ` ${unitLabel()}待写` : (unitLabel() === '句' ? '句子' : '段')}</div>
+        <div><b>${startAt > 1 ? `第 ${startAt}` : '第 1'}</b>${unitLabel()}开始</div>
         <div><b>${est.seconds < 90 ? '<2' : Math.round(est.seconds / 60)}</b>分钟</div>
       </div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <button class="btn btn-primary" id="introGo" type="button">${startAt > 1 ? `从第 ${startAt} 句开始` : '开始第一句'}</button>
+        <button class="btn btn-primary" id="introGo" type="button">${startAt > 1 ? `从第 ${startAt} ${unitLabel()}开始` : `开始第一${unitLabel()}`}</button>
         <button class="btn btn-quiet" id="introTune" type="button">调整参数</button>
       </div>
-      <p class="touch-hint">点底部的「暂停 / 上一句 / 下一句」即可操作，无需键盘。</p>`;
+      <p class="touch-hint">点底部的「暂停 / 上一${unitLabel()} / 下一${unitLabel()}」即可操作，无需键盘。</p>`;
     wrap.querySelector('h3').textContent = article.title;
     return wrap;
   }
@@ -663,8 +666,8 @@
     S.startedAt = Date.now();
     document.documentElement.dataset.wpm = State.settings.wpm;
     sessLesson.textContent = article.title;
-    sessBook.textContent = `${State.book.grade} 年级${State.book.volume}册 · 共 ${sentences.length} 句`
-      + (S.index > 0 ? ` · 从第 ${from} 句开始` : '');
+    sessBook.textContent = `${State.book.grade} 年级${State.book.volume}册 · 共 ${sentences.length} ${unitLabel()}`
+      + (S.index > 0 ? ` · 从第 ${from} ${unitLabel()}开始` : '');
     window.Views.show(window.Views.viewSession);
     updateProgress();
 

@@ -1,6 +1,6 @@
 /* Views: library, setup, summary */
 (function () {
-  const { State, splitSentences, estimate, doneCount, getEntry, loadProgress, progressSummary, clearProgress, hanziOnly } = window.AppState;
+  const { State, splitSentences, estimate, doneCount, getEntry, loadProgress, progressSummary, clearProgress, hanziOnly, unitLabel } = window.AppState;
   const viewLibrary = document.getElementById('viewLibrary');
   const viewSetup = document.getElementById('viewSetup');
   const viewSummary = document.getElementById('viewSummary');
@@ -161,14 +161,14 @@
         <span class="t"></span>
         <span class="a"></span>
         <span class="foot">
-          <span>${sents} 句</span>
+          <span>${sents} ${unitLabel()}</span>
           <span>·</span>
           <span>${hanziOnly(a.text).length} 字</span>
           ${done
             ? `<span style="margin-left:auto" class="done">✓ 已练 ${done} 次</span>`
             : ''}
         </span>
-        ${resume ? `<span class="resume">上次写到第 ${resume} 句</span>` : ''}`;
+        ${resume ? `<span class="resume">上次写到第 ${resume} ${unitLabel()}</span>` : ''}`;
       card.querySelector('.t').textContent = a.title;
       card.querySelector('.a').textContent = a.author || '';
       card.addEventListener('click', () => openSetup(a, n));
@@ -342,6 +342,8 @@
     ['factor', 'rFactor', 'nFactor', 'vFactor'],
     ['gap', 'rGap', 'nGap', 'vGap'],
     ['perRow', 'rChars', 'nChars', 'vChars'],
+    ['sentPerSeg', 'rSeg', 'nSeg', 'vSeg'],
+    ['charsPerSeg', 'rSegChars', 'nSegChars', 'vSegChars'],
   ];
 
   function paintRange(input) {
@@ -353,7 +355,10 @@
   function fmtSetting(key, value) {
     const lim = window.AppState.LIMITS[key];
     const d = lim ? lim.decimals : 0;
-    return key === 'gap' ? `${Number(value).toFixed(d)} 秒` : Number(value).toFixed(d);
+    if (key === 'gap') return `${Number(value).toFixed(d)} 秒`;
+    if (key === 'sentPerSeg') return `${Number(value).toFixed(d)} 句`;
+    if (key === 'charsPerSeg') return `${Number(value).toFixed(d)} 字`;
+    return Number(value).toFixed(d);
   }
 
   /** Push one clamped value into State + both inputs + the readout. */
@@ -441,12 +446,13 @@
   function updateSetupInfo() {
     if (!State.article) return;
     const est = estimate(State.article);
-    els.sub.textContent = `共 ${est.sentences} 句 · ${est.chars} 个不同的字 · 预计 ${fmtTime(est.seconds)} 分钟`;
-    const modeText = s.mode === 'auto' ? '自动连读' : s.mode === 'manual' ? '每句手动开始' : '静音计时（不使用语音）';
+    const unit = unitLabel();
+    els.sub.textContent = `共 ${est.sentences} ${unit} · ${est.chars} 个不同的字 · 预计 ${fmtTime(est.seconds)} 分钟`;
+    const modeText = s.mode === 'auto' ? '自动连读' : s.mode === 'manual' ? `每${unit}手动开始` : '静音计时（不使用语音）';
     els.preview.innerHTML =
-      `每句至少读 <b>${s.minCount}</b> 遍，并按句长追加（每字 <b>${Number(s.factor).toFixed(2)}</b> 遍）；` +
+      `每${unit}至少读 <b>${s.minCount}</b> 遍，并按长度追加（每字 <b>${Number(s.factor).toFixed(2)}</b> 遍）；` +
       `语速 <b>${s.wpm}</b> 字/分，遍与遍之间停 <b>${Number(s.gap).toFixed(1)}</b> 秒。` +
-      `<br>方式：<b>${modeText}</b>；每行 <b>${s.perRow}</b> 个田字格；读完最后一句即结束。`;
+      `<br>方式：<b>${modeText}</b>；每段 <b>${s.sentPerSeg}</b> 句、参考 <b>${s.charsPerSeg}</b> 字；每行 <b>${s.perRow}</b> 个田字格；读完最后${unit}即结束。`;
     const hint = document.getElementById('voiceHint');
     hint.textContent = s.mode === 'silent'
       ? '静音模式：按节奏停顿，供你默写'
@@ -476,13 +482,14 @@
     const raw = Number(input.value) || 1;
     const value = Math.max(1, Math.min(total || 1, Math.round(raw)));
     input.value = String(value);
-    document.getElementById('startTotal').textContent = `共 ${total} 句`;
+    document.getElementById('startLabel').textContent = `从第几${unitLabel()}开始`;
+    document.getElementById('startTotal').textContent = `共 ${total} ${unitLabel()}`;
     const resume = resumePoint();
     const hint = document.getElementById('startHint');
-    hint.innerHTML = resume ? `上次写到第 <b>${resume}</b> 句` : '从头开始';
+    hint.innerHTML = resume ? `上次写到第 <b>${resume}</b> ${unitLabel()}` : '从头开始';
     const btnR = document.getElementById('btnStartResume');
     btnR.disabled = !resume;
-    btnR.textContent = resume ? `续读第 ${resume} 句` : '续读';
+    btnR.textContent = resume ? `续读第 ${resume} ${unitLabel()}` : '续读';
     return value;
   }
 
@@ -540,6 +547,7 @@
     document.getElementById('sumTitle').textContent = summary.title || '听写完成';
     document.getElementById('sumSub').textContent = `${summary.article} · ${summary.book}`;
     document.getElementById('sumSent').textContent = summary.sentences;
+    document.getElementById('sumSentUnit').textContent = unitLabel() === '句' ? '句子' : '段';
     document.getElementById('sumChars').textContent = summary.record && summary.record.entry ? summary.record.entry.n : '—';
     document.getElementById('sumPlays').textContent = summary.plays;
     document.getElementById('sumTime').textContent = summary.seconds < 90 ? '<2′' : `${Math.round(summary.seconds / 60)}′`;
@@ -594,7 +602,7 @@
     ans.wrongChars = new Set();
     ans.wrongLines = new Set();
     document.getElementById('ansTitle').textContent = article.title || '';
-    document.getElementById('ansSub').textContent = `${ans.lines.length} 句`;
+    document.getElementById('ansSub').textContent = `${ans.lines.length} ${unitLabel()}`;
     renderAnswerBody();
     updateAnswerTally();
     show(viewAnswer);
@@ -618,9 +626,9 @@
       no.type = 'button';
       no.className = 'no';
       no.textContent = String(i + 1).padStart(2, '0');
-      no.title = '整句写错';
+      no.title = `整${unitLabel()}写错`;
       no.setAttribute('aria-pressed', 'false');
-      no.setAttribute('aria-label', `第 ${i + 1} 句整句写错`);
+      no.setAttribute('aria-label', `第 ${i + 1} ${unitLabel()}整${unitLabel()}写错`);
       no.addEventListener('click', (e) => { e.stopPropagation(); toggleAnswerLine(i); });
 
       const txt = document.createElement('span');
