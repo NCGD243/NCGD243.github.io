@@ -1,11 +1,14 @@
 /**
  * 记忆衰减数据层。
  *
- * 每首背完的诗按最后复习时间戳 lastReviewAt 线性变淡：
- *   decayDuration = min(maxDuration, D1 * k^(reviewCount - 1))
- *   strength      = clamp(1 - (now - lastReviewAt) / decayDuration, 0, 1)
+ * 每首背完的诗按最后复习时间戳 lastReviewAt 做幂律衰减：
+ *   n    = reviewCount（首次背完为 1，每复习一次 +1）
+ *   tn   = t1 * k^(n - 1)                    （天，t1=1.5, k=1.5）
+ *   x    = (now - lastReviewAt) / 一天        （天）
+ *   f(x) = 1 / (1 + x / tn)^p                （p=0.6，即色条长度比）
  *
- * - reviewCount 从 1 开始（首轮 = D1），每复习完成一次 +1，衰减慢一档。
+ * - warningThreshold（y1=0.5）：跌破时每个周期弹一次警告小人。
+ * - vanishedThreshold（y2=0.3）：跌破时标记为「忘了」，不再弹警告。
  * - warnedCycle 记录已弹过警告小人的轮次，保证同一衰减周期只弹一次。
  * - 存储键 poem_app_state_decay_v1 以 poem_app_state 开头，因此账号系统会把它
  *   随进度快照一起换出/换入，无需改动 AccountStore.js。
@@ -14,6 +17,7 @@ import { DECAY_CONFIG, DECAY_STORAGE_KEY } from "../config.js";
 import { Storage } from "../storage/Storage.js";
 
 export const DECAY_CHANGE_EVENT = "beilingo:decay-change";
+export const DAY_MS = 24 * 60 * 60 * 1000;
 
 let config = {
   ...DECAY_CONFIG,
@@ -22,7 +26,7 @@ let config = {
     : {})
 };
 
-/** 运行时覆盖配置项（D1 / k / warningThreshold / maxDuration / 文案）。 */
+/** 运行时覆盖配置项（t1 / k / p / warningThreshold / vanishedThreshold / 文案）。 */
 export function setDecayConfig(partial = {}) {
   if (partial && typeof partial === "object") config = { ...config, ...partial };
   emitChange();
@@ -80,21 +84,31 @@ function writeMap(map) {
   emitChange();
 }
 
-/** 当前轮次的衰减时长（毫秒）：D1 * k^(reviewCount - 1)，封顶 maxDuration。 */
-export function decayDuration(reviewCount = 1) {
+/** 第 n 轮的时间尺度 tn（天）：t1 * k^(n - 1)。 */
+export function decayTnDays(reviewCount = 1) {
   const n = Math.max(1, Number(reviewCount) || 1);
-  const duration = config.D1 * Math.pow(config.k, n - 1);
-  const cap = Number.isFinite(config.maxDuration) && config.maxDuration > 0
-    ? config.maxDuration
-    : Infinity;
-  return Math.max(1, Math.min(cap, duration));
+  const t1 = Math.max(0.001, Number(config.t1) || DECAY_CONFIG.t1);
+  return t1 * Math.pow(config.k, n - 1);
 }
 
-/** 根据记录与当前时间计算记忆强度（0 ~ 1）；无记录返回 null。 */
+/** 第 n 轮的时间尺度 tn（毫秒），兼容旧调用名。 */
+export function decayDuration(reviewCount = 1) {
+  return decayTnDays(reviewCount) * DAY_MS;
+}
+
+/** 根据记录与当前时间计算记忆强度 f(x) = 1/(1+x/tn)^p（0 ~ 1）；无记录返回 null。 */
 export function getStrength(record, now = Date.now()) {
   if (!record || !Number.isFinite(record.lastReviewAt)) return null;
-  const elapsed = Math.max(0, now - record.lastReviewAt);
-  return Math.max(0, Math.min(1, 1 - elapsed / decayDuration(record.reviewCount)));
+  const x = Math.max(0, now - record.lastReviewAt) / DAY_MS;
+  const tn = decayTnDays(record.reviewCount);
+  const p = Math.max(0.001, Number(config.p) || DECAY_CONFIG.p);
+  return Math.max(0, Math.min(1, Math.pow(1 + x / tn, -p)));
+}
+
+/** 记忆强度跌破「了无痕」线（y2）即视为彻底遗忘。 */
+export function isVanished(strength) {
+  if (strength === null || strength === undefined) return false;
+  return strength <= config.vanishedThreshold;
 }
 
 export function getDecayRecord(poemEntry) {
@@ -170,7 +184,7 @@ export function consumeDueWarnings(poemEntries, now = Date.now()) {
     const record = map[decayKey(poemEntry)];
     if (!record) continue;
     const strength = getStrength(record, now);
-    if (strength === null || strength <= 0 || strength > config.warningThreshold) continue;
+    if (strength === null || isVanished(strength) || strength > config.warningThreshold) continue;
     if (record.warnedCycle === record.reviewCount) continue;
     record.warnedCycle = record.reviewCount;
     due.push({ poemEntry, record, strength });
@@ -188,7 +202,7 @@ export function getActiveWarnings(poemEntries, now = Date.now()) {
     const record = map[decayKey(poemEntry)];
     if (!record || record.warnedCycle !== record.reviewCount) continue;
     const strength = getStrength(record, now);
-    if (strength === null || strength <= 0 || strength > config.warningThreshold) continue;
+    if (strength === null || isVanished(strength) || strength > config.warningThreshold) continue;
     active.push({ poemEntry, record, strength });
   }
   return active;

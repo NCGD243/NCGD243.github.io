@@ -6,7 +6,7 @@ import { escapeHtml } from "../utils/html.js";
 import { getXP } from "../xp/XPStore.js";
 import { getSession } from "../account/AccountStore.js";
 import { Storage } from "../storage/Storage.js";
-import { decayKey, ensureDecayRecord, getStrength, getDecayConfig } from "../decay/DecayStore.js";
+import { decayKey, ensureDecayRecord, getStrength, getDecayConfig, isVanished } from "../decay/DecayStore.js";
 
 export const ICONS_SPRITE = `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -173,7 +173,7 @@ export function renderPoemRow(entry) {
   </button>`;
 }
 
-/** 状态标签右侧的渐变色带：左白右主题色，从右侧按强度削短；归零显示「了无痕」。 */
+/** 状态标签右侧的渐变色带：长度比 = f(x)；跌破「了无痕」线显示「了无痕」。 */
 function renderDecayStrip(entry) {
   if (poemStatus(entry) !== "done") return "";
   const strength = getStrength(ensureDecayRecord(entry));
@@ -185,7 +185,7 @@ function renderDecayStrip(entry) {
         style="clip-path:inset(0 ${cut}% 0 0 round 999px)"></span>
     </span>
     <span class="m-vanished" data-decay-vanished="${key}"
-      ${strength === 0 ? "" : "hidden"}>${escapeHtml(getDecayConfig().vanishedLabel)}</span>
+      ${isVanished(strength) ? "" : "hidden"}>${escapeHtml(getDecayConfig().vanishedLabel)}</span>
   `;
 }
 

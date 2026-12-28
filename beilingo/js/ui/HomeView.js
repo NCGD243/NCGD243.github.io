@@ -3,7 +3,7 @@ import { POEMS, loadPoem } from "../data/poem.js";
 import { escapeHtml } from "../utils/html.js";
 import { getXP } from "../xp/XPStore.js";
 import {
-  decayKey, ensureDecayRecord, getStrength, getDecayConfig
+  decayKey, ensureDecayRecord, getStrength, getDecayConfig, isVanished
 } from "../decay/DecayStore.js";
 
 export class HomeView {
@@ -264,7 +264,7 @@ export class HomeView {
   }
 }
 
-/** 已完成标签右侧的渐变色带：左白右主题色，从右侧按强度削短；归零显示「了无痕」。 */
+/** 已完成标签右侧的渐变色带：长度比 = f(x)；跌破「了无痕」线显示「了无痕」。 */
 function renderDecayStrip(poemEntry) {
   if (!Storage.isPoemMarkedComplete(poemEntry)) return "";
   const strength = getStrength(ensureDecayRecord(poemEntry));
@@ -276,6 +276,6 @@ function renderDecayStrip(poemEntry) {
         style="clip-path:inset(0 ${cut}% 0 0 round 999px)"></span>
     </span>
     <span class="poem-card-vanished" data-decay-vanished="${key}"
-      ${strength === 0 ? "" : "hidden"}>${escapeHtml(getDecayConfig().vanishedLabel)}</span>
+      ${isVanished(strength) ? "" : "hidden"}>${escapeHtml(getDecayConfig().vanishedLabel)}</span>
   `;
 }

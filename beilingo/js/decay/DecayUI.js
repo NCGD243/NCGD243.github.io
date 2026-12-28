@@ -7,8 +7,8 @@
 import { POEMS } from "../data/poem.js";
 import { escapeHtml } from "../utils/html.js";
 import {
-  DECAY_CHANGE_EVENT, decayKey, decayDuration, ensureDecayRecords,
-  getDecayRecord, getStrength, consumeDueWarnings, getActiveWarnings, getDecayConfig
+  DECAY_CHANGE_EVENT, decayKey, decayTnDays, ensureDecayRecords,
+  getDecayRecord, getStrength, isVanished, consumeDueWarnings, getActiveWarnings, getDecayConfig
 } from "./DecayStore.js";
 
 const LAYER_ID = "decay-warning-layer";
@@ -64,24 +64,24 @@ class DecayUIController {
       return [decayKey(entry), getStrength(record, now)];
     }));
 
-    // 1. 渐变色带从右侧削短：现长度 / 原长度 = 记忆强度（= 混色时主题色的权重）
+    // 1. 渐变色带从右侧削短：现长度 / 原长度 = f(x) = 1/(1+x/tn)^p
     document.querySelectorAll("[data-decay-strip]").forEach(strip => {
       const strength = strengths.get(strip.dataset.decayStrip);
       if (strength === undefined) return;
       const cut = ((1 - strength) * 100).toFixed(2);
       strip.style.clipPath = `inset(0 ${cut}% 0 0 round 999px)`;
       const record = getDecayRecord(this.entriesByKey.get(strip.dataset.decayStrip));
-      const hours = Math.round(decayDuration(record?.reviewCount) / 3600000);
-      const title = strength <= 0
+      const tn = decayTnDays(record?.reviewCount);
+      const title = isVanished(strength)
         ? getDecayConfig().vanishedLabel
-        : `记忆强度 ${Math.round(strength * 100)}% · 本轮 ${hours} 小时淡完`;
+        : `记忆强度 ${Math.round(strength * 100)}% · 第 ${record?.reviewCount ?? 1} 轮（tn=${tn.toFixed(1)} 天）`;
       strip.title = title;
       const track = strip.closest(".decay-strip-track");
       if (track) track.title = title;
     });
     document.querySelectorAll("[data-decay-vanished]").forEach(label => {
       const strength = strengths.get(label.dataset.decayVanished);
-      label.hidden = strength !== 0;
+      label.hidden = !isVanished(strength);
     });
 
     // 2. 跌破警告阈值时，每个衰减周期只弹一次小人

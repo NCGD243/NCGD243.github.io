@@ -19,17 +19,19 @@ export const DECAY_STORAGE_KEY = "poem_app_state_decay_v1";
 // 全部可调项集中在此；也可在页面加载前用 window.BEILINGO_DECAY_CONFIG 覆盖，
 // 或运行时调用 setDecayConfig({ ... }) 调整（便于测试）。
 export const DECAY_CONFIG = {
-  // D1：首次背完后的衰减时长，24 小时（毫秒）
-  D1: 24 * 60 * 60 * 1000,
-  // k：每完成一次复习，衰减时长放大 k 倍；duration = min(maxDuration, D1 * k^(reviewCount - 1))
+  // t1（τ）：首次背完后的时间尺度，1.5 天；x 与 t1 同单位（天）
+  t1: 1.5,
+  // k：每复习一次，tn 放大 k 倍；tn = t1 * k^(n - 1)
   k: 1.5,
-  // 强度降到该比例（25%）时弹出一次警告小人
-  warningThreshold: 0.25,
-  // 单轮衰减时长封顶，30 天（毫秒）
-  maxDuration: 30 * 24 * 60 * 60 * 1000,
+  // p：幂律指数；f(x) = 1 / (1 + x/tn)^p，即色条长度比
+  p: 0.6,
+  // y1：记忆强度跌破该比例（50%）时弹出一次警告小人
+  warningThreshold: 0.5,
+  // y2：记忆强度跌破该比例（30%）时标记为「忘了」
+  vanishedThreshold: 0.3,
   // 文案
-  warningMessage: "再不复习这首就要了无痕了",
-  vanishedLabel: "了无痕"
+  warningMessage: "再不复习这首就要忘了",
+  vanishedLabel: "忘了"
 };
 
 // ============ XP 系统 ============
