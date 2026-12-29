@@ -1,7 +1,9 @@
 import { shuffle } from "../utils/shuffle.js";
 
 const libraryUrl = new URL("./src/characterinfo/common_characters.txt", import.meta.url);
+const initialsUrl = new URL("./src/characterinfo/character_initials.json", import.meta.url);
 let characterLibrary;
+let characterInitials;
 
 export async function getCharacterSea(answer) {
   if (!characterLibrary) {
@@ -22,6 +24,17 @@ export async function getCharacterSea(answer) {
   const seaSize = Math.max(20, 2 * answerCharacters.length);
   const sea = [...answerCharacters, ...distractors.slice(0, seaSize - answerCharacters.length)];
   return sea.sort((first, second) => pinyinCollator.compare(first, second));
+}
+
+/** 返回 汉字 -> 拼音首字母串 的映射（多音字包含全部读音的首字母） */
+export async function getCharacterInitials() {
+  if (!characterInitials) {
+    characterInitials = fetch(initialsUrl).then(response => {
+      if (!response.ok) throw new Error(`Unable to load character initials: ${response.status}`);
+      return response.json();
+    });
+  }
+  return characterInitials;
 }
 
 const pinyinCollator = new Intl.Collator("zh-CN-u-co-pinyin");

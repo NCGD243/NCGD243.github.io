@@ -7,6 +7,7 @@
   --line: #e4ddcd;
   --red: #a64235;
   --red-dark: #84342b;
+  --red-soft: #f6dfd4;
   --green: #3d7150;
   font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
 }
@@ -449,6 +450,7 @@ h1, h2, p { margin-top: 0; }
 .character-sea { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin: 14px auto; }
 .character-tile { min-width: 0; min-height: 0; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #faf8f2; font-family: "Songti SC", "SimSun", serif; font-size: 20px; }
 .character-tile:disabled { visibility: hidden; }
+.character-tile.is-pinyin-initial { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); font-weight: 700; }
 .recite-clear { width: fit-content; flex: 0 0 auto; align-self: center; padding: 8px 12px; white-space: nowrap; }
 .feedback { margin: 18px 0 0; padding: 13px; border-radius: 12px; line-height: 1.6; }
 .feedback.is-correct { color: #285f39; background: #edf6eb; }

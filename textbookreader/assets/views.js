@@ -1,6 +1,6 @@
 /* Views: library, setup, summary */
 (function () {
-  const { State, splitSentences, estimate, doneCount, getEntry, loadProgress, progressSummary, clearProgress, hanziOnly } = window.AppState;
+  const { State, formatSentences, estimate, doneCount, getEntry, loadProgress, progressSummary, clearProgress, hanziOnly } = window.AppState;
   const viewLibrary = document.getElementById('viewLibrary');
   const viewSetup = document.getElementById('viewSetup');
   const viewSummary = document.getElementById('viewSummary');
@@ -148,7 +148,7 @@
     }
     list.forEach((a) => {
       const n = arts.indexOf(a) + 1;
-      const sents = splitSentences(a.text).length;
+      const sents = formatSentences(a.text).length;
       const entry = getEntry(a.id, bookFile);
       const done = entry ? entry.n : 0;
       // lastPos is the sentence we were on, 1-based; anything past the end means finished.
@@ -590,7 +590,7 @@
   function openAnswer(article) {
     if (!article) return;
     ans.article = article;
-    ans.lines = splitSentences(article.text || '');
+    ans.lines = formatSentences(article.text || '');
     ans.wrongChars = new Set();
     ans.wrongLines = new Set();
     document.getElementById('ansTitle').textContent = article.title || '';

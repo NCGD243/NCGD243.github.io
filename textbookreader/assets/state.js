@@ -208,23 +208,77 @@
     return data;
   }
 
+  /* Mask every “…” pair so neither 。 nor any other punctuation inside it
+     can become a split point. Masked tokens contain no punctuation. */
+  const QUOTE_PAIR = /“[^”]*”/g;
+
+  function maskQuotes(text) {
+    const saved = [];
+    const masked = String(text).replace(QUOTE_PAIR, (m) => {
+      saved.push(m);
+      return `\u0000${saved.length - 1}\u0000`;
+    });
+    return { masked, saved };
+  }
+
+  function unmask(text, saved) {
+    return text.replace(/\u0000(\d+)\u0000/g, (_, i) => saved[Number(i)] || '');
+  }
+
+  /* Two-stage split -> 2D list:
+     1. split on 。 into a 1D array of sentences;
+     2. split each sentence on any other punctuation, keeping “…” pairs whole,
+        keeping delimiters with the preceding piece so no text is lost,
+        and dropping empty strings. */
   function splitSentences(text) {
-    const cleaned = String(text).replace(/\r/g, '').replace(/[ \t\u3000]+/g, ' ');
-    const parts = cleaned.split(/(?<=[。！？；!?])|\n/);
-    const out = [];
-    for (let p of parts) {
-      p = p.trim();
-      // split very long sentences into bite-sized chunks for dictation
-      while (p.length > 42) {
-        let cut = -1;
-        for (let i = 34; i < Math.min(p.length, 42); i++) {
-          if ('，、：,;'.includes(p[i])) cut = i;
-        }
-        if (cut < 0) cut = 40;
-        out.push(p.slice(0, cut + 1).trim());
-        p = p.slice(cut + 1).trim();
+    const cleaned = String(text || '').replace(/\r/g, '').replace(/[ \t\u3000]+/g, ' ');
+    const { masked, saved } = maskQuotes(cleaned);
+    return masked.split(/(?<=。)/)
+      .map((row) => row.split(/(?<=[，、：；！？…—―─－∶～｡,;:!?])|\n+/)
+        .map((p) => unmask(p.trim(), saved))
+        .filter(Boolean))
+      .filter((row) => row.length > 0);
+  }
+
+  /* Pack the terms of one row into dictation sentences using MIN_CHAR/MAX_CHAR
+     (characters, punctuation included): take as many consecutive terms as keep
+     the total below MAX_CHAR, then pull terms from the previous group into a
+     short tail until it exceeds MIN_CHAR. */
+  function groupTerms(terms, minChar, maxChar) {
+    const groups = [];
+    let cur = [];
+    let len = 0;
+    for (const t of terms) {
+      if (!t) continue;
+      if (cur.length && len + t.length >= maxChar) {
+        groups.push(cur);
+        cur = [];
+        len = 0;
       }
-      if (p) out.push(p);
+      cur.push(t);
+      len += t.length;
+    }
+    if (cur.length) groups.push(cur);
+
+    while (groups.length >= 2) {
+      const last = groups[groups.length - 1];
+      const prev = groups[groups.length - 2];
+      let lastLen = 0;
+      for (const t of last) lastLen += t.length;
+      if (lastLen > minChar || prev.length <= 1) break;
+      last.unshift(prev.pop());
+    }
+    return groups.map((g) => g.join('')).filter(Boolean);
+  }
+
+  /* Turn the 2D split into the 1D list used for rendering and dictation. */
+  function formatSentences(text) {
+    const cfg = window.AppConfig || {};
+    const minChar = Number(cfg.MIN_CHAR) || 24;
+    const maxChar = Number(cfg.MAX_CHAR) || 42;
+    const out = [];
+    for (const row of splitSentences(text)) {
+      for (const s of groupTerms(row, minChar, maxChar)) out.push(s);
     }
     return out;
   }
@@ -239,7 +293,7 @@
   }
 
   function estimate(article) {
-    const sentences = splitSentences(article.text);
+    const sentences = formatSentences(article.text);
     let plays = 0;
     for (const s of sentences) plays += repeatCount(s);
     const sentenceMs = plays * ((60 / State.settings.wpm) * 1000 * 4.4 + State.settings.gap * 1000);
@@ -255,6 +309,6 @@
     State, LIMITS, clampSetting,
     loadSettings, saveSettings, loadBooks, loadArticles,
     loadProgress, saveProgress, getEntry, markDone, savePosition, doneCount, progressSummary, clearProgress,
-    splitSentences, hanziOnly, repeatCount, estimate,
+    splitSentences, formatSentences, hanziOnly, repeatCount, estimate,
   };
 })();

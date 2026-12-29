@@ -1,6 +1,6 @@
 /* Session engine: sentence dictation -> summary */
 (function () {
-  const { State, splitSentences, repeatCount, markDone, savePosition } = window.AppState;
+  const { State, formatSentences, repeatCount, markDone, savePosition } = window.AppState;
   const Synth = window.Synth;
   const stage = document.getElementById('stage');
   const controls = document.getElementById('controls');
@@ -637,7 +637,7 @@
     // finish()/remember() read the lesson back off State, so it has to be the
     // source of truth here too -- otherwise progress is never recorded.
     State.article = article;
-    const sentences = splitSentences(article.text);
+    const sentences = formatSentences(article.text);
     S.sentenceCount = sentences.length;
     /* Say vs show: the speech layer needs the hint-annotated line, the screen
        needs the plain one, and the repeat count must follow the visible length

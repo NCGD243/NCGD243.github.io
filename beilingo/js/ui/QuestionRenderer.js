@@ -1,6 +1,6 @@
 import { speak, stopSpeaking } from "../utils/speech.js";
 import { AUTO_PLAY_DELAY_MS, POEM_BLOCK_MOVE_DURATION_MS } from "../config.js";
-import { getCharacterSea } from "../data/characterLibrary.js";
+import { getCharacterInitials, getCharacterSea } from "../data/characterLibrary.js";
 import { poemAudioUrl, stripLinePunct } from "../data/poem.js";
 import { escapeHtml } from "../utils/html.js";
 import { shuffle } from "../utils/shuffle.js";
@@ -112,6 +112,8 @@ export class QuestionRenderer {
 
   render(container, exercise, onAnswer, isLast = false, userState = null, poemEntry = null) {
     stopActiveLineAudio();
+    this.detachInitialHighlight?.();
+    this.detachInitialHighlight = null;
     this.restorePoemPanel();
     this.highlightPoemLines(exercise.highlightLineIndices);
     this.coverPoemLines(exercise.coveredLineIndices);
@@ -366,6 +368,10 @@ export class QuestionRenderer {
     const clearButton = container.querySelector(".recite-clear");
 
     sea.textContent = "正在准备字库…";
+    const initialsPromise = getCharacterInitials().catch(error => {
+      console.warn("拼音首字母表加载失败，跳过字母高亮。", error);
+      return null;
+    });
     let characters;
     try {
       characters = await getCharacterSea(answerCharacters.join(""));
@@ -373,6 +379,8 @@ export class QuestionRenderer {
       sea.textContent = "字库加载失败，请刷新页面重试。";
       throw error;
     }
+    if (!container.isConnected) return;
+    const initialsByCharacter = await initialsPromise;
     if (!container.isConnected) return;
 
     sea.innerHTML = characters.map((character, index) =>
@@ -579,6 +587,8 @@ export class QuestionRenderer {
       renderAnswer();
     });
     submitButton.addEventListener("click", () => {
+      this.detachInitialHighlight?.();
+      this.detachInitialHighlight = null;
       const correct = selected.map(({ character }) => character).join("") === answerCharacters.join("");
       sea.querySelectorAll("button").forEach(button => {
         button.disabled = true;
@@ -588,7 +598,42 @@ export class QuestionRenderer {
       answerDisplay.replaceChildren(document.createTextNode(selected.map(({ character }) => character).join("")));
       this.showAnswerFeedback(container, correct, `正确答案：${exercise.answer}`, onAnswer);
     });
+    if (initialsByCharacter) {
+      this.detachInitialHighlight = this.bindInitialHighlight(container, sea, initialsByCharacter);
+    }
     renderAnswer();
+  }
+
+  /** 填空题：按单个字母高亮所有拼音以该字母开头的字（i 视作 y），每次按键替换上一次高亮。 */
+  bindInitialHighlight(container, sea, initialsByCharacter) {
+    const tiles = [...sea.querySelectorAll(".character-tile")];
+    const clearHighlight = () => {
+      tiles.forEach(tile => tile.classList.remove("is-pinyin-initial"));
+    };
+    const onKeydown = event => {
+      if (!container.isConnected) {
+        cleanup();
+        return;
+      }
+      if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+      if (!/^[a-z]$/i.test(event.key)) return;
+      if (document.activeElement?.matches("input, textarea, [contenteditable]")) return;
+
+      const lower = event.key.toLowerCase();
+      const letter = lower === "i" ? "y" : lower;
+      clearHighlight();
+      tiles.forEach(tile => {
+        if ((initialsByCharacter[tile.textContent] ?? "").includes(letter)) {
+          tile.classList.add("is-pinyin-initial");
+        }
+      });
+    };
+    const cleanup = () => {
+      document.removeEventListener("keydown", onKeydown);
+      clearHighlight();
+    };
+    document.addEventListener("keydown", onKeydown);
+    return cleanup;
   }
 
   bindOptions(container, exercise, onAnswer, correctIndex) {
