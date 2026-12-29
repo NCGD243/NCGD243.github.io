@@ -208,34 +208,64 @@
     return data;
   }
 
-  /* Mask every “…” pair so neither 。 nor any other punctuation inside it
-     can become a split point. Masked tokens contain no punctuation. */
-  const QUOTE_PAIR = /“[^”]*”/g;
-
-  function maskQuotes(text) {
-    const saved = [];
-    const masked = String(text).replace(QUOTE_PAIR, (m) => {
-      saved.push(m);
-      return `\u0000${saved.length - 1}\u0000`;
-    });
-    return { masked, saved };
+  /* Level 1: 。 and “…” pairs sit at the same hierarchy. A “…” pair becomes
+     its own item; otherwise a piece ends after 。 or before the next “. */
+  function splitLevelOne(text) {
+    const out = [];
+    let buf = '';
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] === '“') {
+        const end = text.indexOf('”', i + 1);
+        if (end >= 0) {
+          if (buf) { out.push(buf); buf = ''; }
+          out.push(text.slice(i, end + 1));
+          i = end;
+          continue;
+        }
+      }
+      buf += text[i];
+      if (text[i] === '。') { out.push(buf); buf = ''; }
+    }
+    if (buf) out.push(buf);
+    return out.map((s) => s.trim()).filter(Boolean);
   }
 
-  function unmask(text, saved) {
-    return text.replace(/\u0000(\d+)\u0000/g, (_, i) => saved[Number(i)] || '');
+  /* Once a quote item appears, merge it with both the preceding and the
+     following item: ["...", "“...”", "..."] -> ["...“...”..."].
+     Overlapping neighborhoods (adjacent quotes) coalesce into one item. */
+  function mergeQuoted(items) {
+    const keep = new Array(items.length).fill(false);
+    for (let i = 0; i < items.length; i++) {
+      if (/^“[^”]*”$/.test(items[i])) {
+        keep[i] = true;
+        if (i > 0) keep[i - 1] = true;
+        if (i + 1 < items.length) keep[i + 1] = true;
+      }
+    }
+    const out = [];
+    let cur = '';
+    for (let i = 0; i < items.length; i++) {
+      if (keep[i]) cur += items[i];
+      else {
+        if (cur) { out.push(cur); cur = ''; }
+        out.push(items[i]);
+      }
+    }
+    if (cur) out.push(cur);
+    return out;
   }
 
   /* Two-stage split -> 2D list:
-     1. split on 。 into a 1D array of sentences;
-     2. split each sentence on any other punctuation, keeping “…” pairs whole,
-        keeping delimiters with the preceding piece so no text is lost,
-        and dropping empty strings. */
+     1. split on 。 and “…” pairs at the same level, then merge every quote
+        item with its two neighbours;
+     2. split each resulting item on the other punctuation (quotes are no
+        longer protected, so long speeches can be broken up), keeping
+        delimiters with the preceding piece and dropping empty strings. */
   function splitSentences(text) {
     const cleaned = String(text || '').replace(/\r/g, '').replace(/[ \t\u3000]+/g, ' ');
-    const { masked, saved } = maskQuotes(cleaned);
-    return masked.split(/(?<=。)/)
-      .map((row) => row.split(/(?<=[，、：；！？…—―─－∶～｡,;:!?])|\n+/)
-        .map((p) => unmask(p.trim(), saved))
+    return mergeQuoted(splitLevelOne(cleaned))
+      .map((item) => item.split(/(?<=[，、：；！？…—―─－∶～｡,;:!?])/)
+        .map((p) => p.trim())
         .filter(Boolean))
       .filter((row) => row.length > 0);
   }
