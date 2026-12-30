@@ -1,8 +1,9 @@
-/* Views: library, setup, summary */
+/* Views: library, lesson text, settings, summary, answer */
 (function () {
   const { State, formatSentences, estimate, doneCount, getEntry, loadProgress, progressSummary, clearProgress, hanziOnly } = window.AppState;
   const viewLibrary = document.getElementById('viewLibrary');
-  const viewSetup = document.getElementById('viewSetup');
+  const viewText = document.getElementById('viewText');
+  const viewSettings = document.getElementById('viewSettings');
   const viewSummary = document.getElementById('viewSummary');
   const viewProgress = document.getElementById('viewProgress');
   const viewAnswer = document.getElementById('viewAnswer');
@@ -27,11 +28,11 @@
     // viewSessionEl must be in this list: without it the dictation screen stayed
     // on the page and the summary simply stacked 800-odd px below it, so 结束
     // looked like a no-op until you scrolled down.
-    [viewLibrary, viewSetup, viewSummary, viewProgress, viewAnswer, viewSessionEl]
+    [viewLibrary, viewText, viewSummary, viewProgress, viewAnswer, viewSessionEl]
       .forEach((v) => { if (v) v.classList.add('hidden'); });
     view.classList.remove('hidden');
     if (view === viewProgress || view === viewAnswer) btnBack.classList.add('hidden');
-    else btnBack.classList.toggle('hidden', view !== viewSetup);
+    else btnBack.classList.toggle('hidden', view !== viewText);
     document.body.classList.toggle('in-session', view === viewSessionEl);
     document.body.classList.toggle('in-answer', view === viewAnswer);
     // Jump, don't glide: the body's overflow flips back on in this same frame,
@@ -171,7 +172,7 @@
         ${resume ? `<span class="resume">上次写到第 ${resume} 句</span>` : ''}`;
       card.querySelector('.t').textContent = a.title;
       card.querySelector('.a').textContent = a.author || '';
-      card.addEventListener('click', () => openSetup(a, n));
+      card.addEventListener('click', () => openText(a, n));
       grid.append(card);
     });
   }
@@ -316,7 +317,7 @@
     }
     const art = (State.articles || []).find((a) => a.id === articleId);
     if (!art) return;
-    openSetup(art, State.articles.indexOf(art) + 1);
+    openText(art, State.articles.indexOf(art) + 1);
   }
 
   function openProgress() {
@@ -324,12 +325,13 @@
     renderProgress();
   }
 
-  /* ---------------- Setup ---------------- */
+  /* ---------------- Lesson text & settings ---------------- */
   const s = State.settings;
   const els = {
-    book: document.getElementById('setupBook'),
-    title: document.getElementById('setupTitle'),
-    sub: document.getElementById('setupSub'),
+    book: document.getElementById('txtBook'),
+    title: document.getElementById('txtTitle'),
+    sub: document.getElementById('txtSub'),
+    body: document.getElementById('txtBody'),
     preview: document.getElementById('setupPreview'),
   };
 
@@ -368,7 +370,8 @@
     v.textContent = fmtSetting(key, value);
     s[key] = value;
     window.AppState.saveSettings();
-    if (State.article) updateSetupInfo();
+    document.documentElement.dataset.wpm = s.wpm;
+    updateSetupInfo();
     return value;
   }
 
@@ -401,7 +404,8 @@
         v.textContent = fmtSetting(key, value);
         s[key] = value;
         window.AppState.saveSettings();
-        if (State.article) updateSetupInfo();
+        document.documentElement.dataset.wpm = s.wpm;
+        updateSetupInfo();
       });
       r.addEventListener('change', () => syncSlider(key, r.value));
 
@@ -439,19 +443,15 @@
   });
 
   function updateSetupInfo() {
-    if (!State.article) return;
-    const est = estimate(State.article);
-    els.sub.textContent = `共 ${est.sentences} 句 · ${est.chars} 个不同的字 · 预计 ${fmtTime(est.seconds)} 分钟`;
     const modeText = s.mode === 'auto' ? '自动连读' : s.mode === 'manual' ? '每句手动开始' : '静音计时（不使用语音）';
     els.preview.innerHTML =
       `每句至少读 <b>${s.minCount}</b> 遍，并按句长追加（每字 <b>${Number(s.factor).toFixed(2)}</b> 遍）；` +
       `语速 <b>${s.wpm}</b> 字/分，遍与遍之间停 <b>${Number(s.gap).toFixed(1)}</b> 秒。` +
-      `<br>方式：<b>${modeText}</b>；每行 <b>${s.perRow}</b> 个田字格；读完最后一句即结束。`;
+      `<br>方式：<b>${modeText}</b>；每行 <b>${s.perRow}</b> 个田字格；改动立即生效。`;
     const hint = document.getElementById('voiceHint');
     hint.textContent = s.mode === 'silent'
       ? '静音模式：按节奏停顿，供你默写'
       : (window.Synth && window.Synth.supported ? (window.Synth.voice ? `语音：${window.Synth.voice.name}` : '使用系统中文语音') : '此浏览器不支持语音，将按节奏静音计时');
-    syncStartField();
   }
 
   /* ---- 起始句 ---- */
@@ -518,19 +518,38 @@
     });
   })();
 
-  function openSetup(article, n) {
+  /** Step 1 of the flow: read the lesson text before dictation begins. */
+  function openText(article, n) {
     State.article = article;
     document.documentElement.dataset.wpm = s.wpm;
+    const est = estimate(article);
     els.book.textContent = `${State.grade} 年级${State.volume === '上' ? '上册' : '下册'} · 第 ${String(n).padStart(2, '0')} 课`;
     els.title.textContent = article.title;
-    sliders.forEach(([key]) => syncSlider(key, s[key]));
-    document.querySelectorAll('#modeSeg button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === s.mode)));
+    els.sub.textContent = `${article.author ? article.author + ' · ' : ''}共 ${est.sentences} 句 · ${est.chars} 个不同的字 · 预计 ${fmtTime(est.seconds)} 分钟`;
+    // One line per dictation sentence so the preview matches what will be dictated.
+    els.body.textContent = formatSentences(article.text || '').join('\n');
     // Default the start sentence to the recorded position, so "继续" is one click.
     const input = startEl();
     if (input) input.value = String(resumePoint() || 1);
+    syncStartField();
+    sliders.forEach(([key]) => syncSlider(key, s[key]));
+    document.querySelectorAll('#modeSeg button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === s.mode)));
     updateSetupInfo();
-    show(viewSetup);
+    show(viewText);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /** All reading-speed and writing controls live here, reachable from any step. */
+  function openSettings() {
+    sliders.forEach(([key]) => syncSlider(key, s[key]));
+    document.querySelectorAll('#modeSeg button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === s.mode)));
+    updateSetupInfo();
+    viewSettings.classList.remove('hidden');
+  }
+
+  function closeSettings() {
+    viewSettings.classList.add('hidden');
+    document.documentElement.dataset.wpm = s.wpm;
   }
 
   /* ---------------- Summary ---------------- */
@@ -763,8 +782,9 @@
 
   window.Views = {
     show, viewSession: viewSessionEl, renderTabs, loadCurrent, backToLibrary, showSummary,
-    openSetup, updateSetupInfo, startSentence, openProgress, renderProgress, renderGrid, clearProgress,
+    openText, openSettings, closeSettings, updateSetupInfo, startSentence,
+    openProgress, renderProgress, renderGrid, clearProgress,
     openAnswer, closeAnswer, toggleAnswerChar, toggleAnswerLine, setAllAnswerLines, answerState: ans,
-    viewLibrary, viewSetup, viewSummary, viewProgress, viewAnswer,
+    viewLibrary, viewText, viewSettings, viewSummary, viewProgress, viewAnswer,
   };
 })();

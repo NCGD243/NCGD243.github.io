@@ -105,7 +105,7 @@
 
     if (S.awaitingStart) {
       mk(isLast() ? '▶ 开始最后一句' : '▶', 'seal', () => playCurrent(), 'Space');
-      mk('调整参数', '', () => document.getElementById('btnTune').click());
+      mk('设置', '', () => window.Views.openSettings());
       spacer();
       mk('结束', '', () => finish(false), 'Esc');
       return;
@@ -568,68 +568,15 @@
       </div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <button class="btn btn-primary" id="introGo" type="button">${startAt > 1 ? `从第 ${startAt} 句开始` : '开始第一句'}</button>
-        <button class="btn btn-quiet" id="introTune" type="button">调整参数</button>
+        <button class="btn btn-quiet" id="introTune" type="button">设置</button>
       </div>
       <p class="touch-hint">点底部的「暂停 / 上一句 / 下一句」即可操作，无需键盘。</p>`;
     wrap.querySelector('h3').textContent = article.title;
     return wrap;
   }
 
-  /* The in-session tuning panel edits three of the same settings, so it shares
-     the same limits and the same clamping -- otherwise a drag here could park
-     State.settings outside what the setup screen is able to show. */
-  const TUNE = [['tWpm', 'wpm', 'tWpmV'], ['tMin', 'minCount', 'tMinV'], ['tGap', 'gap', 'tGapV']];
-
-  function tuneLabel(key, value) {
-    const dec = (window.AppState.LIMITS[key] || { decimals: 0 }).decimals;
-    return key === 'gap' ? Number(value).toFixed(dec) : Number(value).toFixed(dec);
-  }
-
-  function paintTune(el) {
-    const min = Number(el.min), max = Number(el.max), val = Number(el.value);
-    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
-    el.style.setProperty('--fill', Math.max(0, Math.min(100, pct)) + '%');
-  }
-
-  function wireTune() {
-    const panel = document.getElementById('tunePanel');
-    const close = () => panel.classList.add('hidden');
-    const s = State.settings;
-
-    // mirror the canonical limits onto this panel too
-    for (const [id, key] of TUNE) {
-      const lim = window.AppState.LIMITS[key];
-      const el = document.getElementById(id);
-      if (!lim || !el) continue;
-      el.min = lim.min;
-      el.max = lim.max;
-      el.step = lim.step;
-    }
-
-    document.getElementById('btnTune').addEventListener('click', () => {
-      for (const [id, key, out] of TUNE) {
-        const el = document.getElementById(id);
-        el.value = String(s[key]);
-        document.getElementById(out).textContent = tuneLabel(key, s[key]);
-        paintTune(el);
-      }
-      panel.classList.remove('hidden');
-    });
-    document.getElementById('btnTuneClose').addEventListener('click', close);
-    panel.addEventListener('click', (e) => { if (e.target === panel) close(); });
-
-    for (const [id, key, out] of TUNE) {
-      const el = document.getElementById(id);
-      el.addEventListener('input', () => {
-        el.value = String(window.AppState.clampSetting(key, el.value));
-        s[key] = Number(el.value);
-        document.getElementById(out).textContent = tuneLabel(key, el.value);
-        document.documentElement.dataset.wpm = s.wpm;
-        window.AppState.saveSettings();
-        paintTune(el);
-      });
-    }
-  }
+  /* All speed/repeat controls live in the shared Settings overlay. */
+  document.getElementById('btnTune').addEventListener('click', () => window.Views.openSettings());
 
   async function start(article, opts = {}) {
     State.running = true;
@@ -672,7 +619,7 @@
     // so the intro button must be tappable without waiting on voice discovery.
     stage.replaceChildren(introCard(article, from, sentences.length));
     document.getElementById('introGo').addEventListener('click', () => playCurrent(false));
-    document.getElementById('introTune').addEventListener('click', () => document.getElementById('btnTune').click());
+    document.getElementById('introTune').addEventListener('click', () => window.Views.openSettings());
     S.running = false;
     S.awaitingStart = true;
     renderControls();
@@ -729,6 +676,11 @@
   }
 
   function handleKey(e) {
+    const settings = document.getElementById('viewSettings');
+    if (settings && !settings.classList.contains('hidden')) {
+      if (e.key === 'Escape') window.Views.closeSettings();
+      return;
+    }
     if (document.getElementById('viewSession').classList.contains('hidden')) return;
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -754,7 +706,6 @@
   }
 
   document.addEventListener('keydown', handleKey);
-  wireTune();
 
   window.Session = {
     start, finish, prev, skip, pause, resume,

@@ -1,6 +1,6 @@
 import { Storage } from "./storage/Storage.js";
 import { loadExercises } from "./data/exercises.js";
-import { loadPoem } from "./data/poem.js";
+import { POEMS, loadPoem } from "./data/poem.js";
 import { HomeView } from "./ui/HomeView.js";
 import { SectionView } from "./ui/SectionView.js";
 import { LessonSelectView } from "./ui/LessonSelectView.js";
@@ -31,6 +31,7 @@ let activeEditorView = null;
 function renderHome() {
   activeLessonView = null;
   activeEditorView = null;
+  Storage.setLastPoemEntry(null);
   document.body.classList.remove("is-fixed-view");
   document.body.classList.remove("is-lesson", "is-editor");
   layout.classList.add("is-home");
@@ -127,6 +128,7 @@ async function renderPoemSections(poemEntry, { review = false } = {}) {
   const poem = await loadPoem(poemEntry);
   const curriculum = await loadExercises(poemEntry, poem.couplets);
   userState = Storage.load(poem, curriculum, poemEntry);
+  Storage.setLastPoemEntry(poemEntry);
   currentSectionId = curriculum.sections[0]?.id ?? "s1";
   document.body.classList.add("is-fixed-view");
   layout.classList.remove("is-home");
@@ -219,7 +221,17 @@ function setPoemTitleWidth(poemPanel) {
   }
 }
 
-renderHome();
+const lastPoem = Storage.getLastPoemEntry();
+const lastEntry = lastPoem &&
+    POEMS.find(entry => entry.level === lastPoem.level && entry.name === lastPoem.name);
+if (lastEntry) {
+  renderPoemSections(lastEntry).catch(error => {
+    console.warn("恢复上次学习的诗失败，返回首页。", error);
+    renderHome();
+  });
+} else {
+  renderHome();
+}
 startDecayUI({ onReview: poemEntry => renderPoemSections(poemEntry, { review: true }) });
 
 // poem.json 里每句都带标点（"床前明月光，"）。标点单独渲染但放在高亮 span 里面，

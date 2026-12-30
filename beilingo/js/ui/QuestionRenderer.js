@@ -1,6 +1,6 @@
 import { speak, stopSpeaking } from "../utils/speech.js";
 import { AUTO_PLAY_DELAY_MS, POEM_BLOCK_MOVE_DURATION_MS } from "../config.js";
-import { getCharacterInitials, getCharacterSea } from "../data/characterLibrary.js";
+import { getCharactersByInitial, getCharacterSea } from "../data/characterLibrary.js";
 import { poemAudioUrl, stripLinePunct } from "../data/poem.js";
 import { escapeHtml } from "../utils/html.js";
 import { shuffle } from "../utils/shuffle.js";
@@ -368,7 +368,7 @@ export class QuestionRenderer {
     const clearButton = container.querySelector(".recite-clear");
 
     sea.textContent = "正在准备字库…";
-    const initialsPromise = getCharacterInitials().catch(error => {
+    const initialsPromise = getCharactersByInitial().catch(error => {
       console.warn("拼音首字母表加载失败，跳过字母高亮。", error);
       return null;
     });
@@ -380,7 +380,7 @@ export class QuestionRenderer {
       throw error;
     }
     if (!container.isConnected) return;
-    const initialsByCharacter = await initialsPromise;
+    const charactersByInitial = await initialsPromise;
     if (!container.isConnected) return;
 
     sea.innerHTML = characters.map((character, index) =>
@@ -412,13 +412,15 @@ export class QuestionRenderer {
       selected.push({ character: tile.textContent, tile });
       renderAnswer();
     });
-    answerDisplay.addEventListener("click", event => {
-      if (suppressClick) return;
-      const index = Number(event.target.dataset.index);
+    const removeSelectedAt = index => {
       if (!Number.isInteger(index) || !selected[index]) return;
       selected[index].tile.disabled = false;
       selected.splice(index, 1);
       renderAnswer();
+    };
+    answerDisplay.addEventListener("click", event => {
+      if (suppressClick) return;
+      removeSelectedAt(Number(event.target.dataset.index));
     });
 
     const clearDragVisuals = ghost => {
@@ -586,8 +588,30 @@ export class QuestionRenderer {
       selected.length = 0;
       renderAnswer();
     });
+    // Backspace 删除答案区最后一个字块，与点击该字块走同一移除逻辑
+    const onBackspace = event => {
+      if (event.key !== "Backspace" || event.ctrlKey || event.altKey || event.metaKey ||
+          event.isComposing) return;
+      if (!container.isConnected) {
+        cleanupSpellKeys();
+        return;
+      }
+      if (document.activeElement?.matches("input, textarea, [contenteditable]")) return;
+      if (!selected.length) return;
+      event.preventDefault();
+      removeSelectedAt(selected.length - 1);
+    };
+    let detachInitialHighlight = null;
+    const cleanupSpellKeys = () => {
+      document.removeEventListener("keydown", onBackspace);
+      detachInitialHighlight?.();
+      detachInitialHighlight = null;
+    };
+    this.detachInitialHighlight = cleanupSpellKeys;
+    document.addEventListener("keydown", onBackspace);
+
     submitButton.addEventListener("click", () => {
-      this.detachInitialHighlight?.();
+      cleanupSpellKeys();
       this.detachInitialHighlight = null;
       const correct = selected.map(({ character }) => character).join("") === answerCharacters.join("");
       sea.querySelectorAll("button").forEach(button => {
@@ -598,17 +622,26 @@ export class QuestionRenderer {
       answerDisplay.replaceChildren(document.createTextNode(selected.map(({ character }) => character).join("")));
       this.showAnswerFeedback(container, correct, `正确答案：${exercise.answer}`, onAnswer);
     });
-    if (initialsByCharacter) {
-      this.detachInitialHighlight = this.bindInitialHighlight(container, sea, initialsByCharacter);
+    if (charactersByInitial) {
+      detachInitialHighlight = this.bindInitialHighlight(container, sea, charactersByInitial);
     }
     renderAnswer();
   }
 
-  /** 填空题：按单个字母高亮所有拼音以该字母开头的字（i 视作 y），每次按键替换上一次高亮。 */
-  bindInitialHighlight(container, sea, initialsByCharacter) {
+  /** 填空题：按单个字母高亮所有拼音以该字母开头的字（i 视作 y），每次按键替换上一次高亮；
+   *  高亮后按 1~9（0 表示第 10 个）把对应序号的高亮字填入答案。 */
+  bindInitialHighlight(container, sea, charactersByInitial) {
     const tiles = [...sea.querySelectorAll(".character-tile")];
+    const charsByLetter = new Map(
+        Object.entries(charactersByInitial).map(([letter, chars]) => [letter, new Set(chars)])
+    );
+    let highlightedTiles = [];
     const clearHighlight = () => {
-      tiles.forEach(tile => tile.classList.remove("is-pinyin-initial"));
+      tiles.forEach(tile => {
+        tile.classList.remove("is-pinyin-initial");
+        tile.removeAttribute("data-key");
+      });
+      highlightedTiles = [];
     };
     const onKeydown = event => {
       if (!container.isConnected) {
@@ -616,16 +649,26 @@ export class QuestionRenderer {
         return;
       }
       if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
-      if (!/^[a-z]$/i.test(event.key)) return;
       if (document.activeElement?.matches("input, textarea, [contenteditable]")) return;
+
+      if (/^[0-9]$/.test(event.key)) {
+        if (!highlightedTiles.length) return;
+        const index = event.key === "0" ? 9 : Number(event.key) - 1;
+        highlightedTiles[index]?.click();
+        return;
+      }
+      if (!/^[a-z]$/i.test(event.key)) return;
 
       const lower = event.key.toLowerCase();
       const letter = lower === "i" ? "y" : lower;
+      const matches = charsByLetter.get(letter);
       clearHighlight();
-      tiles.forEach(tile => {
-        if ((initialsByCharacter[tile.textContent] ?? "").includes(letter)) {
-          tile.classList.add("is-pinyin-initial");
-        }
+      highlightedTiles = tiles.filter(tile =>
+          !tile.disabled && matches?.has(tile.textContent)
+      );
+      highlightedTiles.forEach((tile, index) => {
+        tile.classList.add("is-pinyin-initial");
+        if (index < 10) tile.dataset.key = index === 9 ? "0" : String(index + 1);
       });
     };
     const cleanup = () => {

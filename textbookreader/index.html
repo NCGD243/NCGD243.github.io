@@ -29,6 +29,7 @@
     <button class="ghost-btn" id="btnHelp" type="button">
       ? 使用说明
     </button>
+    <button class="ghost-btn" id="btnSettings" type="button">设置</button>
     <button class="ghost-btn hidden" id="btnBack" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
       课文列表
@@ -87,131 +88,39 @@
     </div>
   </section>
 
-  <!-- ============ Setup ============ -->
-  <section class="setup hidden" id="viewSetup" aria-labelledby="setupTitle">
+  <!-- ============ Lesson text (读课文) ============ -->
+  <section class="setup hidden" id="viewText" aria-labelledby="txtTitle">
     <div class="setup-head">
       <div>
-        <p class="kicker" id="setupBook">四年级上册</p>
-        <h2 id="setupTitle">观潮</h2>
-        <p class="sub" id="setupSub">共 0 句 · 0 字 · 预计 0 分钟</p>
+        <p class="kicker" id="txtBook">四年级上册</p>
+        <h2 id="txtTitle">观潮</h2>
+        <p class="sub" id="txtSub"></p>
       </div>
-      <button class="icon-btn" id="btnCloseSetup" type="button" aria-label="关闭">×</button>
+      <button class="icon-btn" id="btnCloseText" type="button" aria-label="关闭">×</button>
     </div>
 
     <div class="setup-body">
-      <div class="fields">
-        <div class="field wide">
-          <div class="field-head">
-            <label for="rWpm">朗读语速</label>
-            <span class="hint">每分钟 <span class="field-value" id="vWpm">120</span> 字</span>
-          </div>
-          <div class="range-row">
-            <input type="range" id="rWpm" min="60" max="240" step="10" value="120">
-            <input class="num" id="nWpm" type="number" min="60" max="240" step="10" value="120" inputmode="numeric" aria-label="朗读语速数值">
-          </div>
-        </div>
+      <div class="lesson-text" id="txtBody"></div>
+    </div>
 
-        <div class="field">
-          <div class="field-head">
-            <label for="rMin">每句最少读几遍</label>
-            <span class="field-value" id="vMin">1</span>
-          </div>
-          <div class="range-row">
-            <input type="range" id="rMin" min="1" max="5" step="1" value="1">
-            <input class="num" id="nMin" type="number" min="1" max="5" step="1" value="1" inputmode="numeric" aria-label="最少朗读遍数">
-          </div>
+    <div class="setup-foot" id="startField">
+      <div class="start-config">
+        <div class="field-head">
+          <label for="nStart" id="startLabel">从第几句开始</label>
+          <span class="hint" id="startHint">上次写到第 <b>0</b> 句</span>
         </div>
-
-        <div class="field">
-          <div class="field-head">
-            <label for="rFactor">按句长追加遍数</label>
-            <span class="hint">每字加 <span class="field-value" id="vFactor">0.15</span> 遍</span>
-          </div>
-          <div class="range-row">
-            <input type="range" id="rFactor" min="0" max="0.5" step="0.01" value="0.15">
-            <input class="num" id="nFactor" type="number" min="0" max="0.5" step="0.01" value="0.15" inputmode="decimal" aria-label="句长追加系数">
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <label for="rGap">每遍之间的停顿</label>
-            <span class="field-value" id="vGap">1.5 秒</span>
-          </div>
-          <div class="range-row">
-            <input type="range" id="rGap" min="0" max="6" step="0.5" value="1.5">
-            <input class="num" id="nGap" type="number" min="0" max="6" step="0.5" value="1.5" inputmode="decimal" aria-label="停顿秒数">
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <label for="rChars">每行田字格数</label>
-            <span class="field-value" id="vChars">8</span>
-          </div>
-          <div class="range-row">
-            <input type="range" id="rChars" min="4" max="12" step="1" value="8">
-            <input class="num" id="nChars" type="number" min="4" max="12" step="1" value="8" inputmode="numeric" aria-label="每行格数">
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <label for="rSeg">每段几句</label>
-            <span class="hint">推荐 1</span>
-            <span class="field-value" id="vSeg">1 句</span>
-          </div>
-          <div class="range-row">
-            <input type="range" id="rSeg" min="1" max="5" step="1" value="1">
-            <input class="num" id="nSeg" type="number" min="1" max="5" step="1" value="1" inputmode="numeric" aria-label="每段句数">
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <label for="rSegChars">每段几个字</label>
-            <span class="hint">按标点切分 · 推荐 30</span>
-            <span class="field-value" id="vSegChars">30 字</span>
-          </div>
-          <div class="range-row">
-            <input type="range" id="rSegChars" min="10" max="60" step="5" value="30">
-            <input class="num" id="nSegChars" type="number" min="10" max="60" step="5" value="30" inputmode="numeric" aria-label="每段参考字数">
-          </div>
-        </div>
-
-        <div class="field wide">
-          <div class="field-head">
-            <label>朗读方式</label>
-            <span class="hint" id="voiceHint">使用系统中文语音</span>
-          </div>
-          <div class="seg" id="modeSeg" role="group" aria-label="朗读方式">
-            <button type="button" data-mode="auto" aria-pressed="true">自动连读</button>
-            <button type="button" data-mode="manual" aria-pressed="false">每句手动</button>
-          </div>
-        </div>
-        <div class="field wide" id="startField">
-          <div class="field-head">
-            <label for="nStart" id="startLabel">从第几句开始</label>
-            <span class="hint" id="startHint">上次写到第 <b>0</b> 句</span>
-          </div>
-          <div class="start-row">
-            <input class="num" id="nStart" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" aria-label="起始句号">
-            <span class="start-total" id="startTotal">共 0 句</span>
-            <div class="start-quick">
-              <button class="ghost-btn" id="btnStartResume" type="button">续读</button>
-              <button class="ghost-btn" id="btnStartFirst" type="button">从头</button>
-            </div>
+        <div class="start-row">
+          <input class="num" id="nStart" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" aria-label="起始句号">
+          <span class="start-total" id="startTotal">共 0 句</span>
+          <div class="start-quick">
+            <button class="ghost-btn" id="btnStartResume" type="button">续读</button>
+            <button class="ghost-btn" id="btnStartFirst" type="button">从头</button>
           </div>
         </div>
       </div>
-
-      <p class="preview" id="setupPreview"></p>
-    </div>
-
-    <div class="setup-foot">
-      <p class="note">提示：按空格键暂停或继续，按 ← / → 切换上一句、下一句。开始后屏幕上只出现田字格，不会显示任何原文。</p>
+      <p class="note">先读一遍课文，再点「开始听写」。听写时屏幕上只出现田字格，不会显示原文；空格暂停/继续，← / → 切换上一句、下一句。</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-quiet" id="btnPreviewVoice" type="button">试听一句</button>
+        <button class="btn btn-quiet" id="btnTextSettings" type="button">设置</button>
         <button class="btn btn-primary" id="btnStart" type="button">开始听写</button>
       </div>
     </div>
@@ -229,35 +138,10 @@
         <div class="bar"><i id="sessBar"></i></div>
         <div class="pct" id="sessPct">0%</div>
       </div>
-      <button class="ghost-btn" id="btnTune" type="button" title="调整语速与遍数">
+      <button class="ghost-btn" id="btnTune" type="button" title="设置朗读速度与遍数">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-        调整
+        设置
       </button>
-    </div>
-
-    <div class="tune hidden" id="tunePanel" role="dialog" aria-label="调整听写参数">
-      <div class="tune-card">
-        <div class="tune-head">
-          <h4>调整听写参数</h4>
-          <button class="icon-btn" id="btnTuneClose" type="button" aria-label="关闭">×</button>
-        </div>
-        <div class="tune-row">
-          <label for="tWpm">语速（字/分）</label>
-          <input id="tWpm" type="range" min="60" max="240" step="10" value="120">
-          <b id="tWpmV">120</b>
-        </div>
-        <div class="tune-row">
-          <label for="tMin">每句最少遍数</label>
-          <input id="tMin" type="range" min="1" max="5" step="1" value="1">
-          <b id="tMinV">1</b>
-        </div>
-        <div class="tune-row">
-          <label for="tGap">停顿（秒）</label>
-          <input id="tGap" type="range" min="0" max="6" step="0.5" value="1.5">
-          <b id="tGapV">1.5</b>
-        </div>
-        <p class="tune-note">改动会立即生效，并用于下一句及之后的练习。</p>
-      </div>
     </div>
 
     <div class="stage" id="stage"></div>
@@ -330,6 +214,99 @@
     </p>
   </section>
 </main>
+
+<!-- ============ Settings (朗读与书写设置) ============ -->
+<div class="settings-overlay hidden" id="viewSettings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="settings-card">
+    <div class="settings-head">
+      <div>
+        <p class="kicker">设置</p>
+        <h2 id="settingsTitle">朗读与书写</h2>
+      </div>
+      <button class="icon-btn" id="btnCloseSettings" type="button" aria-label="关闭">×</button>
+    </div>
+
+    <div class="settings-body">
+      <div class="fields">
+        <div class="field wide">
+          <div class="field-head">
+            <label for="rWpm">朗读语速</label>
+            <span class="hint">每分钟 <span class="field-value" id="vWpm">120</span> 字</span>
+          </div>
+          <div class="range-row">
+            <input type="range" id="rWpm" min="60" max="240" step="10" value="120">
+            <input class="num" id="nWpm" type="number" min="60" max="240" step="10" value="120" inputmode="numeric" aria-label="朗读语速数值">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rMin">每句最少读几遍</label>
+            <span class="field-value" id="vMin">1</span>
+          </div>
+          <div class="range-row">
+            <input type="range" id="rMin" min="1" max="5" step="1" value="1">
+            <input class="num" id="nMin" type="number" min="1" max="5" step="1" value="1" inputmode="numeric" aria-label="最少朗读遍数">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rFactor">按句长追加遍数</label>
+            <span class="hint">每字加 <span class="field-value" id="vFactor">0.15</span> 遍</span>
+          </div>
+          <div class="range-row">
+            <input type="range" id="rFactor" min="0" max="0.5" step="0.01" value="0.15">
+            <input class="num" id="nFactor" type="number" min="0" max="0.5" step="0.01" value="0.15" inputmode="decimal" aria-label="句长追加系数">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rGap">每遍之间的停顿</label>
+            <span class="field-value" id="vGap">1.5 秒</span>
+          </div>
+          <div class="range-row">
+            <input type="range" id="rGap" min="0" max="6" step="0.5" value="1.5">
+            <input class="num" id="nGap" type="number" min="0" max="6" step="0.5" value="1.5" inputmode="decimal" aria-label="停顿秒数">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rChars">每行田字格数</label>
+            <span class="field-value" id="vChars">8</span>
+          </div>
+          <div class="range-row">
+            <input type="range" id="rChars" min="4" max="12" step="1" value="8">
+            <input class="num" id="nChars" type="number" min="4" max="12" step="1" value="8" inputmode="numeric" aria-label="每行格数">
+          </div>
+        </div>
+
+        <div class="field wide">
+          <div class="field-head">
+            <label>朗读方式</label>
+            <span class="hint" id="voiceHint">使用系统中文语音</span>
+          </div>
+          <div class="seg" id="modeSeg" role="group" aria-label="朗读方式">
+            <button type="button" data-mode="auto" aria-pressed="true">自动连读</button>
+            <button type="button" data-mode="manual" aria-pressed="false">每句手动</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="preview" id="setupPreview"></p>
+    </div>
+
+    <div class="settings-foot">
+      <p class="note">改动会立即保存，并用于当前这一句之后的朗读。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-quiet" id="btnPreviewVoice" type="button">试听一句</button>
+        <button class="btn btn-primary" id="btnSettingsDone" type="button">完成</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

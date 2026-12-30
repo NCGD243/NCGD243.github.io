@@ -22,7 +22,14 @@
       $('articleGrid').innerHTML = `<p class="note">加载失败：${e.message}</p>`;
     }
 
-    $('btnCloseSetup').addEventListener('click', () => window.Views.backToLibrary());
+    $('btnCloseText').addEventListener('click', () => window.Views.backToLibrary());
+    $('btnSettings').addEventListener('click', () => window.Views.openSettings());
+    $('btnTextSettings').addEventListener('click', () => window.Views.openSettings());
+    $('btnCloseSettings').addEventListener('click', () => window.Views.closeSettings());
+    $('btnSettingsDone').addEventListener('click', () => window.Views.closeSettings());
+    $('viewSettings').addEventListener('click', (e) => {
+      if (e.target === $('viewSettings')) window.Views.closeSettings();
+    });
     $('btnBack').addEventListener('click', () => {
       if (State.running) return;
       window.Views.backToLibrary();
@@ -56,14 +63,14 @@
     $('btnAnsClose').addEventListener('click', () => window.Views.closeAnswer());
     $('btnAnsReset').addEventListener('click', () => window.Views.setAllAnswerLines(true));
     $('btnAgain').addEventListener('click', () => {
-      if (State.article) window.Views.openSetup(State.article, 1);
+      if (State.article) window.Views.openText(State.article, 1);
     });
     $('btnToLibrary').addEventListener('click', () => {
       window.Views.backToLibrary();
       window.Views.loadCurrent();
     });
     $('btnHelp').addEventListener('click', () => {
-      toast('选课文 → 设语速与遍数 → 开始；空格暂停/继续，← 上一句，→ 下一句', 6000);
+      toast('选课文 → 读课文 → 听写 → 对答案；语速与遍数在「设置」里调。空格暂停/继续，← 上一句，→ 下一句', 6000);
     });
     document.documentElement.dataset.wpm = State.settings.wpm;
 

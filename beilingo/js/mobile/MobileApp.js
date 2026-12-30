@@ -37,6 +37,13 @@ export function startMobileApp() {
       <aside class="poem-panel m-poem-drawer" aria-label="原诗对照"></aside>
     </div>`;
   const app = new MobileApp(appRoot.querySelector("[data-mobile-app]"));
+  const lastPoem = Storage.getLastPoemEntry();
+  const lastEntry = lastPoem &&
+      POEMS.find(entry => entry.level === lastPoem.level && entry.name === lastPoem.name);
+  if (lastEntry) {
+    app.poemEntry = lastEntry;
+    app.stack.push({ name: "stages" });
+  }
   app.mount();
   startDecayUI({ onReview: poemEntry => app.reviewPoem(poemEntry) });
   window.__beilingoMobile = app;
@@ -135,6 +142,7 @@ class MobileApp {
   async renderRoute(route, seq) {
     switch (route.name) {
       case "tab":
+        Storage.setLastPoemEntry(null);
         await this.renderTab(route.tab, seq);
         break;
       case "stages":
@@ -319,6 +327,7 @@ class MobileApp {
 
   async openPoem(entry) {
     this.poemEntry = entry;
+    Storage.setLastPoemEntry(entry);
     this.push("stages");
   }
 
@@ -330,6 +339,7 @@ class MobileApp {
   /** 从警告小人直接进入复习：载入诗篇后直接开始第一课。 */
   async reviewPoem(entry) {
     await this.loadPoemData(entry);
+    Storage.setLastPoemEntry(entry);
     const sectionId = this.curriculum.sections[0]?.id ?? "s1";
     this.stack = [
       { name: "tab", tab: "study" },

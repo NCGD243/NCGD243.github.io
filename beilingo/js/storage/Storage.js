@@ -39,6 +39,27 @@ export class Storage {
     return `${STORAGE_KEY}_${poemId}`;
   }
 
+  /** 记录用户当前正在学习的诗（刷新后自动回到该诗的阶段选择界面）。 */
+  static getLastPoemEntry() {
+    try {
+      const raw = localStorage.getItem(`${STORAGE_KEY}_last_poem`);
+      if (!raw) return null;
+      const entry = JSON.parse(raw);
+      if (typeof entry?.level === "string" && typeof entry?.name === "string") return entry;
+    } catch { /* 存档损坏时按未记录处理 */ }
+    return null;
+  }
+
+  static setLastPoemEntry(entry) {
+    try {
+      if (!entry) localStorage.removeItem(`${STORAGE_KEY}_last_poem`);
+      else localStorage.setItem(`${STORAGE_KEY}_last_poem`, JSON.stringify({
+        level: entry.level,
+        name: entry.name
+      }));
+    } catch { /* 隐私模式下忽略 */ }
+  }
+
   static isPoemComplete(poemEntry, userState) {
     return Boolean(poemEntry && userState &&
       userState.curriculum.sections.every(({ id }) =>
