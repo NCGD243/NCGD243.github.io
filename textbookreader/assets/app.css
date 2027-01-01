@@ -17,9 +17,8 @@
   --shadow-lg: 0 24px 70px rgba(50, 38, 20, 0.16);
   /* No rounded corners anywhere: every border-radius in this sheet is a
      literal 0, so the old --r-* tokens were dropped rather than kept at 0. */
-  --sans: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --kai: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Noto Serif SC", serif;
-  --serif: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", serif;
+  --sans: var(--nc-sans);
+  --serif: var(--nc-serif);
 }
 
 * { box-sizing: border-box; }
@@ -72,7 +71,7 @@ button { font-family: inherit; }
   border-radius: 0;
   color: #fff8f0;
   background: var(--seal);
-  font-family: var(--kai);
+  font-family: var(--serif);
   font-size: 23px;
   line-height: 1;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16), var(--shadow-sm);
@@ -246,7 +245,7 @@ button { font-family: inherit; }
 
 .card .no { font-size: 11px; letter-spacing: 0.14em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .card .t {
-  font-family: var(--kai);
+  font-family: var(--serif);
   font-size: 21px;
   line-height: 1.35;
   margin-top: -2px;
@@ -525,7 +524,7 @@ input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
   backdrop-filter: blur(8px);
 }
 .sess-head .titles { min-width: 0; }
-.sess-head .titles .lesson { font-family: var(--kai); font-size: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sess-head .titles .lesson { font-family: var(--serif); font-size: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sess-head .titles .book { font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.08em; }
 .sess-progress { margin-left: auto; display: flex; align-items: center; gap: 12px; min-width: 220px; }
 .bar { flex: 1; height: 5px; border-radius: 0; background: var(--paper-3); overflow: hidden; }
@@ -723,7 +722,7 @@ input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
 .pg-row:hover { background: var(--paper); }
 .pg-row .no { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .pg-row .t {
-  font-family: var(--kai);
+  font-family: var(--serif);
   font-size: 16.5px;
   white-space: nowrap;
   overflow: hidden;
@@ -767,7 +766,7 @@ input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
   border-radius: 0;
   text-align: center;
 }
-.pg-empty p { margin: 0 0 8px; font-family: var(--kai); font-size: 18px; color: var(--ink); }
+.pg-empty p { margin: 0 0 8px; font-family: var(--serif); font-size: 18px; color: var(--ink); }
 .pg-empty span { font-size: 12.5px; color: var(--ink-3); }
 
 .pg-note { margin: 22px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.8; }
@@ -799,7 +798,7 @@ input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
   border-radius: 0;
   border: 2px solid var(--seal);
   color: var(--seal);
-  font-family: var(--kai);
+  font-family: var(--serif);
   font-size: 26px;
   margin-bottom: 16px;
 }
@@ -854,7 +853,7 @@ input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .answer-toggle:hover { background: var(--paper-3); border-color: var(--seal); }
 .answer-toggle .frame {
-  font-family: var(--kai);
+  font-family: var(--serif);
   font-size: 15px;
   color: var(--seal);
   border: 1px solid var(--seal);
@@ -1010,7 +1009,7 @@ input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 
 .ans-line .txt {
-  font-family: var(--kai);
+  font-family: var(--serif);
   font-size: 18px;
   line-height: 1.9;
   color: var(--ink);
@@ -1190,7 +1189,7 @@ body.in-session .session { height: 100%; min-height: 0; }
 
 /* intro card */
 .intro { width: min(640px, 100%); text-align: center; padding: clamp(30px, 3vw, 44px); }
-.intro .mark { width: 54px; height: 54px; margin: 0 auto 18px; border-radius: 0; display: grid; place-items: center; background: var(--seal-soft); color: var(--seal); font-family: var(--kai); font-size: 24px; }
+.intro .mark { width: 54px; height: 54px; margin: 0 auto 18px; border-radius: 0; display: grid; place-items: center; background: var(--seal-soft); color: var(--seal); font-family: var(--serif); font-size: 24px; }
 .intro h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: 0.04em; }
 .intro p { margin: 10px 0 22px; color: var(--ink-2); font-size: 13px; line-height: 1.9; }
 .intro .meta { display: flex; justify-content: center; gap: 18px; margin-bottom: 22px; font-size: 12px; color: var(--ink-3); }
@@ -1260,4 +1259,125 @@ body.in-session .session { height: 100%; min-height: 0; }
   .settings-foot > div { width: 100%; }
   .settings-foot .btn { flex: 1 1 auto; }
   .fields { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* Align the reader's surfaces and controls with the rounded beilingo UI. */
+:root {
+  --sans: var(--nc-sans);
+  --serif: var(--nc-serif);
+}
+
+body { font-family: var(--nc-sans); }
+
+.topbar {
+  width: min(100%, 1220px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.seal,
+.intro .mark {
+  border-radius: 14px;
+}
+
+.ghost-btn,
+.volumes button,
+.search input,
+.num,
+.seg,
+.seg button,
+.icon-btn,
+.btn,
+.ctrl,
+.answer-toggle .frame,
+.ans-line .no,
+.tune-row input,
+.start-row input {
+  border-radius: 10px;
+}
+
+.grades,
+.grades button {
+  border-radius: 10px;
+}
+
+.library {
+  width: min(100%, 1220px);
+  margin: 0 auto;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.card {
+  min-height: 150px;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.card .resume {
+  border-radius: 999px;
+}
+
+.setup,
+.progress,
+.answer-view {
+  width: min(100%, 1100px);
+  margin: 0 auto 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.grid-paper,
+.settings-card,
+.tune-card,
+.intro {
+  border-radius: 20px;
+}
+
+.pg-kpis,
+.pg-rows,
+.stats {
+  border-radius: 14px;
+}
+
+.pg-tags .tag,
+.answer-toggle {
+  border-radius: 12px;
+}
+
+.summary {
+  width: min(100%, 760px);
+  min-height: 0;
+  margin: 36px auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.summary .stamp {
+  border-radius: 16px;
+}
+
+.ans-line {
+  border-radius: 10px;
+}
+
+.ans-line .txt .ch {
+  border-radius: 4px;
+}
+
+@media (max-width: 760px) {
+  .library {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .setup,
+  .progress,
+  .answer-view,
+  .summary {
+    margin: 0 auto 18px;
+    border-radius: 16px;
+  }
 }

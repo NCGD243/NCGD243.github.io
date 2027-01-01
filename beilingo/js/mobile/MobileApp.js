@@ -45,6 +45,11 @@ export function startMobileApp() {
     app.stack.push({ name: "stages" });
   }
   app.mount();
+  if (new URLSearchParams(window.location.search).get("edit") === "1") {
+    app.showSheet(`<div class="m-sheet-card"><h3>题库编辑</h3>
+      <p>题库编辑器为桌面布局，请在电脑上打开本站后使用「编辑题库」。</p>
+      <button class="m-btn m-btn-primary m-btn-block" type="button" data-close-sheet>知道了</button></div>`);
+  }
   startDecayUI({ onReview: poemEntry => app.reviewPoem(poemEntry) });
   window.__beilingoMobile = app;
   return app;

@@ -36,7 +36,7 @@
   border-radius: 8px;
   color: #fff;
   background: var(--red);
-  font-family: "Songti SC", "SimSun", serif;
+  font-family: var(--font-poem);
   font-size: 17px;
   font-weight: 700;
 }
@@ -151,7 +151,7 @@ body.has-status-bar .learning-layout:not(.is-home):not(.is-lesson) .poem-panel {
 }
 .account-gate-title {
   margin: 0 0 8px;
-  font-family: "Songti SC", "SimSun", serif;
+  font-family: var(--font-poem);
   font-size: 27px;
   letter-spacing: .04em;
 }

@@ -8,8 +8,10 @@
   --red: #a64235;
   --red-dark: #84342b;
   --green: #3d7150;
+  --font-ui: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  --font-poem: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
   --status-bar-h: 52px;
-  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  font-family: var(--font-ui);
 }
 
 * { box-sizing: border-box; }
@@ -65,7 +67,7 @@ button:disabled { cursor: default; }
   border-radius: 8px;
   color: #fff;
   background: var(--red);
-  font-family: "Songti SC", "SimSun", serif;
+  font-family: var(--font-poem);
   font-size: 17px;
   font-weight: 700;
 }
@@ -101,6 +103,7 @@ button:disabled { cursor: default; }
   padding: clamp(16px, 3vw, 28px);
   overflow: hidden;
 }
+.lesson-progress { display: grid; grid-template-columns: auto minmax(100px, 1fr); align-items: center; gap: 12px; }
 .progress-track { height: 12px; flex: 0 0 auto; overflow: hidden; border-radius: 8px; background: #ebe5d8; }
 .progress-track span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--red); transition: width .2s ease; }
 
@@ -199,7 +202,7 @@ select, input {
   align-items: center;
   justify-content: center;
   min-height: 60px;
-  font-family: "Songti SC", "SimSun", serif;
+  font-family: var(--font-poem);
   font-size: 30px;
   font-weight: 650;
   gap: 10px;
@@ -332,8 +335,9 @@ select, input {
 
 @media (max-width: 760px) {
   .lesson-workspace { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-  .status-bar-inner { padding: 0 12px; }
   .lesson-panel { padding: 14px 12px 78px; gap: 10px; }
+  .lesson-progress { gap: 8px; }
+  .progress-track { height: 8px; }
   .floating-next { right: 16px; bottom: 16px; }
   .toolbar { gap: 8px; }
   .field { flex: 1 1 0; }

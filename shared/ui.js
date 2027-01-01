@@ -1,7 +1,7 @@
 /**
  * beilingo 背邻国 · 全站统一状态栏 / 账号入口 / 个人资料 / 排行榜 / 账号名册界面
  *
- * 根首页、beilingo、textbookreader 调用同一份 mountAccountUI({ active })。
+ * 根首页、beilingo、CharPin、textbookreader 调用同一份 mountAccountUI({ active })。
  * 保留 beilingo 原有的 #status-bar / #account-chip / .status-xp 等类名与 ID，
  * 使旧样式与移动端入口（点击 #account-chip）继续有效。
  */
@@ -22,6 +22,7 @@ const OVERLAY_ID = "nc-overlay";
 const NAV = [
   { key: "home", label: "首页", href: appUrl("") },
   { key: "beilingo", label: "古诗背诵", href: appUrl("beilingo/") },
+  { key: "charpin", label: "部件拼字", href: appUrl("beilingo/CharPin/") },
   { key: "textbookreader", label: "课文听写", href: appUrl("textbookreader/") },
 ];
 

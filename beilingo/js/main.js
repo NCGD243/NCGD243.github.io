@@ -221,16 +221,20 @@ function setPoemTitleWidth(poemPanel) {
   }
 }
 
-const lastPoem = Storage.getLastPoemEntry();
-const lastEntry = lastPoem &&
-    POEMS.find(entry => entry.level === lastPoem.level && entry.name === lastPoem.name);
-if (lastEntry) {
-  renderPoemSections(lastEntry).catch(error => {
-    console.warn("恢复上次学习的诗失败，返回首页。", error);
-    renderHome();
-  });
+if (new URLSearchParams(window.location.search).get("edit") === "1") {
+  openEditor();
 } else {
-  renderHome();
+  const lastPoem = Storage.getLastPoemEntry();
+  const lastEntry = lastPoem &&
+      POEMS.find(entry => entry.level === lastPoem.level && entry.name === lastPoem.name);
+  if (lastEntry) {
+    renderPoemSections(lastEntry).catch(error => {
+      console.warn("恢复上次学习的诗失败，返回首页。", error);
+      renderHome();
+    });
+  } else {
+    renderHome();
+  }
 }
 startDecayUI({ onReview: poemEntry => renderPoemSections(poemEntry, { review: true }) });
 
