@@ -3,131 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f3">
-  <meta name="description" content="选择并访问一个子网站。">
-  <title>选择项目</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #20342e;
-      --muted: #78867f;
-      --line: #e2e8e1;
-      --green: #2e6954;
-      --green-soft: #e9f2ea;
-      font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 48px 24px;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 12% 8%, #e8f1e8 0, transparent 34rem),
-        #f5f7f3;
-    }
-
-    main { width: min(940px, 100%); }
-
-    h1 {
-      margin: 0 0 30px;
-      font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
-      font-size: clamp(26px, 4vw, 34px);
-      font-weight: 600;
-      letter-spacing: .04em;
-      text-align: center;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .project {
-      min-height: 190px;
-      display: flex;
-      flex-direction: column;
-      padding: 24px;
-      color: inherit;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: 0 8px 26px rgba(37, 61, 48, .04);
-      text-decoration: none;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-
-    .project:hover, .project:focus-visible {
-      transform: translateY(-4px);
-      border-color: #b9d1c0;
-      box-shadow: 0 18px 40px rgba(37, 61, 48, .1);
-      outline: none;
-    }
-
-    .project-icon {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 24px;
-      color: var(--green);
-      background: var(--green-soft);
-      border-radius: 15px;
-      font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
-      font-size: 23px;
-    }
-
-    .project-name {
-      margin: 0 0 11px;
-      font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
-      font-size: 20px;
-      font-weight: 600;
-    }
-
-    .project-url {
-      margin-top: auto;
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 11px;
-      overflow-wrap: anywhere;
-    }
-
-    @media (max-width: 700px) {
-      .projects { grid-template-columns: 1fr; }
-      .project { min-height: 150px; }
-      .project-icon { margin-bottom: 18px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+  <meta name="theme-color" content="#f6f2e8">
+  <meta name="description" content="beilingo 背邻国：古诗背诵与课文听写共用一个账号、等级与 XP 排行榜，每个账号拥有唯一注册编号。">
+  <title>beilingo 背邻国 · 学习中心</title>
+  <link rel="icon" href="beilingo/favicon.ico" type="image/x-icon">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <link rel="stylesheet" href="shared/unified.css">
 </head>
-<body>
-  <main>
-    <h1>选择一个项目</h1>
-    <nav class="projects" aria-label="项目选择">
-      <a class="project" href="./beilingo/">
-        <span class="project-icon" aria-hidden="true">诗</span>
-        <h2 class="project-name">古诗背诵练习</h2>
-        <span class="project-url">https://NCGD243.github.io/beilingo/</span>
-      </a>
-      <a class="project" href="./ChineseCharacters/">
-        <span class="project-icon" aria-hidden="true">字</span>
-        <h2 class="project-name">部件目录</h2>
-        <span class="project-url">https://NCGD243.github.io/ChineseCharacters/</span>
-      </a>
-      <a class="project" href="./textbookreader/">
-        <span class="project-icon" aria-hidden="true">书</span>
-        <h2 class="project-name">教材听写器</h2>
-        <span class="project-url">https://NCGD243.github.io/textbookreader/</span>
-      </a>
-    </nav>
+<body data-nc-active="home">
+  <main class="nc-hub">
+    <section class="nc-hub-hero">
+      <div class="nc-seal-big" aria-hidden="true">背</div>
+      <h1>beilingo 背邻国</h1>
+      <p>古诗背诵与课文听写，同一个账号、同一个等级、同一份 XP。<br>进入之前，先看看自己的编号、资料与排名。</p>
+    </section>
+
+    <div class="nc-hub-grid">
+      <section class="nc-panel" aria-labelledby="identityTitle">
+        <div class="nc-panel-head">
+          <h2 id="identityTitle">我的资料</h2>
+          <small>进入功能前可查看与设置</small>
+        </div>
+        <div id="hubIdentityBody"></div>
+      </section>
+
+      <section class="nc-panel" aria-labelledby="entryTitle">
+        <div class="nc-panel-head">
+          <h2 id="entryTitle">选择功能</h2>
+          <small>进度与 XP 自动互通</small>
+        </div>
+        <div class="nc-entries">
+          <a class="nc-entry" href="./beilingo/">
+            <span class="nc-entry-icon" aria-hidden="true">诗</span>
+            <span class="nc-entry-body">
+              <h3>古诗背诵练习</h3>
+              <p>四阶段背诵、逐句朗读、记忆衰减复习，按课 / 阶段 / 整首累积经验。</p>
+              <span class="nc-entry-rule">课程 +10 · 阶段 +20 · 整首 +100 XP</span>
+            </span>
+            <span class="nc-entry-go" aria-hidden="true">→</span>
+          </a>
+          <a class="nc-entry" href="./textbookreader/">
+            <span class="nc-entry-icon" aria-hidden="true">书</span>
+            <span class="nc-entry-body">
+              <h3>课文听写练习</h3>
+              <p>四至八年级统编语文课文，逐句听写、听不清可重听，对答案逐字自批。</p>
+              <span class="nc-entry-rule">每字 +1 XP · 完成整篇 +50 XP</span>
+            </span>
+            <span class="nc-entry-go" aria-hidden="true">→</span>
+          </a>
+          <button class="nc-entry nc-entry-shop" type="button" id="btnHubShop">
+            <span class="nc-entry-icon" aria-hidden="true">店</span>
+            <span class="nc-entry-body">
+              <h3>系统商店</h3>
+              <p>用学习积累的 XP 兑换主题皮肤、头像装饰与称号；当前先开放商店窗口。</p>
+              <span class="nc-entry-rule nc-entry-rule-soon">皮肤即将上架</span>
+            </span>
+            <span class="nc-entry-go" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <section class="nc-panel nc-hub-full" aria-labelledby="hubLbTitle">
+      <div class="nc-panel-head">
+        <div>
+          <h2 id="hubLbTitle">XP 排行榜</h2>
+          <small id="hubLbCount"></small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="nc-quiet-btn" type="button" id="btnHubDir" style="width:auto;min-height:34px;padding:4px 12px;font-size:12px">账号名册</button>
+          <button class="nc-quiet-btn" type="button" id="btnHubLb" style="width:auto;min-height:34px;padding:4px 12px;font-size:12px">完整榜单</button>
+        </div>
+      </div>
+      <div id="hubLeaderboardBody"></div>
+    </section>
+
+    <p class="nc-hub-hint">
+      所有已注册账号（含 0 XP 账号）均计入服务端排行榜，并按注册顺序获得 000000000 起的 9 位编号；<br>
+      账号、个人资料、等级与学习进度保存在服务端数据库，换设备登录同一账号即可继承全部进度与 XP。
+    </p>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script type="module" src="shared/bootstrap.js"></script>
+  <script type="module" src="shared/hub.js"></script>
+  <script type="module">
+    document.getElementById("btnHubLb").addEventListener("click", () => window.NCGD?.ui?.openLeaderboard("ranking"));
+    document.getElementById("btnHubShop").addEventListener("click", () => window.NCGD?.ui?.openShop());
+    document.getElementById("btnHubDir").addEventListener("click", () => window.NCGD?.ui?.openDirectory());
+  </script>
 </body>
 </html>

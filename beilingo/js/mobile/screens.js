@@ -311,7 +311,7 @@ export function renderLessons({ section, sectionIndex, userState }) {
     <div class="m-section-head"><h3>课程</h3><span class="m-section-meta">约 3 分钟 / 课</span></div>
     <div class="m-lesson-list">${rows}</div>
     <div class="m-note-card"><strong>练习说明</strong>
-      <p>选择题、填字与朗读按顺序进行；每完成一课可获得 10 XP，完成整个阶段额外 +40 XP。</p>
+      <p>选择题、填字与朗读按顺序进行；每完成一课可获得 10 XP，完成整个阶段额外 +20 XP。</p>
     </div>
     <div data-lesson-cta data-lesson-index="${nextIndex}" data-completed="${progress.lessons[nextIndex].completed}"></div>`;
 }

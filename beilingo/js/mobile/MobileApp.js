@@ -707,7 +707,7 @@ class MobileApp {
     this.nav.querySelector("[data-stage-info]")?.addEventListener("click", () => {
       const section = this.userState.curriculum.sections[this.route.sectionIndex];
       this.showSheet(`<div class="m-sheet-card"><h3>${escapeHtml(section.name)}</h3>
-        <p>${escapeHtml(STAGE_INFO.find(s => s.id === section.id)?.desc || "")}。完成本课全部练习后解锁下一课，首次完成可获得 10 XP，首次完成整个阶段额外 +40 XP。</p>
+        <p>${escapeHtml(STAGE_INFO.find(s => s.id === section.id)?.desc || "")}。完成本课全部练习后解锁下一课，首次完成可获得 10 XP，首次完成整个阶段额外 +20 XP，整首完成再 +100 XP。</p>
         <button class="m-btn m-btn-primary m-btn-block" type="button" data-close-sheet>知道了</button></div>`);
     });
     this.nav.querySelector("[data-quiz-close]")?.addEventListener("click", () => this.quiz?.askQuit());

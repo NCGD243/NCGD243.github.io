@@ -36,8 +36,56 @@
     passiveAuto: true,  // come out of the passive pass on my own (auto/silent mode)
     silenceTimer: 0,    // silent mode: the pending "one reading takes N ms" timer
     silenceResolve: null,
-    stats: { sentences: 0, plays: 0 },
+    stats: { sentences: 0, plays: 0, xpGained: 0 },
   };
+
+  /* 每完整听完一句话，按字数发放 XP（每字 1 XP；幂等：同一句只领一次，重复练习不刷分）。
+     标识由「册次 / 课文 / 句序 / 原文摘要」组成，与全站 XP 共用同一份记录。 */
+  function sentenceHash(text) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < text.length; i += 1) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, "0");
+  }
+
+  /** 字数：只数汉字 / 字母 / 数字，空白、标点、符号不计。 */
+  function countChars(text) {
+    const matched = String(text || "").match(/[\p{L}\p{N}]/gu);
+    return matched ? matched.length : 0;
+  }
+
+  function awardSentenceXP(item, index) {
+    const nc = window.NCGD;
+    const article = State.article;
+    if (!nc || !article || !item) return 0;
+    const bookFile = State.book ? State.book.file : "";
+    const plain = item.plain || item.text || "";
+    const perChar = nc.WORD_XP || 1;
+    const chars = countChars(plain);
+    if (!chars) return 0;
+    const identity = `${bookFile}/${article.id}#${index + 1}-${sentenceHash(plain)}`;
+    const gained = nc.awardXP("sentence", identity, chars * perChar);
+    if (gained) {
+      S.stats.xpGained += gained;
+      nc.ui?.showXPPop(gained);
+    }
+    return gained;
+  }
+
+  /* 整篇听写完成（全部句子听完且自动结算）后一次性 +50 XP，按课文幂等。 */
+  function awardArticleXP(article) {
+    const nc = window.NCGD;
+    if (!nc || !article) return 0;
+    const bookFile = State.book ? State.book.file : "";
+    const identity = `${bookFile}/${article.id}`;
+    const gained = nc.awardXP("article", identity, nc.ARTICLE_XP ?? 50);
+    if (gained) {
+      S.stats.xpGained += gained;
+    }
+    return gained;
+  }
 
   /* ---------------- stage builders ---------------- */
   function cellSize(perRow) {
@@ -230,7 +278,8 @@
 
     if (State.settings.mode === 'silent') {
       S.running = true;
-      await runItem(item, true, mine);
+      const ok = await runItem(item, true, mine);
+      if (ok && mine === S.playId && !S.paused) awardSentenceXP(item, S.index);
       if (mine !== S.playId || S.paused) return;
       S.running = false;
       S.waiting = true;
@@ -243,7 +292,8 @@
     }
 
     S.running = true;
-    await runItem(item, false, mine);
+    const ok = await runItem(item, false, mine);
+    if (ok && mine === S.playId && !S.paused) awardSentenceXP(item, S.index);
     if (mine !== S.playId || S.paused) return;
 
     if (State.settings.mode === 'auto') {
@@ -606,7 +656,7 @@
     S.passiveAuto = true;
     cancelAutoFinish();
     cutSilence();   // a silent reading left over from the previous lesson
-    S.stats = { sentences: S.sentenceCount - S.index, plays: 0 };
+    S.stats = { sentences: S.sentenceCount - S.index, plays: 0, xpGained: 0 };
     S.startedAt = Date.now();
     document.documentElement.dataset.wpm = State.settings.wpm;
     sessLesson.textContent = article.title;
@@ -655,6 +705,7 @@
     if (article) {
       if (completed) {
         record = markDone(article.id, { seconds, lastPos: S.sentenceCount, bookFile });
+        awardArticleXP(article);
       } else {
         remember();
         const prev = window.AppState.getEntry(article.id, bookFile);
@@ -668,6 +719,7 @@
       book: State.book ? `${State.book.grade} 年级${State.book.volume}册` : '',
       sentences: S.stats.sentences,
       plays: S.stats.plays,
+      xpGained: S.stats.xpGained,
       seconds,
       record,
     });

@@ -39,10 +39,13 @@ export const DECAY_CONFIG = {
 export const XP_STORAGE_KEY = "poem_app_state_xp_v1";
 
 // 首次完成奖励；重复复习不再发放。
+// 古诗：每课 10、每阶段 20、整首 100；课文听写：每字 1、整篇 50（见 shared/core.js）。
 export const XP_REWARDS = {
   lesson: 10,
-  section: 40,
-  poem: 100
+  section: 20,
+  poem: 100,
+  sentence: 1,
+  article: 50
 };
 
 // 等级阈值：总 XP 达到 min 即进入该级，取满足条件的最高一级。

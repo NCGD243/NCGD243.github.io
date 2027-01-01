@@ -563,6 +563,16 @@
     document.getElementById('sumPlays').textContent = summary.plays;
     document.getElementById('sumTime').textContent = summary.seconds < 90 ? '<2′' : `${Math.round(summary.seconds / 60)}′`;
 
+    const xpEl = document.getElementById('sumXp');
+    const xp = window.NCGD ? window.NCGD.getXP() : null;
+    if (xp && (summary.xpGained > 0 || xp.total > 0)) {
+      xpEl.classList.remove('hidden');
+      xpEl.innerHTML = `本次获得 <b>+${summary.xpGained || 0} XP</b>`
+        + `<span>累计 ${xp.total} XP · Lv.${xp.level} ${window.NCGD.getLevel(xp.total).name}</span>`;
+    } else {
+      xpEl.classList.add('hidden');
+    }
+
     const stamp = document.getElementById('sumStamp');
     stamp.style.cssText = '';
     stamp.textContent = summary.title && summary.title.indexOf('完成') >= 0 ? '成' : '止';
