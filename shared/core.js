@@ -121,6 +121,7 @@ function normalizeAccount(row) {
     avatar: row.avatar || "学",
     bio: row.bio || "",
     xpTotal: Number(row.xp_total) || 0,
+    isAdmin: Boolean(row.is_admin ?? row.isAdmin),
     awarded: Array.isArray(row.awarded) ? row.awarded.filter(k => typeof k === "string") : [],
     progress: row.progress && typeof row.progress === "object" ? row.progress : {},
     createdAt: Date.parse(row.created_at) || Number(row.createdAt) || 0,
@@ -245,12 +246,14 @@ export function getSession() {
     username: currentAccount.username,
     displayName: currentAccount.displayName,
     code: currentAccount.code,
+    isAdmin: Boolean(currentAccount.isAdmin),
     loginAt: Date.now(),
   };
 }
 
 export function needsGate() { return getSession() === null; }
 export function getImportEnabled() { return importEnabled; }
+export function isAdmin() { return Boolean(currentAccount?.isAdmin); }
 
 export function listAccounts() {
   return accountsCache.map(({ id, code, username, displayName, createdAt }) => ({
@@ -336,6 +339,54 @@ export async function importLocalAccounts() {
 }
 
 /* ------------------------------------------------------------------ */
+/* 管理员：全站账号管理与删除                                          */
+/* ------------------------------------------------------------------ */
+
+/** 服务端会再次校验会话令牌与 is_admin，前端判断仅用于展示入口。 */
+export async function adminListAccounts() {
+  if (!sessionToken || !currentAccount?.isAdmin) throw new Error("没有管理员权限。");
+  const res = await rpc("beilingo_admin_list", { p_token: sessionToken });
+  return (Array.isArray(res?.accounts) ? res.accounts : []).map(normalizeAccount);
+}
+
+export async function adminUpdateAccount(targetId, patch = {}) {
+  if (!sessionToken || !currentAccount?.isAdmin) throw new Error("没有管理员权限。");
+  const params = { p_token: sessionToken, p_target_id: String(targetId) };
+  if (patch.displayName !== undefined) params.p_display_name = String(patch.displayName);
+  if (patch.avatar !== undefined) params.p_avatar = String(patch.avatar);
+  if (patch.bio !== undefined) params.p_bio = String(patch.bio);
+  if (patch.xpTotal !== undefined) params.p_xp_total = Math.max(0, Math.floor(Number(patch.xpTotal) || 0));
+  if (patch.isAdmin !== undefined) params.p_is_admin = Boolean(patch.isAdmin);
+  const res = await rpc("beilingo_admin_update", params);
+  const updated = normalizeAccount(res.account);
+  const idx = accountsCache.findIndex(item => item.id === updated.id);
+  if (idx >= 0) accountsCache[idx] = updated;
+  if (currentAccount?.id === updated.id) currentAccount = updated;
+  emitChange();
+  return updated;
+}
+
+export async function adminDeleteAccount(targetId) {
+  if (!sessionToken || !currentAccount?.isAdmin) throw new Error("没有管理员权限。");
+  const res = await rpc("beilingo_admin_delete", {
+    p_token: sessionToken,
+    p_target_id: String(targetId),
+  });
+  accountsCache = accountsCache.filter(item => item.id !== String(targetId));
+  emitChange();
+  return res;
+}
+
+export async function adminResetPassword(targetId, password) {
+  if (!sessionToken || !currentAccount?.isAdmin) throw new Error("没有管理员权限。");
+  return rpc("beilingo_admin_set_password", {
+    p_token: sessionToken,
+    p_target_id: String(targetId),
+    p_password: String(password),
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /* 个人资料                                                            */
 /* ------------------------------------------------------------------ */
 
@@ -351,6 +402,7 @@ export function getProfile() {
       avatar: currentAccount.avatar || [...currentAccount.displayName][0] || "学",
       bio: currentAccount.bio || "",
       createdAt: currentAccount.createdAt,
+      isAdmin: Boolean(currentAccount.isAdmin),
       xp,
     };
   }
@@ -365,6 +417,7 @@ export function getProfile() {
     avatar: guest.avatar || [...displayName][0] || "游",
     bio: guest.bio || "",
     createdAt: 0,
+    isAdmin: false,
     xp,
   };
 }
@@ -510,6 +563,7 @@ export function getLeaderboard() {
       level: level.level,
       levelName: level.name,
       isCurrent: Boolean(currentAccount && currentAccount.id === account.id),
+      isAdmin: Boolean(account.isAdmin),
       createdAt: account.createdAt,
       updatedAt: account.updatedAt,
       ...stats,
@@ -612,6 +666,7 @@ export const api = {
   getSession, listAccounts, register, login, switchToAccount, switchToGuest, needsGate,
   loadCloudState, loadPublicLeaderboard, importLocalAccounts, getImportEnabled, syncProgressNow, getProgressSummary,
   getProfile, updateProfile,
+  isAdmin, adminListAccounts, adminUpdateAccount, adminDeleteAccount, adminResetPassword,
   getLevel, getXP, awardXP, resetXP, xpFromSnapshot,
   getLeaderboard, getAccountDirectory, getAccountByCode,
   onDataChange, startProgressSync,

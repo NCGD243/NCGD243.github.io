@@ -9,8 +9,9 @@
 import {
   appUrl,
   getSession, register, login, switchToAccount, switchToGuest,
-  getXP, getProfile, updateProfile, getLeaderboard, getAccountDirectory, getAccountByCode,
+  getXP, getLevel, getProfile, updateProfile, getLeaderboard, getAccountDirectory, getAccountByCode,
   importLocalAccounts, getImportEnabled,
+  isAdmin, adminListAccounts, adminUpdateAccount, adminDeleteAccount, adminResetPassword,
   onDataChange, startProgressSync
 } from "./core.js";
 
@@ -128,6 +129,7 @@ class UnifiedUI {
             ${this.active === item.key ? 'aria-current="page"' : ""}>${item.label}</a>`).join("")}
           <button type="button" data-nav="leaderboard">排行榜</button>
           <button type="button" data-nav="shop">商店</button>
+          <button type="button" data-nav="admin" class="nc-admin-nav" hidden>管理后台</button>
         </nav>
         <div class="status-metrics nc-metrics">
           <button type="button" class="status-xp nc-xp-chip" id="ncXpChip"
@@ -141,6 +143,7 @@ class UnifiedUI {
             <button id="${CHIP_ID}" class="account-chip nc-account-chip" type="button">
               <span class="account-chip-avatar" aria-hidden="true">游</span>
               <span class="account-chip-name">游客</span>
+              <span class="account-chip-admin" hidden>管理员</span>
               <span class="account-chip-caret" aria-hidden="true">▾</span>
             </button>
           </div>
@@ -170,6 +173,11 @@ class UnifiedUI {
       this.closeMenu();
       this.openShop();
     });
+    bar.querySelector('[data-nav="admin"]').addEventListener("click", event => {
+      event.stopPropagation();
+      this.closeMenu();
+      this.openAdmin();
+    });
 
     document.addEventListener("click", () => this.closeMenu());
     document.addEventListener("keydown", event => {
@@ -192,7 +200,7 @@ class UnifiedUI {
     if (!this.bar) return;
     const xp = getXP();
     const profile = getProfile();
-    const signature = JSON.stringify([xp, profile.displayName, profile.avatar, profile.bio, profile.isGuest]);
+    const signature = JSON.stringify([xp, profile.displayName, profile.avatar, profile.bio, profile.isGuest, profile.isAdmin]);
     if (signature === this.signature) return;
     this.signature = signature;
 
@@ -209,9 +217,13 @@ class UnifiedUI {
     chip.querySelector(".account-chip-avatar").textContent = profile.avatar || "游";
     chip.querySelector(".account-chip-name").textContent = profile.displayName;
     chip.classList.toggle("is-guest", profile.isGuest);
+    chip.classList.toggle("is-admin", Boolean(profile.isAdmin));
+    chip.querySelector(".account-chip-admin").hidden = !profile.isAdmin;
+    const adminNav = this.bar.querySelector('[data-nav="admin"]');
+    if (adminNav) adminNav.hidden = !profile.isAdmin;
     chip.title = profile.isGuest
       ? "游客模式 · 点击登录或注册"
-      : `${profile.displayName} · 点击管理账号`;
+      : `${profile.displayName}${profile.isAdmin ? " · 管理员" : ""} · 点击管理账号`;
     chip.setAttribute("aria-label", chip.title);
   }
 
@@ -250,6 +262,7 @@ class UnifiedUI {
         <button class="nc-menu-btn" data-act="shop" type="button">系统商店</button>
         <button class="nc-menu-btn" data-act="leaderboard" type="button">XP 排行榜</button>
         <button class="nc-menu-btn" data-act="directory" type="button">账号名册 · 浏览旧账号</button>
+        ${isAdmin() ? '<button class="nc-menu-btn is-admin-entry" data-act="admin" type="button">管理后台 · 管理并删除账号</button>' : ""}
         <button class="nc-menu-btn" data-act="home" type="button">返回首页</button>
         <div class="nc-menu-divider"></div>
         <button class="nc-menu-btn is-primary" data-act="auth" type="button">
@@ -267,6 +280,7 @@ class UnifiedUI {
       else if (act === "shop") this.openShop();
       else if (act === "leaderboard") this.openLeaderboard("ranking");
       else if (act === "directory") this.openLeaderboard("directory");
+      else if (act === "admin") this.openAdmin();
       else if (act === "home") window.location.href = appUrl("");
       else if (act === "auth") this.openAuth(true);
       else if (act === "guest") { switchToGuest().then(() => this.refresh()); }
@@ -588,7 +602,7 @@ class UnifiedUI {
               <div class="nc-lb-code">${esc(row.code)}</div>
               <div class="nc-lb-avatar">${esc(row.avatar)}</div>
               <div class="nc-lb-info">
-                <div class="nc-lb-name"><span>${esc(row.displayName)}</span>${row.isCurrent ? '<em class="nc-lb-me-tag">我</em>' : ""}</div>
+                <div class="nc-lb-name"><span>${esc(row.displayName)}</span>${row.isAdmin ? '<em class="nc-lb-admin-tag">管理员</em>' : ""}${row.isCurrent ? '<em class="nc-lb-me-tag">我</em>' : ""}</div>
                 <div class="nc-lb-sub">@${esc(row.username)} · Lv.${row.level} ${esc(row.levelName)} · XP 第 ${row.rank} 名</div>
               </div>
               <div class="nc-lb-xp"><b>${row.xp}</b><small>XP</small></div>
@@ -603,7 +617,7 @@ class UnifiedUI {
             <div class="nc-lb-rank">${row.rank}</div>
             <div class="nc-lb-avatar">${esc(row.avatar)}</div>
             <div class="nc-lb-info">
-              <div class="nc-lb-name"><span>${esc(row.displayName)}</span>${row.isCurrent ? '<em class="nc-lb-me-tag">我</em>' : ""}</div>
+              <div class="nc-lb-name"><span>${esc(row.displayName)}</span>${row.isAdmin ? '<em class="nc-lb-admin-tag">管理员</em>' : ""}${row.isCurrent ? '<em class="nc-lb-me-tag">我</em>' : ""}</div>
               <div class="nc-lb-sub">编号 ${esc(row.code)} · @${esc(row.username)} · Lv.${row.level} ${esc(row.levelName)}</div>
             </div>
             <div class="nc-lb-xp"><b>${row.xp}</b><small>XP</small></div>
@@ -644,7 +658,7 @@ class UnifiedUI {
         item.setAttribute("aria-selected", String(active));
       });
       subtitle.textContent = next === "directory"
-        ? `共 ${totalAccounts} 个已注册账号 · 按注册顺序编号 000000000 起，可浏览每个账号的资料与学习概览。`
+        ? `共 ${totalAccounts} 个已注册账号 · 按注册顺序编号 ${String(0).padStart(9, "0")} 起，可浏览每个账号的资料与学习概览。`
         : `共 ${totalAccounts} 个账号 · 古诗背诵与课文听写的 XP 合并累计，按总 XP 从高到低排名。`;
       body.innerHTML = this.renderLeaderboardHTML(next);
       body.querySelectorAll("[data-code]").forEach(row => {
@@ -683,7 +697,7 @@ class UnifiedUI {
       <div class="nc-profile-head nc-detail-head">
         <div class="nc-profile-avatar nc-detail-avatar">${esc(row.avatar)}</div>
         <div class="nc-profile-meta">
-          <strong>${esc(row.displayName)}${row.isCurrent ? '<em class="nc-lb-me-tag">我</em>' : ""}</strong>
+          <strong>${esc(row.displayName)}${row.isAdmin ? '<em class="nc-lb-admin-tag">管理员</em>' : ""}${row.isCurrent ? '<em class="nc-lb-me-tag">我</em>' : ""}</strong>
           <span>@${esc(row.username)} · 注册于 ${created}</span>
         </div>
       </div>
@@ -710,6 +724,251 @@ class UnifiedUI {
       else this.openAuth(true, row.username);
     });
   }
+
+  /* ---------------- 管理员控制台 ---------------- */
+
+  openAdmin() {
+    if (!isAdmin()) {
+      showNotice("仅管理员可进入管理后台。");
+      return;
+    }
+    const overlay = this.openOverlay("admin", `
+      <button class="nc-modal-close" type="button" aria-label="关闭">×</button>
+      <p class="nc-kicker">beilingo 背邻国 · 管理员控制台</p>
+      <h2 class="nc-modal-title">账号管理</h2>
+      <p class="nc-modal-sub">仅管理员可访问：编辑任意账号的资料、XP 与管理员权限，重置密码，或永久删除账号。</p>
+      <div class="nc-admin-body"></div>
+      <p class="nc-note">删除会同时清除该账号的会话、XP 明细与学习进度，且不可恢复；系统至少保留一位管理员，不能删除当前登录的自己。</p>
+    `, { wide: true });
+
+    const body = overlay.querySelector(".nc-admin-body");
+    let accounts = [];
+    let keyword = "";
+
+    const setError = (node, msg) => {
+      if (!node) return;
+      node.textContent = msg || "";
+      node.hidden = !msg;
+    };
+
+    const backToList = () => renderList();
+
+    const renderList = () => {
+      const admins = accounts.filter(a => a.isAdmin).length;
+      const totalXP = accounts.reduce((sum, a) => sum + a.xpTotal, 0);
+      const filtered = accounts.filter(a => {
+        const q = keyword.trim().toLowerCase();
+        return !q || [a.username, a.displayName, a.code].some(v => String(v).toLowerCase().includes(q));
+      });
+      body.innerHTML = `
+        <div class="nc-admin-summary">
+          <div><span>账号总数</span><b>${accounts.length}</b></div>
+          <div><span>管理员</span><b>${admins}</b></div>
+          <div><span>全站 XP</span><b>${totalXP}</b></div>
+        </div>
+        <div class="nc-admin-toolbar">
+          <input class="nc-admin-search" type="search" placeholder="搜索用户名 / 昵称 / 编号" value="${esc(keyword)}" aria-label="搜索账号">
+          <button class="nc-quiet-btn nc-admin-refresh" type="button">刷新列表</button>
+        </div>
+        <div class="nc-admin-list">
+          ${filtered.length ? filtered.map(a => {
+            const level = getLevel(a.xpTotal);
+            const me = isAdmin() && getProfile().id === a.id;
+            return `
+              <div class="nc-admin-row${me ? " is-me" : ""}">
+                <div class="nc-admin-avatar">${esc(a.avatar || "学")}</div>
+                <div class="nc-admin-info">
+                  <div class="nc-admin-name"><strong>${esc(a.displayName)}</strong>${a.isAdmin ? '<em class="nc-lb-admin-tag">管理员</em>' : ""}${me ? '<em class="nc-lb-me-tag">当前登录</em>' : ""}</div>
+                  <div class="nc-admin-sub">编号 ${esc(a.code)} · @${esc(a.username)} · Lv.${level.level} ${esc(level.name)} · ${a.xpTotal} XP</div>
+                </div>
+                <div class="nc-admin-actions">
+                  <button class="nc-quiet-btn" type="button" data-act="edit" data-id="${esc(a.id)}">编辑</button>
+                  <button class="nc-quiet-btn" type="button" data-act="password" data-id="${esc(a.id)}">重置密码</button>
+                  <button class="nc-quiet-btn is-danger" type="button" data-act="delete" data-id="${esc(a.id)}" ${me ? 'disabled title="不能删除当前登录的管理员账号"' : ""}>删除</button>
+                </div>
+              </div>`;
+          }).join("") : '<div class="nc-lb-empty">没有匹配的账号。</div>'}
+        </div>
+      `;
+
+      const search = body.querySelector(".nc-admin-search");
+      search.addEventListener("input", () => {
+        keyword = search.value;
+        const pos = search.selectionStart;
+        renderList();
+        const next = body.querySelector(".nc-admin-search");
+        if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+      });
+      body.querySelector(".nc-admin-refresh").addEventListener("click", () => load(true));
+      body.querySelectorAll("[data-act]").forEach(btn => btn.addEventListener("click", () => {
+        const target = accounts.find(a => a.id === btn.dataset.id);
+        if (!target) return;
+        if (btn.dataset.act === "edit") renderEdit(target);
+        else if (btn.dataset.act === "password") renderPassword(target);
+        else if (btn.dataset.act === "delete") renderDelete(target);
+      }));
+    };
+
+    const renderEdit = account => {
+      body.innerHTML = `
+        <div class="nc-admin-subhead">
+          <button class="nc-quiet-btn" type="button" data-act="back">← 返回账号列表</button>
+          <span>编号 ${esc(account.code)} · @${esc(account.username)}</span>
+        </div>
+        <form class="nc-form nc-admin-form">
+          <label class="nc-field"><span>昵称</span>
+            <input class="nc-ad-name" type="text" maxlength="24" value="${esc(account.displayName)}" required>
+          </label>
+          <label class="nc-field"><span>头像字（1–2 字）</span>
+            <input class="nc-ad-avatar" type="text" maxlength="2" value="${esc(account.avatar)}" required>
+          </label>
+          <label class="nc-field"><span>个性签名</span>
+            <textarea class="nc-ad-bio" maxlength="80">${esc(account.bio)}</textarea>
+          </label>
+          <label class="nc-field"><span>累计 XP</span>
+            <input class="nc-ad-xp" type="number" min="0" step="1" value="${account.xpTotal}" required>
+          </label>
+          <label class="nc-admin-switch">
+            <input class="nc-ad-admin" type="checkbox" ${account.isAdmin ? "checked" : ""}>
+            <span>授予管理员权限（可管理并删除所有账号）</span>
+          </label>
+          <p class="nc-error" role="alert" hidden></p>
+          <div class="nc-profile-foot">
+            <button class="nc-quiet-btn" type="button" data-act="back">取消</button>
+            <button class="nc-primary-btn" type="submit">保存修改</button>
+          </div>
+        </form>
+      `;
+      body.querySelectorAll('[data-act="back"]').forEach(btn => btn.addEventListener("click", backToList));
+      body.querySelector(".nc-admin-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const error = body.querySelector(".nc-error");
+        setError(error, "");
+        const submit = body.querySelector('button[type="submit"]');
+        submit.disabled = true;
+        try {
+          await adminUpdateAccount(account.id, {
+            displayName: body.querySelector(".nc-ad-name").value,
+            avatar: body.querySelector(".nc-ad-avatar").value,
+            bio: body.querySelector(".nc-ad-bio").value,
+            xpTotal: body.querySelector(".nc-ad-xp").value,
+            isAdmin: body.querySelector(".nc-ad-admin").checked,
+          });
+          showNotice(`已更新账号「${account.displayName}」`);
+          await load(false);
+          window.dispatchEvent(new CustomEvent("nc-auth-change"));
+        } catch (caught) {
+          setError(error, caught?.message || "保存失败，请重试。");
+          submit.disabled = false;
+        }
+      });
+    };
+
+    const renderPassword = account => {
+      body.innerHTML = `
+        <div class="nc-admin-subhead">
+          <button class="nc-quiet-btn" type="button" data-act="back">← 返回账号列表</button>
+          <span>编号 ${esc(account.code)} · @${esc(account.username)}</span>
+        </div>
+        <form class="nc-form nc-admin-form">
+          <p class="nc-admin-danger-note">重置后，该账号所有已登录会话立即失效，需要用新密码重新登录。</p>
+          <label class="nc-field"><span>新密码（至少 6 位）</span>
+            <input class="nc-ad-pass" type="password" minlength="6" autocomplete="new-password" required>
+          </label>
+          <label class="nc-field"><span>确认新密码</span>
+            <input class="nc-ad-pass2" type="password" minlength="6" autocomplete="new-password" required>
+          </label>
+          <p class="nc-error" role="alert" hidden></p>
+          <div class="nc-profile-foot">
+            <button class="nc-quiet-btn" type="button" data-act="back">取消</button>
+            <button class="nc-primary-btn" type="submit">重置密码</button>
+          </div>
+        </form>
+      `;
+      body.querySelectorAll('[data-act="back"]').forEach(btn => btn.addEventListener("click", backToList));
+      body.querySelector(".nc-admin-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const error = body.querySelector(".nc-error");
+        const pass = body.querySelector(".nc-ad-pass").value;
+        const pass2 = body.querySelector(".nc-ad-pass2").value;
+        if (pass !== pass2) { setError(error, "两次输入的密码不一致。"); return; }
+        setError(error, "");
+        const submit = body.querySelector('button[type="submit"]');
+        submit.disabled = true;
+        try {
+          await adminResetPassword(account.id, pass);
+          showNotice(`已重置「${account.username}」的密码`);
+          backToList();
+        } catch (caught) {
+          setError(error, caught?.message || "重置失败，请重试。");
+          submit.disabled = false;
+        }
+      });
+    };
+
+    const renderDelete = account => {
+      body.innerHTML = `
+        <div class="nc-admin-subhead">
+          <button class="nc-quiet-btn" type="button" data-act="back">← 返回账号列表</button>
+          <span>编号 ${esc(account.code)} · @${esc(account.username)}</span>
+        </div>
+        <div class="nc-admin-danger-box">
+          <strong>⚠️ 此操作非常危险，可能导致不可逆的数据丢失！</strong>
+          <p>删除账号「${esc(account.displayName)}」（@${esc(account.username)}，编号 ${esc(account.code)}，${account.xpTotal} XP）将永久清除：</p>
+          <ul>
+            <li>账号资料、9 位注册编号与管理员权限</li>
+            <li>全部学习进度、背诵记录与 XP 明细</li>
+            <li>该账号在所有设备上的登录会话</li>
+          </ul>
+          <p>删除后无法恢复，且该编号不会重新分配给新账号。</p>
+        </div>
+        <form class="nc-form nc-admin-form">
+          <label class="nc-field"><span>请输入用户名「${esc(account.username)}」以确认删除</span>
+            <input class="nc-ad-confirm" type="text" autocomplete="off" placeholder="${esc(account.username)}" required>
+          </label>
+          <p class="nc-error" role="alert" hidden></p>
+          <div class="nc-profile-foot">
+            <button class="nc-quiet-btn" type="button" data-act="back">取消</button>
+            <button class="nc-primary-btn is-danger" type="submit" disabled>永久删除此账号</button>
+          </div>
+        </form>
+      `;
+      body.querySelectorAll('[data-act="back"]').forEach(btn => btn.addEventListener("click", backToList));
+      const confirmInput = body.querySelector(".nc-ad-confirm");
+      const deleteBtn = body.querySelector('button[type="submit"]');
+      confirmInput.addEventListener("input", () => {
+        deleteBtn.disabled = confirmInput.value !== account.username;
+      });
+      body.querySelector(".nc-admin-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        if (confirmInput.value !== account.username) return;
+        const error = body.querySelector(".nc-error");
+        setError(error, "");
+        deleteBtn.disabled = true;
+        try {
+          await adminDeleteAccount(account.id);
+          showNotice(`已删除账号「${account.username}」`);
+          await load(false);
+          window.dispatchEvent(new CustomEvent("nc-auth-change"));
+        } catch (caught) {
+          setError(error, caught?.message || "删除失败，请重试。");
+          deleteBtn.disabled = false;
+        }
+      });
+    };
+
+    const load = async (showLoading = false) => {
+      if (showLoading) body.innerHTML = '<p class="nc-admin-loading">正在读取全站账号…</p>';
+      try {
+        accounts = await adminListAccounts();
+        renderList();
+        this.refresh();
+      } catch (caught) {
+        body.innerHTML = `<p class="nc-error">${esc(caught?.message || "读取账号列表失败。")}</p>`;
+      }
+    };
+    load(true);
+  }
 }
 
 let instance = null;
@@ -728,6 +987,7 @@ export function mountAccountUI({ active = "" } = {}) {
     openLeaderboard: (tab = "ranking") => instance.openLeaderboard(tab),
     openDirectory: () => instance.openLeaderboard("directory"),
     openAccountDetail: code => instance.openAccountDetail(code),
+    openAdmin: () => instance.openAdmin(),
     openAuth: (closable = true, prefillUsername = "") => instance.openAuth(closable, prefillUsername),
     renderLeaderboardHTML: (mode = "ranking") => instance.renderLeaderboardHTML(mode),
     refresh: () => instance.refresh(),
